@@ -1,0 +1,334 @@
+{
+  "modules": {
+    "dsce_frame_output": {
+      "instance": "dsce_frame_top.u_output",
+      "ports": {
+        "clear": [
+          "in",
+          1
+        ],
+        "frame_height": [
+          "in",
+          16
+        ],
+        "slice_height": [
+          "in",
+          16
+        ],
+        "begin_band": [
+          "in",
+          1
+        ],
+        "begin_bank": [
+          "in",
+          1
+        ],
+        "begin_index": [
+          "in",
+          16
+        ],
+        "begin_y": [
+          "in",
+          16
+        ],
+        "seal_band": [
+          "in",
+          1
+        ],
+        "seal_bank": [
+          "in",
+          1
+        ],
+        "write_valid": [
+          "in",
+          2
+        ],
+        "write_ready": [
+          "out",
+          2
+        ],
+        "write_bank": [
+          "in",
+          2
+        ],
+        "write_half": [
+          "in",
+          2
+        ],
+        "write_data": [
+          "in",
+          16
+        ],
+        "chunk_write": [
+          "in",
+          2
+        ],
+        "chunk_index": [
+          "in",
+          32
+        ],
+        "chunk_size": [
+          "in",
+          32
+        ],
+        "band_ready": [
+          "out",
+          2
+        ],
+        "out_valid": [
+          "out",
+          1
+        ],
+        "out_ready": [
+          "in",
+          1
+        ],
+        "out_data": [
+          "out",
+          32
+        ],
+        "out_keep": [
+          "out",
+          4
+        ],
+        "chunk_valid": [
+          "out",
+          1
+        ],
+        "chunk_ready": [
+          "in",
+          1
+        ],
+        "chunk_bytes": [
+          "out",
+          16
+        ],
+        "band_done": [
+          "out",
+          1
+        ],
+        "band_done_bank": [
+          "out",
+          1
+        ],
+        "frame_done": [
+          "out",
+          1
+        ],
+        "fault": [
+          "out",
+          1
+        ]
+      }
+    },
+    "dsce_frame_top": {
+      "instance": "dsce_frame_top",
+      "ports": {
+        "cfg_valid": [
+          "in",
+          1
+        ],
+        "cfg_ready": [
+          "out",
+          1
+        ],
+        "cfg_payload": [
+          "in",
+          3392
+        ],
+        "start_valid": [
+          "in",
+          1
+        ],
+        "start_ready": [
+          "out",
+          1
+        ],
+        "pixel_valid": [
+          "in",
+          1
+        ],
+        "pixel_ready": [
+          "out",
+          1
+        ],
+        "pixel_data": [
+          "in",
+          64
+        ],
+        "pps_valid": [
+          "out",
+          1
+        ],
+        "pps_ready": [
+          "in",
+          1
+        ],
+        "pps_data": [
+          "out",
+          8
+        ],
+        "out_valid": [
+          "out",
+          1
+        ],
+        "out_ready": [
+          "in",
+          1
+        ],
+        "out_data": [
+          "out",
+          32
+        ],
+        "out_keep": [
+          "out",
+          4
+        ],
+        "chunk_valid": [
+          "out",
+          1
+        ],
+        "chunk_ready": [
+          "in",
+          1
+        ],
+        "chunk_bytes": [
+          "out",
+          16
+        ],
+        "frame_done": [
+          "out",
+          1
+        ],
+        "error_valid": [
+          "out",
+          1
+        ],
+        "error_code": [
+          "out",
+          8
+        ],
+        "recon_valid": [
+          "out",
+          2
+        ],
+        "recon_data": [
+          "out",
+          256
+        ],
+        "recon_x": [
+          "out",
+          32
+        ],
+        "recon_y": [
+          "out",
+          32
+        ],
+        "peak_core_output_bytes": [
+          "out",
+          64
+        ]
+      }
+    }
+  },
+  "fixtures": {
+    "tail1": [
+      "CBR RGB 384x48, 192 chunks each, last word has 1 valid bytes",
+      [
+        1
+      ]
+    ],
+    "tail2": [
+      "CBR RGB 384x48, 192 chunks each, last word has 2 valid bytes",
+      [
+        1
+      ]
+    ],
+    "tail3": [
+      "CBR RGB 384x48, 192 chunks each, last word has 3 valid bytes",
+      [
+        1
+      ]
+    ],
+    "tail4": [
+      "CBR RGB 384x48, 192 chunks each, last word has 4 valid bytes",
+      [
+        1
+      ]
+    ]
+  },
+  "fm_claims": {
+    "CK-FM-0016": {
+      "checkpoint_id": "dsce_frame_top:STREAMING:HANDSHAKE:BACKPRESSURE",
+      "module": "dsce_frame_top",
+      "claim": "Replay identical accepted configuration/pixels with PPS, payload, and chunk stalls; public frame results must remain invariant, with detailed ordering TBD (AST E0003,E0007) [L1:payload] [L1:chunks].",
+      "layer": "L1",
+      "members": [
+        {
+          "oracle": [
+            "payload"
+          ]
+        },
+        {
+          "oracle": [
+            "chunks"
+          ]
+        }
+      ],
+      "spec": {
+        "file": "fm_agent/extracted_functions/modules/dsce_frame_top-sv/dsce_frame_top_spec.md",
+        "sha256": "13539c062e2a63a7bcab5e57c7362ea7d8cbaa74c268528ad80971e456c3fd34"
+      },
+      "evidence_ids": [
+        "E0003",
+        "E0007"
+      ]
+    },
+    "CK-FM-0022": {
+      "checkpoint_id": "regression:dsce_frame_output:SERIALIZATION:PAYLOAD-OUTPUT:PAYLOAD-TAIL",
+      "module": "dsce_frame_output",
+      "claim": "At remaining counts four, three, two, and one, observe keep masks `1111`, `0111`, `0011`, and `0001`; past chunk end, `out_valid` is low (E0002) [L1:payload] [L2:trace].",
+      "layer": "L1+L2",
+      "members": [
+        {
+          "oracle": [
+            "payload"
+          ]
+        },
+        {
+          "remaining": 1,
+          "mask": 8
+        },
+        {
+          "remaining": 2,
+          "mask": 12
+        },
+        {
+          "remaining": 3,
+          "mask": 14
+        },
+        {
+          "remaining": 4,
+          "mask": 15
+        },
+        {
+          "pending_end": 0
+        }
+      ],
+      "correction": "历史判定单独保留：原 E0002 的 4/3/2/1 掩码序列 1111/0111/0011/0001 为历史错误，不能标记为正确，原错误掩码也不计入修正通过。证据是 dsce_frame_top.md#L11 与 dsce_frame_output.md#L15：32-bit out_data 高字节先发送，out_keep 高位对应高字节，因此剩余 1/2/3/4 字节应依次为 1000/1100/1110/1111，即十进制 8/12/14/15。依 dsce_frame_output.md#L17，payload 与 16-bit chunk 长度可独立停顿，二者均握手完成后才推进下一 chunk，可直接进入下一 chunk 且零长度 chunk 仍发元数据；chunk 结束后 out_valid 必须低，payload 已完而元数据 pending 时也保持低，并覆盖元数据最终接受。依 dsce_frame_output.md#L19，背压期间数据、keep 和未接受元数据必须保持稳定。",
+      "references": [
+        "SPEC/dsce_frame_top.md#L11",
+        "SPEC/dsce_frame_output.md#L15",
+        "SPEC/dsce_frame_output.md#L17",
+        "SPEC/dsce_frame_output.md#L19"
+      ],
+      "spec": {
+        "file": "fm_agent/extracted_functions/modules/dsce_frame_output-sv/dsce_frame_output_spec.md",
+        "sha256": "5bbaf4c8a3112582dc71a5940b085b528d12dbd6677af084c1fba0bd99138466"
+      },
+      "evidence_ids": [
+        "E0002"
+      ]
+    }
+  }
+}

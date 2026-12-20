@@ -1,0 +1,151 @@
+{
+  "pps_claim": {
+    "final_plan": "deepseek/frame-control.json",
+    "predicate": {
+      "id": "CK-CFG-EXACT128",
+      "module": "dsce_cfg_pps",
+      "statement": "每个配置接收后，在 pps 通道握手完成（上一拍 pps_valid 且 pps_ready）时当前拍仍必须给出 pps_valid，直到 128 字节全部送出；这里以存在性方式确认 PPS 字节确实被逐个送出。",
+      "cases": [
+        "cbr97-base",
+        "vbr97-backpressure"
+      ],
+      "when": [
+        [
+          "pps_ready",
+          "eq",
+          1
+        ]
+      ],
+      "expect": [
+        [
+          "pps_valid",
+          "eq",
+          1
+        ]
+      ],
+      "mode": "some",
+      "after": 1
+    }
+  },
+  "unreached_internal_backpressure": {
+    "provider": "kimi",
+    "group": "encode-output",
+    "submission": 1,
+    "predicate": {
+      "id": "CK-OUT-CHUNK-STABLE",
+      "module": "dsce_output_buffer",
+      "statement": "输出缓冲的 chunk 元数据在前一拍有效且 chunk_ready 为低时，下一拍必须保持 valid 和 chunk 长度稳定。",
+      "cases": [
+        "cbr-staggered-stall",
+        "vbr-long-stall",
+        "h12-dense-stall"
+      ],
+      "when": [
+        [
+          "chunk_valid",
+          "eq",
+          1
+        ],
+        [
+          "chunk_ready",
+          "eq",
+          0
+        ]
+      ],
+      "expect": [
+        [
+          "chunk_valid",
+          "eq",
+          1
+        ],
+        [
+          "chunk_data",
+          "eq",
+          "prev.chunk_data"
+        ]
+      ],
+      "mode": "all",
+      "after": 1
+    },
+    "observation": {
+      "reason": "no witness",
+      "triggered": 0,
+      "matched": 0
+    },
+    "archive_plan_sha256": "ddd1aba78b3db64e40a3a2ec613c685a7b8145a8fac23fc6e413844957a5dee7"
+  },
+  "legal_zero_length": {
+    "provider": "kimi",
+    "group": "encode-output",
+    "submission": 2,
+    "predicate": {
+      "id": "CK-OUT-CHUNK-NONZERO",
+      "module": "dsce_output_buffer",
+      "statement": "输出缓冲的有效 chunk 元数据在实际握手时必须给出大于零的压缩块长度。",
+      "cases": [
+        "cbr-staggered-stall",
+        "vbr-long-stall",
+        "h12-dense-stall"
+      ],
+      "when": [
+        [
+          "chunk_valid",
+          "eq",
+          1
+        ],
+        [
+          "chunk_ready",
+          "eq",
+          1
+        ]
+      ],
+      "expect": [
+        [
+          "chunk_data",
+          "gt",
+          0
+        ]
+      ],
+      "mode": "all",
+      "after": 0
+    },
+    "observation": {
+      "reason": "unmet expectation",
+      "triggered": 288,
+      "matched": 284
+    },
+    "archive_plan_sha256": "38e2a3a6bb9fa4dfcd659089956458d032e6bdfd7c146fadf949a319e8ea886b",
+    "final_plan": "kimi/encode-output.json",
+    "replacement": {
+      "id": "CK-OUT-CHUNK-BOUND",
+      "module": "dsce_output_buffer",
+      "statement": "输出缓冲的 chunk 元数据在实际握手时，其块长度不得超过已累计写入的压缩字节总数；VBR 的零长度元数据也受此一致性上界约束。",
+      "cases": [
+        "cbr-staggered-stall",
+        "vbr-long-stall",
+        "h12-dense-stall"
+      ],
+      "when": [
+        [
+          "chunk_valid",
+          "eq",
+          1
+        ],
+        [
+          "chunk_ready",
+          "eq",
+          1
+        ]
+      ],
+      "expect": [
+        [
+          "chunk_data",
+          "le",
+          "written_bytes"
+        ]
+      ],
+      "mode": "all",
+      "after": 0
+    }
+  }
+}

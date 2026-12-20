@@ -1,0 +1,79 @@
+{
+  "capture": "019f54c481ac8993160445357914b78ff2620d0b5008de4ccb90d49d7a41ac7e",
+  "encoder": "cd38745b6f65c545b63b677f42168448e304cabe98ebaa11f990773e4214d2c7",
+  "rc": "084874dc1c5fd0a233e6d51611d90d068c562e4dfdb23ebb715578cbb30522b6",
+  "runs": [
+    {
+      "suite": "tail1",
+      "frame": 0,
+      "seed": 37,
+      "bpp": "8.0625",
+      "bytes": 97,
+      "ppm": "0edc8e55675aa54be097ef43d8c7fda25b72c7e020fdba1b9d42da2c012c94c3",
+      "dsc": "6324c93fdeec6e87ac7cb55eae478a21435c2cca3ea9dbd9a51057104a07fb3c"
+    },
+    {
+      "suite": "tail1",
+      "frame": 1,
+      "seed": 120,
+      "bpp": "8.0625",
+      "bytes": 97,
+      "ppm": "07b138386797fbb1ce941693f3f3c16307da4f5830576eed795df4c82657bd70",
+      "dsc": "17ea35af0ec440a718245a8714d4b33fc0c2225c48bd172aee997021c6d45dcb"
+    },
+    {
+      "suite": "tail2",
+      "frame": 0,
+      "seed": 74,
+      "bpp": "8.125",
+      "bytes": 98,
+      "ppm": "b8bcce501bb595defe7067d8c058368ca699a20dfb928be267aeb45c0350bbce",
+      "dsc": "99027964bb42bf85d4d7b02171ef65852d0ac9d32c06a6d153bfc26840f38d82"
+    },
+    {
+      "suite": "tail2",
+      "frame": 1,
+      "seed": 157,
+      "bpp": "8.125",
+      "bytes": 98,
+      "ppm": "7317dd9c8b078da6e52c933468d649ddc15f047e4c442ef247f9daed05432314",
+      "dsc": "3e4cd0d4f9edfccdc9aaa76e718cdf9ecc9fe324f165c0198574faea5ad02656"
+    },
+    {
+      "suite": "tail3",
+      "frame": 0,
+      "seed": 111,
+      "bpp": "8.1875",
+      "bytes": 99,
+      "ppm": "85ff22e772574bd0c2cd0c24bf7630ebb3bf761f91b605858a27414873888f38",
+      "dsc": "f8480a94ab3ee82fd503a61b64c8c30daaa8a202dacf6921b1bb81272bc2c65b"
+    },
+    {
+      "suite": "tail3",
+      "frame": 1,
+      "seed": 194,
+      "bpp": "8.1875",
+      "bytes": 99,
+      "ppm": "1b10b56e8c268f804f447e5fb45793716210c368959b72d621fa54e8c80fcd11",
+      "dsc": "7a396cee0b314ed036ffbee6bd4acc98ab40efea66df894a2262e51be071181f"
+    },
+    {
+      "suite": "tail4",
+      "frame": 0,
+      "seed": 148,
+      "bpp": "8",
+      "bytes": 96,
+      "ppm": "8e40ede3261d0a7abee36b289ee48a6a9762c23ff6eae5ed60e0fa92cc73c11d",
+      "dsc": "0f3d8f2477d9547ea29a1e7d966b0a06da32ff9fd28444a9f8b4298373f6a652"
+    },
+    {
+      "suite": "tail4",
+      "frame": 1,
+      "seed": 231,
+      "bpp": "8",
+      "bytes": 96,
+      "ppm": "7833a55aed0118879aeaa329316739ee08b0713f04ec9b14a0408fc650c09d4a",
+      "dsc": "3bdd58579fca312f219af11e31b16fbd483609c43137d3fec14947419732a274"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "run": "frontend_chronon_20261209_01",
+  "source_summary_sha256": "6317ae6a204877051b1c54c19930dbc8a69a95ac771f2f712034a441ddcc180f",
+  "original_log_sha256": {
+    "sim.log": "e9adad816bfe6538fe3f2d9473289fa77de6accd43723806be15be8b1218e175"
+  },
+  "mode": "derived portable evidence; model binary and VCD remain local"
+}

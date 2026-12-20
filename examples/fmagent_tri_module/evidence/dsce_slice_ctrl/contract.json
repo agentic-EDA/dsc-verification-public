@@ -1,0 +1,2263 @@
+{
+  "profile": "controller_complete_v2",
+  "module": "dsce_slice_ctrl",
+  "rules": [
+    {
+      "ck": "START-ACCEPT",
+      "bin": "start_accept",
+      "when": "rst == 1 and fault == 0 and p == 0 and start == 1 and b > 0 and r > 0 and s > 0",
+      "expect": "ap == 1 and ab == 0 and ar == 0 and az == 0",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:START-ACCEPT:START-ACCEPT"
+    },
+    {
+      "ck": "START-IDLE-HOLD",
+      "bin": "start_idle_hold",
+      "when": "rst == 1 and fault == 0 and p == 0 and start == 0",
+      "expect": "ap == p and ab == b and ar == r and az == s",
+      "minimum_consecutive": 2,
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:START-ACCEPT:START-IDLE-HOLD"
+    },
+    {
+      "ck": "START-IGNORED",
+      "bin": "start_ignored",
+      "when": "rst == 1 and fault == 0 and p == 4 and start == 1",
+      "expect": "ab == b and ar == r and ((s == 2 or b+s+1 == width) and ap == 8 and az == s or (s != 2 and b+s+1 != width) and ap == 4 and az == s+1)",
+      "minimum_consecutive": 2,
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:START-ACCEPT:START-IGNORED"
+    },
+    {
+      "ck": "LINE-WAIT",
+      "bin": "line_wait",
+      "when": "rst == 1 and fault == 0 and p == 1 and full == 0",
+      "expect": "ap == 1 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 3,
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-LOAD:LINE-WAIT"
+    },
+    {
+      "ck": "LINE-ACCEPT",
+      "bin": "line_accept",
+      "when": "rst == 1 and fault == 0 and p == 1 and full == 1",
+      "expect": "ap == 2 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-LOAD:LINE-ACCEPT"
+    },
+    {
+      "ck": "ROW-INCREMENT",
+      "bin": "row_increment",
+      "when": "rst == 1 and fault == 0 and p == 18 and r == 0 and b > 0 and height == 3",
+      "expect": "ap == 1 and ar == 1 and ab == 0 and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-ADVANCE:ROW-INCREMENT"
+    },
+    {
+      "ck": "LAST-LINE-END",
+      "bin": "last_line_end",
+      "when": "rst == 1 and fault == 0 and p == 18 and r+1 == height and b > 0",
+      "expect": "ap == 20 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-ADVANCE:LAST-LINE-END"
+    },
+    {
+      "ck": "UNCONDITIONAL-VLC",
+      "bin": "unconditional_vlc",
+      "when": "rst == 1 and fault == 0 and p == 8 and full+pred+push+mux+drain+output_done == 0",
+      "expect": "ap == 9 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-VLC"
+    },
+    {
+      "ck": "UNCONDITIONAL-COMMIT",
+      "bin": "unconditional_commit",
+      "when": "rst == 1 and fault == 0 and p == 12 and push == 0 and mux == 0",
+      "expect": "ap == 14 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-COMMIT"
+    },
+    {
+      "ck": "UNCONDITIONAL-FINALIZE",
+      "bin": "unconditional_finalize",
+      "when": "rst == 1 and fault == 0 and p == 22 and drain == 0 and output_done == 0",
+      "expect": "ap == 23 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-FINALIZE"
+    },
+    {
+      "ck": "UNCONDITIONAL-COMPLETE",
+      "bin": "unconditional_complete",
+      "when": "rst == 1 and fault == 0 and p == 24 and start == 0",
+      "expect": "ap == 0 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-COMPLETE"
+    },
+    {
+      "ck": "PREDICT-GATE",
+      "bin": "prediction_first_low",
+      "when": "rst == 1 and fault == 0 and p == 2 and r == 0 and pred == 0",
+      "expect": "ap == 4 and az == 0 and ab == b and ar == r",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:PREDICT-SAMPLES:PREDICT-GATE"
+    },
+    {
+      "ck": "PREDICT-GATE",
+      "bin": "prediction_first_high",
+      "when": "rst == 1 and fault == 0 and p == 2 and r == 0 and pred == 1",
+      "expect": "ap == 4 and az == 0 and ab == b and ar == r",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:PREDICT-SAMPLES:PREDICT-GATE"
+    },
+    {
+      "ck": "PREDICT-GATE",
+      "bin": "prediction_later_wait",
+      "when": "rst == 1 and fault == 0 and p == 2 and r > 0 and pred == 0",
+      "expect": "ap == 2 and az == s and ab == b and ar == r",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:PREDICT-SAMPLES:PREDICT-GATE"
+    },
+    {
+      "ck": "PREDICT-GATE",
+      "bin": "prediction_later_go",
+      "when": "rst == 1 and fault == 0 and p == 2 and r > 0 and pred == 1",
+      "expect": "ap == 4 and az == 0 and ab == b and ar == r",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:PREDICT-SAMPLES:PREDICT-GATE"
+    },
+    {
+      "ck": "SAMPLE-INCREMENT",
+      "bin": "sample_increment",
+      "when": "rst == 1 and fault == 0 and p == 4 and b == 0 and width == 8 and s == 1",
+      "expect": "ap == 4 and az == 2 and ab == b and ar == r",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:SAMPLE-WALK:SAMPLE-INCREMENT"
+    },
+    {
+      "ck": "SAMPLE-LIMIT",
+      "bin": "sample_limit",
+      "when": "rst == 1 and fault == 0 and p == 4 and s == 2 and b+3 < width",
+      "expect": "ap == 8 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:SAMPLE-WALK:SAMPLE-LIMIT"
+    },
+    {
+      "ck": "WIDTH-BOUNDARY",
+      "bin": "width_boundary",
+      "when": "rst == 1 and fault == 0 and p == 4 and b == 3 and width == 5 and s == 1",
+      "expect": "ap == 8 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:SAMPLE-WALK:WIDTH-BOUNDARY"
+    },
+    {
+      "ck": "GROUP-ADVANCE",
+      "bin": "group_advance",
+      "when": "rst == 1 and fault == 0 and p == 14 and b == 0 and width == 8",
+      "expect": "ap == 2 and ab == 3 and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-RATE:GROUP-INCREMENT:GROUP-ADVANCE"
+    },
+    {
+      "ck": "GROUP-END",
+      "bin": "group_end",
+      "when": "rst == 1 and fault == 0 and p == 14 and b == 6 and width == 8",
+      "expect": "ap == 18 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-RATE:GROUP-INCREMENT:GROUP-END"
+    },
+    {
+      "ck": "GROUP-BOUNDARY",
+      "bin": "group_boundary",
+      "when": "rst == 1 and fault == 0 and p == 14 and b == 3 and width == 6",
+      "expect": "ap == 18 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-RATE:GROUP-INCREMENT:GROUP-BOUNDARY"
+    },
+    {
+      "ck": "VLC-WAIT",
+      "bin": "vlc_wait",
+      "when": "rst == 1 and fault == 0 and p == 9 and push == 0",
+      "expect": "ap == 9 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 3,
+      "checkpoint_id": "dsce_slice_ctrl:VLC-HANDSHAKE:VLC-PUSH:VLC-WAIT"
+    },
+    {
+      "ck": "VLC-ACCEPT",
+      "bin": "vlc_accept",
+      "when": "rst == 1 and fault == 0 and p == 9 and push == 1",
+      "expect": "ap == 12 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:VLC-HANDSHAKE:VLC-PUSH:VLC-ACCEPT"
+    },
+    {
+      "ck": "FLUSH-WAIT",
+      "bin": "flush_wait",
+      "when": "rst == 1 and fault == 0 and p == 20 and mux == 0 and vbr != 0",
+      "expect": "ap == 20 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 3,
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:FLUSH-DRAIN:FLUSH-WAIT"
+    },
+    {
+      "ck": "FLUSH-VBR-PATH",
+      "bin": "flush_vbr_path",
+      "when": "rst == 1 and fault == 0 and p == 20 and mux == 1 and vbr != 0",
+      "expect": "ap == 21 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:FLUSH-DRAIN:FLUSH-VBR-PATH"
+    },
+    {
+      "ck": "FLUSH-NO-VBR-PATH",
+      "bin": "flush_no_vbr_path",
+      "when": "rst == 1 and fault == 0 and p == 20 and mux == 1 and vbr == 0",
+      "expect": "ap == 22 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:FLUSH-DRAIN:FLUSH-NO-VBR-PATH"
+    },
+    {
+      "ck": "VBR-WAIT",
+      "bin": "vbr_wait",
+      "when": "rst == 1 and fault == 0 and p == 21 and drain == 0",
+      "expect": "ap == 21 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 3,
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:VBR-DRAIN:VBR-WAIT"
+    },
+    {
+      "ck": "VBR-DONE",
+      "bin": "vbr_done",
+      "when": "rst == 1 and fault == 0 and p == 21 and drain == 1",
+      "expect": "ap == 22 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:VBR-DRAIN:VBR-DONE"
+    },
+    {
+      "ck": "OUTPUT-WAIT",
+      "bin": "output_wait",
+      "when": "rst == 1 and fault == 0 and p == 23 and output_done == 0",
+      "expect": "ap == 23 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 3,
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:OUTPUT-DRAIN:OUTPUT-WAIT"
+    },
+    {
+      "ck": "OUTPUT-DONE",
+      "bin": "output_done",
+      "when": "rst == 1 and fault == 0 and p == 23 and output_done == 1",
+      "expect": "ap == 24 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:OUTPUT-DRAIN:OUTPUT-DONE"
+    },
+    {
+      "ck": "WIDTH-DIRECT",
+      "bin": "width_direct",
+      "when": "rst == 1 and fault == 0 and p == 4 and cfg_width == 4 and n422 == 0 and n420 == 0 and b == 0 and s == 1",
+      "expect": "ap == 4 and az == 2 and ab == b and ar == r",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-DIRECT"
+    },
+    {
+      "ck": "WIDTH-NATIVE-422",
+      "bin": "width_native_422",
+      "when": "rst == 1 and fault == 0 and p == 4 and cfg_width == 4 and n422 == 1 and n420 == 0 and b == 0 and s == 1",
+      "expect": "ap == 8 and az == 1 and ab == b and ar == r",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-NATIVE-422"
+    },
+    {
+      "ck": "WIDTH-NATIVE-420",
+      "bin": "width_native_420",
+      "when": "rst == 1 and fault == 0 and p == 4 and cfg_width == 4 and n422 == 0 and n420 == 1 and b == 0 and s == 1",
+      "expect": "ap == 8 and az == 1 and ab == b and ar == r",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-NATIVE-420"
+    },
+    {
+      "ck": "WIDTH-BOTH-FLAGS",
+      "bin": "width_both_flags",
+      "when": "rst == 1 and fault == 0 and p == 4 and cfg_width == 4 and n422 == 1 and n420 == 1 and b == 0 and s == 1",
+      "expect": "ap == 8 and az == 1 and ab == b and ar == r",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-BOTH-FLAGS"
+    },
+    {
+      "ck": "FAULT-FROM-ACTIVE",
+      "bin": "fault_from_active",
+      "when": "rst == 1 and fault == 1 and p == 4 and s > 0 and pred == 1",
+      "expect": "ap == 25 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:FAULT:FAULT-OVERRIDE:FAULT-FROM-ACTIVE"
+    },
+    {
+      "ck": "FAULT-FROM-WAIT",
+      "bin": "fault_from_wait",
+      "when": "rst == 1 and fault == 1 and p == 1 and full == 1",
+      "expect": "ap == 25 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:FAULT:FAULT-OVERRIDE:FAULT-FROM-WAIT"
+    },
+    {
+      "ck": "FAULT-STICKY",
+      "bin": "fault_sticky",
+      "when": "rst == 1 and fault == 0 and p == 25 and start == 1 and full == 1 and pred == 1 and push == 1 and mux == 1 and drain == 1 and output_done == 1",
+      "expect": "ap == 25 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 4,
+      "checkpoint_id": "dsce_slice_ctrl:FAULT:FAULT-STICKY:FAULT-STICKY"
+    },
+    {
+      "ck": "FAULT-NO-EXIT",
+      "bin": "fault_no_exit",
+      "when": "rst == 1 and fault == 0 and p == 25 and start == 1 and output_done == 1",
+      "expect": "ap == 25 and ab == b and ar == r and az == s",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:FAULT:FAULT-STICKY:FAULT-NO-EXIT"
+    },
+    {
+      "ck": "RESET-VALUES",
+      "bin": "reset_values",
+      "when": "rst == 0 and b > 0 and r > 0 and s > 0",
+      "expect": "ap == 0 and ab == 0 and ar == 0 and az == 0",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:RESET:SYNC-RESET:RESET-VALUES"
+    },
+    {
+      "ck": "RESET-OVER-FAULT",
+      "bin": "reset_over_fault",
+      "when": "rst == 0 and p == 25 and fault == 1",
+      "expect": "ap == 0 and ab == 0 and ar == 0 and az == 0",
+      "minimum_consecutive": 1,
+      "checkpoint_id": "dsce_slice_ctrl:RESET:SYNC-RESET:RESET-OVER-FAULT"
+    }
+  ],
+  "checkpoints": [
+    {
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:START-ACCEPT:START-ACCEPT",
+      "module": "dsce_slice_ctrl",
+      "fg": "SLICE-SEQUENCE",
+      "fc": "START-ACCEPT",
+      "ck": "START-ACCEPT",
+      "source_tags": [
+        "FG-SLICE-SEQUENCE",
+        "FC-START-ACCEPT",
+        "CK-START-ACCEPT"
+      ],
+      "line": 77,
+      "statement": "Drive `phase` at `IDLE`, `start` high, with `group_base`, `row`, and `sample_index` at nonzero values; on the next rising edge `phase` must be `LOAD` and all three position outputs must be 0.",
+      "statement_sha256": "aa0f0228edfccc36848ad646d72c744eebccf1bac4c525239738e29bee6bac14",
+      "function_point_context": "With `rst_n` high and `fault` low, when a rising edge samples `phase` reporting `IDLE` and samples `start` high, the next `phase` value is `LOAD`, and `group_base`, `row`, and `sample_index` all become 0. When the same edge samples `start` low, all four outputs hold. Sampling `start` high while `phase` reports any value other than `IDLE` produces no change in `phase`, `group_base`, `row`, or `sample_index`. Source: `rtl/dsce_slice_ctrl.sv:32-37`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:START-ACCEPT:START-IDLE-HOLD",
+      "module": "dsce_slice_ctrl",
+      "fg": "SLICE-SEQUENCE",
+      "fc": "START-ACCEPT",
+      "ck": "START-IDLE-HOLD",
+      "source_tags": [
+        "FG-SLICE-SEQUENCE",
+        "FC-START-ACCEPT",
+        "CK-START-IDLE-HOLD"
+      ],
+      "line": 78,
+      "statement": "Drive `phase` at `IDLE` with `start` low for at least two consecutive rising edges; `phase` must remain `IDLE` and all three position outputs must retain their values.",
+      "statement_sha256": "c204f0c9fba73e22ff96ae95883640505a36e744237d821eac8382c3f46eca2c",
+      "function_point_context": "With `rst_n` high and `fault` low, when a rising edge samples `phase` reporting `IDLE` and samples `start` high, the next `phase` value is `LOAD`, and `group_base`, `row`, and `sample_index` all become 0. When the same edge samples `start` low, all four outputs hold. Sampling `start` high while `phase` reports any value other than `IDLE` produces no change in `phase`, `group_base`, `row`, or `sample_index`. Source: `rtl/dsce_slice_ctrl.sv:32-37`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:START-ACCEPT:START-IGNORED",
+      "module": "dsce_slice_ctrl",
+      "fg": "SLICE-SEQUENCE",
+      "fc": "START-ACCEPT",
+      "ck": "START-IGNORED",
+      "source_tags": [
+        "FG-SLICE-SEQUENCE",
+        "FC-START-ACCEPT",
+        "CK-START-IGNORED"
+      ],
+      "line": 79,
+      "statement": "While `phase` reports a reachable value other than `IDLE`, hold `start` high for at least two rising edges; `phase` and all three position outputs must follow the rules for that phase and must not restart at `LOAD`.",
+      "statement_sha256": "2c3145dac5f112deeaf37cda186d90992f106934c6918c23444726f34e3d7077",
+      "function_point_context": "With `rst_n` high and `fault` low, when a rising edge samples `phase` reporting `IDLE` and samples `start` high, the next `phase` value is `LOAD`, and `group_base`, `row`, and `sample_index` all become 0. When the same edge samples `start` low, all four outputs hold. Sampling `start` high while `phase` reports any value other than `IDLE` produces no change in `phase`, `group_base`, `row`, or `sample_index`. Source: `rtl/dsce_slice_ctrl.sv:32-37`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-LOAD:LINE-WAIT",
+      "module": "dsce_slice_ctrl",
+      "fg": "SLICE-SEQUENCE",
+      "fc": "LINE-LOAD",
+      "ck": "LINE-WAIT",
+      "source_tags": [
+        "FG-SLICE-SEQUENCE",
+        "FC-LINE-LOAD",
+        "CK-LINE-WAIT"
+      ],
+      "line": 88,
+      "statement": "With `phase` at `LOAD` and `line_full` low for at least three rising edges, `phase` must remain `LOAD` and all three position outputs must hold.",
+      "statement_sha256": "14ca707fca67ae3bc9a3b8ce6e2acf1c82921ea10421731501eea6aab43c7b93",
+      "function_point_context": "While `phase` reports `LOAD`, a rising edge that samples `line_full` low leaves `phase` at `LOAD` and leaves `group_base`, `row`, and `sample_index` unchanged. A rising edge that samples `line_full` high changes `phase` to `GROUP_INIT` and leaves `group_base`, `row`, and `sample_index` unchanged. Source: `rtl/dsce_slice_ctrl.sv:38`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-LOAD:LINE-ACCEPT",
+      "module": "dsce_slice_ctrl",
+      "fg": "SLICE-SEQUENCE",
+      "fc": "LINE-LOAD",
+      "ck": "LINE-ACCEPT",
+      "source_tags": [
+        "FG-SLICE-SEQUENCE",
+        "FC-LINE-LOAD",
+        "CK-LINE-ACCEPT"
+      ],
+      "line": 89,
+      "statement": "With `phase` at `LOAD` and `line_full` high at a rising edge, `phase` must be `GROUP_INIT` on the next edge and all three position outputs must be unchanged from the previous edge.",
+      "statement_sha256": "45b3ce36a3dc9970376c9fa42aed516ceb084ce693a7a3aecc8488d621d5a30b",
+      "function_point_context": "While `phase` reports `LOAD`, a rising edge that samples `line_full` low leaves `phase` at `LOAD` and leaves `group_base`, `row`, and `sample_index` unchanged. A rising edge that samples `line_full` high changes `phase` to `GROUP_INIT` and leaves `group_base`, `row`, and `sample_index` unchanged. Source: `rtl/dsce_slice_ctrl.sv:38`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-ADVANCE:ROW-INCREMENT",
+      "module": "dsce_slice_ctrl",
+      "fg": "SLICE-SEQUENCE",
+      "fc": "LINE-ADVANCE",
+      "ck": "ROW-INCREMENT",
+      "source_tags": [
+        "FG-SLICE-SEQUENCE",
+        "FC-LINE-ADVANCE",
+        "CK-ROW-INCREMENT"
+      ],
+      "line": 98,
+      "statement": "With `phase` at `NEXT_LINE`, `row` at 0, `group_base` nonzero, and `cfg.slice_height` at 3, one rising edge must produce `phase` = `LOAD`, `row` = 1, and `group_base` = 0.",
+      "statement_sha256": "90b1609aac13be2acd8dd0cd9f6cf6976afa11b7dcdffa928b90bbe9c5065043",
+      "function_point_context": "While `phase` reports `NEXT_LINE`, a rising edge that samples `row + 1` not equal to `cfg.slice_height` changes `phase` to `LOAD`, increments `row` by 1 with 16-bit arithmetic, and clears `group_base` to 0; `sample_index` is unchanged. A rising edge that samples `row + 1` equal to `cfg.slice_height` changes `phase` to `FLUSH_WAIT` and leaves `row`, `group_base`, and `sample_index` unchanged. Source: `rtl/dsce_slice_ctrl.sv:58-65`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-ADVANCE:LAST-LINE-END",
+      "module": "dsce_slice_ctrl",
+      "fg": "SLICE-SEQUENCE",
+      "fc": "LINE-ADVANCE",
+      "ck": "LAST-LINE-END",
+      "source_tags": [
+        "FG-SLICE-SEQUENCE",
+        "FC-LINE-ADVANCE",
+        "CK-LAST-LINE-END"
+      ],
+      "line": 99,
+      "statement": "With `phase` at `NEXT_LINE`, `row + 1` equal to `cfg.slice_height`, and `group_base` nonzero, one rising edge must produce `phase` = `FLUSH_WAIT` with `row` and `group_base` unchanged.",
+      "statement_sha256": "2d647d91d419d0861f3c5c73b43c0f91c2b6ba2ad08f9f633d43da2b0d21b85f",
+      "function_point_context": "While `phase` reports `NEXT_LINE`, a rising edge that samples `row + 1` not equal to `cfg.slice_height` changes `phase` to `LOAD`, increments `row` by 1 with 16-bit arithmetic, and clears `group_base` to 0; `sample_index` is unchanged. A rising edge that samples `row + 1` equal to `cfg.slice_height` changes `phase` to `FLUSH_WAIT` and leaves `row`, `group_base`, and `sample_index` unchanged. Source: `rtl/dsce_slice_ctrl.sv:58-65`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-VLC",
+      "module": "dsce_slice_ctrl",
+      "fg": "SLICE-SEQUENCE",
+      "fc": "PHASE-PROGRESS",
+      "ck": "UNCONDITIONAL-VLC",
+      "source_tags": [
+        "FG-SLICE-SEQUENCE",
+        "FC-PHASE-PROGRESS",
+        "CK-UNCONDITIONAL-VLC"
+      ],
+      "line": 108,
+      "statement": "With `phase` at `VLC_INIT` and all handshake inputs low, one rising edge must produce `phase` = `VLC_UNIT` with all position outputs unchanged.",
+      "statement_sha256": "f9fae12a60bdfc8ccdb9c06787cf322facd191a4515e952809ad635434266bdd",
+      "function_point_context": "With `rst_n` high and `fault` low, the phase moves `VLC_INIT` to `VLC_UNIT`, `COMMIT` to `RATE`, `FINALIZE` to `OUTPUT_DATA`, and `COMPLETE` to `IDLE` on the next rising edge without any external qualification; the handshake levels `mux_push_ready`, `mux_drained`, `drain_complete`, and `output_drained` are not consulted for these four moves. `group_base`, `row`, and `sample_index` hold on each of these moves. Source: `rtl/dsce_slice_ctrl.sv:48-70`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-COMMIT",
+      "module": "dsce_slice_ctrl",
+      "fg": "SLICE-SEQUENCE",
+      "fc": "PHASE-PROGRESS",
+      "ck": "UNCONDITIONAL-COMMIT",
+      "source_tags": [
+        "FG-SLICE-SEQUENCE",
+        "FC-PHASE-PROGRESS",
+        "CK-UNCONDITIONAL-COMMIT"
+      ],
+      "line": 109,
+      "statement": "With `phase` at `COMMIT`, `mux_push_ready` low, and `mux_drained` low, one rising edge must produce `phase` = `RATE` with all position outputs unchanged.",
+      "statement_sha256": "20617efef120056ae8af3e5a3d2adadc0c7e8b136eeb7af3318cd4dae6b9cb37",
+      "function_point_context": "With `rst_n` high and `fault` low, the phase moves `VLC_INIT` to `VLC_UNIT`, `COMMIT` to `RATE`, `FINALIZE` to `OUTPUT_DATA`, and `COMPLETE` to `IDLE` on the next rising edge without any external qualification; the handshake levels `mux_push_ready`, `mux_drained`, `drain_complete`, and `output_drained` are not consulted for these four moves. `group_base`, `row`, and `sample_index` hold on each of these moves. Source: `rtl/dsce_slice_ctrl.sv:48-70`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-FINALIZE",
+      "module": "dsce_slice_ctrl",
+      "fg": "SLICE-SEQUENCE",
+      "fc": "PHASE-PROGRESS",
+      "ck": "UNCONDITIONAL-FINALIZE",
+      "source_tags": [
+        "FG-SLICE-SEQUENCE",
+        "FC-PHASE-PROGRESS",
+        "CK-UNCONDITIONAL-FINALIZE"
+      ],
+      "line": 110,
+      "statement": "With `phase` at `FINALIZE` and `drain_complete` and `output_drained` both low, one rising edge must produce `phase` = `OUTPUT_DATA` with all position outputs unchanged.",
+      "statement_sha256": "94b965bebed0c4625fcdcc05c25697606fac139cac3d9256b7c6e50560961e48",
+      "function_point_context": "With `rst_n` high and `fault` low, the phase moves `VLC_INIT` to `VLC_UNIT`, `COMMIT` to `RATE`, `FINALIZE` to `OUTPUT_DATA`, and `COMPLETE` to `IDLE` on the next rising edge without any external qualification; the handshake levels `mux_push_ready`, `mux_drained`, `drain_complete`, and `output_drained` are not consulted for these four moves. `group_base`, `row`, and `sample_index` hold on each of these moves. Source: `rtl/dsce_slice_ctrl.sv:48-70`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-COMPLETE",
+      "module": "dsce_slice_ctrl",
+      "fg": "SLICE-SEQUENCE",
+      "fc": "PHASE-PROGRESS",
+      "ck": "UNCONDITIONAL-COMPLETE",
+      "source_tags": [
+        "FG-SLICE-SEQUENCE",
+        "FC-PHASE-PROGRESS",
+        "CK-UNCONDITIONAL-COMPLETE"
+      ],
+      "line": 111,
+      "statement": "With `phase` at `COMPLETE` and `start` low, one rising edge must produce `phase` = `IDLE`; `group_base`, `row`, and `sample_index` must retain their pre-edge values rather than being cleared.",
+      "statement_sha256": "c30365a895e2ad0a6a53b7782680bbc92586454de8b146eaed573d99c3935db8",
+      "function_point_context": "With `rst_n` high and `fault` low, the phase moves `VLC_INIT` to `VLC_UNIT`, `COMMIT` to `RATE`, `FINALIZE` to `OUTPUT_DATA`, and `COMPLETE` to `IDLE` on the next rising edge without any external qualification; the handshake levels `mux_push_ready`, `mux_drained`, `drain_complete`, and `output_drained` are not consulted for these four moves. `group_base`, `row`, and `sample_index` hold on each of these moves. Source: `rtl/dsce_slice_ctrl.sv:48-70`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:PREDICT-SAMPLES:PREDICT-GATE",
+      "module": "dsce_slice_ctrl",
+      "fg": "GROUP-ROW",
+      "fc": "PREDICT-SAMPLES",
+      "ck": "PREDICT-GATE",
+      "source_tags": [
+        "FG-GROUP-ROW",
+        "FC-PREDICT-SAMPLES",
+        "CK-PREDICT-GATE"
+      ],
+      "line": 129,
+      "statement": "Check all four cases with `rst_n` high and `fault` low: (1) `row == 0` and `prediction_valid == 0` — `phase` becomes `PREDICT` on the next rising edge and `sample_index` becomes 0; (2) `row == 0` and `prediction_valid == 1` — `phase` becomes `PREDICT` and `sample_index` becomes 0; (3) `row > 0` and `prediction_valid == 0` — `phase` remains `GROUP_INIT` and `sample_index` retains its previous value; (4) `row > 0` and `prediction_valid == 1` — `phase` becomes `PREDICT` and `sample_index` becomes 0. In all four cases `group_base` and `row` must be unchanged.",
+      "statement_sha256": "0f82ec37e27ae624f6aee3bb65e4b7ee0ef9557005e72a8ea445f6c7c187e824",
+      "function_point_context": "With `rst_n` high and `fault` low, at a rising edge where `phase` reports `GROUP_INIT`: if `row` equals 0 or `prediction_valid` is sampled high, the next `phase` value is `PREDICT` and `sample_index` becomes 0; if `row` is nonzero and `prediction_valid` is low, `phase` remains `GROUP_INIT` and `sample_index` retains its previous value. In all four combinations, `group_base` and `row` remain unchanged. Source: `rtl/dsce_slice_ctrl.sv:39-42`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:SAMPLE-WALK:SAMPLE-INCREMENT",
+      "module": "dsce_slice_ctrl",
+      "fg": "GROUP-ROW",
+      "fc": "SAMPLE-WALK",
+      "ck": "SAMPLE-INCREMENT",
+      "source_tags": [
+        "FG-GROUP-ROW",
+        "FC-SAMPLE-WALK",
+        "CK-SAMPLE-INCREMENT"
+      ],
+      "line": 138,
+      "statement": "With `phase` at `PREDICT`, `group_base` at 0, derived width at 8, and `sample_index` at 1, one rising edge must produce `sample_index` = 2 and `phase` must remain `PREDICT`.",
+      "statement_sha256": "fd305520320464dd3c94060932c1d7d62c488b8f34682fb85fcaf44efb8c2c10",
+      "function_point_context": "While `phase` reports `PREDICT`, a rising edge that samples `sample_index` equal to 2, or samples `group_base + sample_index + 1` equal to the derived width, changes `phase` to `VLC_INIT` and leaves `sample_index` unchanged. Any other rising edge at `PREDICT` increments `sample_index` by 1 and leaves `phase` at `PREDICT`. `group_base` and `row` hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:43-47`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:SAMPLE-WALK:SAMPLE-LIMIT",
+      "module": "dsce_slice_ctrl",
+      "fg": "GROUP-ROW",
+      "fc": "SAMPLE-WALK",
+      "ck": "SAMPLE-LIMIT",
+      "source_tags": [
+        "FG-GROUP-ROW",
+        "FC-SAMPLE-WALK",
+        "CK-SAMPLE-LIMIT"
+      ],
+      "line": 139,
+      "statement": "With `phase` at `PREDICT`, `sample_index` at 2, and `group_base + 3` less than the derived width, one rising edge must produce `phase` = `VLC_INIT` with `sample_index` still 2.",
+      "statement_sha256": "c3c39772cd46b4e1084f25dc78845f12d7dd6e39dd51f7b46a487c2a5a6fb495",
+      "function_point_context": "While `phase` reports `PREDICT`, a rising edge that samples `sample_index` equal to 2, or samples `group_base + sample_index + 1` equal to the derived width, changes `phase` to `VLC_INIT` and leaves `sample_index` unchanged. Any other rising edge at `PREDICT` increments `sample_index` by 1 and leaves `phase` at `PREDICT`. `group_base` and `row` hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:43-47`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:SAMPLE-WALK:WIDTH-BOUNDARY",
+      "module": "dsce_slice_ctrl",
+      "fg": "GROUP-ROW",
+      "fc": "SAMPLE-WALK",
+      "ck": "WIDTH-BOUNDARY",
+      "source_tags": [
+        "FG-GROUP-ROW",
+        "FC-SAMPLE-WALK",
+        "CK-WIDTH-BOUNDARY"
+      ],
+      "line": 140,
+      "statement": "With `phase` at `PREDICT`, `group_base` at 3, derived width at 5, and `sample_index` at 1, one rising edge must produce `phase` = `VLC_INIT` with `sample_index` still 1, because `3 + 1 + 1` equals the width before index 2 is reached.",
+      "statement_sha256": "326654b9065fcb1661dba289ca0bcd88942cc59882f0bb03dee3ecdc27ec5f09",
+      "function_point_context": "While `phase` reports `PREDICT`, a rising edge that samples `sample_index` equal to 2, or samples `group_base + sample_index + 1` equal to the derived width, changes `phase` to `VLC_INIT` and leaves `sample_index` unchanged. Any other rising edge at `PREDICT` increments `sample_index` by 1 and leaves `phase` at `PREDICT`. `group_base` and `row` hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:43-47`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-RATE:GROUP-INCREMENT:GROUP-ADVANCE",
+      "module": "dsce_slice_ctrl",
+      "fg": "GROUP-RATE",
+      "fc": "GROUP-INCREMENT",
+      "ck": "GROUP-ADVANCE",
+      "source_tags": [
+        "FG-GROUP-RATE",
+        "FC-GROUP-INCREMENT",
+        "CK-GROUP-ADVANCE"
+      ],
+      "line": 158,
+      "statement": "With `phase` at `RATE`, `group_base` at 0, and derived width at 8, one rising edge must produce `phase` = `GROUP_INIT` and `group_base` = 3.",
+      "statement_sha256": "1c7076202ac39e9f8ccf98bd9e19052eb5b1192cef7c95e114b0e3182009cc7a",
+      "function_point_context": "While `phase` reports `RATE`, a rising edge that samples `group_base + 3` strictly less than the derived width changes `group_base` to `group_base + 3` with 16-bit arithmetic and changes `phase` to `GROUP_INIT`; `row` and `sample_index` hold. A rising edge that samples `group_base + 3` greater than or equal to the derived width leaves `group_base` unchanged and changes `phase` to `NEXT_LINE`; `row` and `sample_index` hold. Source: `rtl/dsce_slice_ctrl.sv:51-57`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-RATE:GROUP-INCREMENT:GROUP-END",
+      "module": "dsce_slice_ctrl",
+      "fg": "GROUP-RATE",
+      "fc": "GROUP-INCREMENT",
+      "ck": "GROUP-END",
+      "source_tags": [
+        "FG-GROUP-RATE",
+        "FC-GROUP-INCREMENT",
+        "CK-GROUP-END"
+      ],
+      "line": 159,
+      "statement": "With `phase` at `RATE`, `group_base` at 6, and derived width at 8, one rising edge must produce `phase` = `NEXT_LINE` and `group_base` must remain 6.",
+      "statement_sha256": "09984f59dc35882842e65d2cdcb7dac2c90966be98f9cfba5966b1998754e2ae",
+      "function_point_context": "While `phase` reports `RATE`, a rising edge that samples `group_base + 3` strictly less than the derived width changes `group_base` to `group_base + 3` with 16-bit arithmetic and changes `phase` to `GROUP_INIT`; `row` and `sample_index` hold. A rising edge that samples `group_base + 3` greater than or equal to the derived width leaves `group_base` unchanged and changes `phase` to `NEXT_LINE`; `row` and `sample_index` hold. Source: `rtl/dsce_slice_ctrl.sv:51-57`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:GROUP-RATE:GROUP-INCREMENT:GROUP-BOUNDARY",
+      "module": "dsce_slice_ctrl",
+      "fg": "GROUP-RATE",
+      "fc": "GROUP-INCREMENT",
+      "ck": "GROUP-BOUNDARY",
+      "source_tags": [
+        "FG-GROUP-RATE",
+        "FC-GROUP-INCREMENT",
+        "CK-GROUP-BOUNDARY"
+      ],
+      "line": 160,
+      "statement": "With `phase` at `RATE`, `group_base` at 3, and derived width at 6, one rising edge must produce `phase` = `NEXT_LINE` and `group_base` must remain 3, because the sum equals the width.",
+      "statement_sha256": "2ef5cf9ab736eb4d9c29994874885bd01fd31e72cc305808089605447f920ffd",
+      "function_point_context": "While `phase` reports `RATE`, a rising edge that samples `group_base + 3` strictly less than the derived width changes `group_base` to `group_base + 3` with 16-bit arithmetic and changes `phase` to `GROUP_INIT`; `row` and `sample_index` hold. A rising edge that samples `group_base + 3` greater than or equal to the derived width leaves `group_base` unchanged and changes `phase` to `NEXT_LINE`; `row` and `sample_index` hold. Source: `rtl/dsce_slice_ctrl.sv:51-57`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:VLC-HANDSHAKE:VLC-PUSH:VLC-WAIT",
+      "module": "dsce_slice_ctrl",
+      "fg": "VLC-HANDSHAKE",
+      "fc": "VLC-PUSH",
+      "ck": "VLC-WAIT",
+      "source_tags": [
+        "FG-VLC-HANDSHAKE",
+        "FC-VLC-PUSH",
+        "CK-VLC-WAIT"
+      ],
+      "line": 178,
+      "statement": "With `phase` at `VLC_UNIT` and `mux_push_ready` low for at least three consecutive rising edges, `phase` must remain `VLC_UNIT` and all position outputs must hold.",
+      "statement_sha256": "797012c248be32c74472b89b19fab6ec0bd54e6fdf38d246fcad0b1cf0e93504",
+      "function_point_context": "While `phase` reports `VLC_UNIT`, a rising edge that samples `mux_push_ready` high changes `phase` to `COMMIT` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `mux_push_ready` low holds `phase` at `VLC_UNIT` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:49`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:VLC-HANDSHAKE:VLC-PUSH:VLC-ACCEPT",
+      "module": "dsce_slice_ctrl",
+      "fg": "VLC-HANDSHAKE",
+      "fc": "VLC-PUSH",
+      "ck": "VLC-ACCEPT",
+      "source_tags": [
+        "FG-VLC-HANDSHAKE",
+        "FC-VLC-PUSH",
+        "CK-VLC-ACCEPT"
+      ],
+      "line": 179,
+      "statement": "With `phase` at `VLC_UNIT` and `mux_push_ready` high at a rising edge, `phase` must be `COMMIT` on the next edge with all position outputs unchanged.",
+      "statement_sha256": "aebb218edc95976af42c7f1edeaebf57c1030e4a79dd14b31b81b33997ca6a6d",
+      "function_point_context": "While `phase` reports `VLC_UNIT`, a rising edge that samples `mux_push_ready` high changes `phase` to `COMMIT` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `mux_push_ready` low holds `phase` at `VLC_UNIT` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:49`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:FLUSH-DRAIN:FLUSH-WAIT",
+      "module": "dsce_slice_ctrl",
+      "fg": "FLUSH-OUTPUT",
+      "fc": "FLUSH-DRAIN",
+      "ck": "FLUSH-WAIT",
+      "source_tags": [
+        "FG-FLUSH-OUTPUT",
+        "FC-FLUSH-DRAIN",
+        "CK-FLUSH-WAIT"
+      ],
+      "line": 197,
+      "statement": "With `phase` at `FLUSH_WAIT`, `mux_drained` low for at least three rising edges, and `cfg.vbr_enable` nonzero, `phase` must remain `FLUSH_WAIT` and all position outputs must hold.",
+      "statement_sha256": "44e9c4754b2c8985e81c3707ff4fd34d2e867c94d85b95b4ee382f59255fc9c6",
+      "function_point_context": "While `phase` reports `FLUSH_WAIT`, a rising edge that samples `mux_drained` low leaves `phase` at `FLUSH_WAIT` and holds `group_base`, `row`, and `sample_index`. A rising edge that samples `mux_drained` high changes `phase` to `VBR_DRAIN` when `cfg.vbr_enable` is nonzero and to `FINALIZE` when `cfg.vbr_enable` is zero; all three position outputs hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:66`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:FLUSH-DRAIN:FLUSH-VBR-PATH",
+      "module": "dsce_slice_ctrl",
+      "fg": "FLUSH-OUTPUT",
+      "fc": "FLUSH-DRAIN",
+      "ck": "FLUSH-VBR-PATH",
+      "source_tags": [
+        "FG-FLUSH-OUTPUT",
+        "FC-FLUSH-DRAIN",
+        "CK-FLUSH-VBR-PATH"
+      ],
+      "line": 198,
+      "statement": "With `phase` at `FLUSH_WAIT`, `cfg.vbr_enable` nonzero, and `mux_drained` high at a rising edge, `phase` must be `VBR_DRAIN` on the next edge with all position outputs unchanged.",
+      "statement_sha256": "07a1d70b7de2f712982f2dbebd42b9900cf14225c89f58ce32f4acb06c510acb",
+      "function_point_context": "While `phase` reports `FLUSH_WAIT`, a rising edge that samples `mux_drained` low leaves `phase` at `FLUSH_WAIT` and holds `group_base`, `row`, and `sample_index`. A rising edge that samples `mux_drained` high changes `phase` to `VBR_DRAIN` when `cfg.vbr_enable` is nonzero and to `FINALIZE` when `cfg.vbr_enable` is zero; all three position outputs hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:66`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:FLUSH-DRAIN:FLUSH-NO-VBR-PATH",
+      "module": "dsce_slice_ctrl",
+      "fg": "FLUSH-OUTPUT",
+      "fc": "FLUSH-DRAIN",
+      "ck": "FLUSH-NO-VBR-PATH",
+      "source_tags": [
+        "FG-FLUSH-OUTPUT",
+        "FC-FLUSH-DRAIN",
+        "CK-FLUSH-NO-VBR-PATH"
+      ],
+      "line": 199,
+      "statement": "With `phase` at `FLUSH_WAIT`, `cfg.vbr_enable` zero, and `mux_drained` high at a rising edge, `phase` must be `FINALIZE` on the next edge with all position outputs unchanged.",
+      "statement_sha256": "85b12868a111c3448cde101745a2ab3a99875552c3e8c9fd6e9d4005bc28e5cf",
+      "function_point_context": "While `phase` reports `FLUSH_WAIT`, a rising edge that samples `mux_drained` low leaves `phase` at `FLUSH_WAIT` and holds `group_base`, `row`, and `sample_index`. A rising edge that samples `mux_drained` high changes `phase` to `VBR_DRAIN` when `cfg.vbr_enable` is nonzero and to `FINALIZE` when `cfg.vbr_enable` is zero; all three position outputs hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:66`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:VBR-DRAIN:VBR-WAIT",
+      "module": "dsce_slice_ctrl",
+      "fg": "FLUSH-OUTPUT",
+      "fc": "VBR-DRAIN",
+      "ck": "VBR-WAIT",
+      "source_tags": [
+        "FG-FLUSH-OUTPUT",
+        "FC-VBR-DRAIN",
+        "CK-VBR-WAIT"
+      ],
+      "line": 208,
+      "statement": "With `phase` at `VBR_DRAIN` and `drain_complete` low for at least three rising edges, `phase` must remain `VBR_DRAIN` and all position outputs must hold.",
+      "statement_sha256": "a86434636ee8630fe8a2edc3afbdf555fc2c713f7de8717a41511fdf119af407",
+      "function_point_context": "While `phase` reports `VBR_DRAIN`, a rising edge that samples `drain_complete` high changes `phase` to `FINALIZE` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `drain_complete` low holds `phase` at `VBR_DRAIN` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:67`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:VBR-DRAIN:VBR-DONE",
+      "module": "dsce_slice_ctrl",
+      "fg": "FLUSH-OUTPUT",
+      "fc": "VBR-DRAIN",
+      "ck": "VBR-DONE",
+      "source_tags": [
+        "FG-FLUSH-OUTPUT",
+        "FC-VBR-DRAIN",
+        "CK-VBR-DONE"
+      ],
+      "line": 209,
+      "statement": "With `phase` at `VBR_DRAIN` and `drain_complete` high at a rising edge, `phase` must be `FINALIZE` on the next edge with all position outputs unchanged.",
+      "statement_sha256": "59034168753eb75be3bbf65efbec602c50bc874f93371d0b11a1f6bb9a09e27d",
+      "function_point_context": "While `phase` reports `VBR_DRAIN`, a rising edge that samples `drain_complete` high changes `phase` to `FINALIZE` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `drain_complete` low holds `phase` at `VBR_DRAIN` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:67`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:OUTPUT-DRAIN:OUTPUT-WAIT",
+      "module": "dsce_slice_ctrl",
+      "fg": "FLUSH-OUTPUT",
+      "fc": "OUTPUT-DRAIN",
+      "ck": "OUTPUT-WAIT",
+      "source_tags": [
+        "FG-FLUSH-OUTPUT",
+        "FC-OUTPUT-DRAIN",
+        "CK-OUTPUT-WAIT"
+      ],
+      "line": 218,
+      "statement": "With `phase` at `OUTPUT_DATA` and `output_drained` low for at least three rising edges, `phase` must remain `OUTPUT_DATA` and all position outputs must hold.",
+      "statement_sha256": "8c06cb0cee62b6e2c11b6732869f9c1c2e94f80a962c63746c8f6f717a48acac",
+      "function_point_context": "While `phase` reports `OUTPUT_DATA`, a rising edge that samples `output_drained` high changes `phase` to `COMPLETE` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `output_drained` low holds `phase` at `OUTPUT_DATA` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:69`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:OUTPUT-DRAIN:OUTPUT-DONE",
+      "module": "dsce_slice_ctrl",
+      "fg": "FLUSH-OUTPUT",
+      "fc": "OUTPUT-DRAIN",
+      "ck": "OUTPUT-DONE",
+      "source_tags": [
+        "FG-FLUSH-OUTPUT",
+        "FC-OUTPUT-DRAIN",
+        "CK-OUTPUT-DONE"
+      ],
+      "line": 219,
+      "statement": "With `phase` at `OUTPUT_DATA` and `output_drained` high at a rising edge, `phase` must be `COMPLETE` on the next edge with all position outputs unchanged.",
+      "statement_sha256": "617f70f276d3fa9db80c6e45836b29e7db06e70fccf97b1c2b6cbb3169ebcde7",
+      "function_point_context": "While `phase` reports `OUTPUT_DATA`, a rising edge that samples `output_drained` high changes `phase` to `COMPLETE` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `output_drained` low holds `phase` at `OUTPUT_DATA` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:69`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-DIRECT",
+      "module": "dsce_slice_ctrl",
+      "fg": "WIDTH-CONFIG",
+      "fc": "DERIVED-WIDTH",
+      "ck": "WIDTH-DIRECT",
+      "source_tags": [
+        "FG-WIDTH-CONFIG",
+        "FC-DERIVED-WIDTH",
+        "CK-WIDTH-DIRECT"
+      ],
+      "line": 237,
+      "statement": "With `cfg.slice_width` = 4 and both native flags zero, from `phase` = `PREDICT`, `group_base` = 0, and `sample_index` = 1, one rising edge must increment `sample_index` to 2 and keep `phase` = `PREDICT`; with the width shifted to 2 the same edge would instead terminate the group.",
+      "statement_sha256": "cf4eca2f9da1c782f9b6e27fa5e4a59190e6daad77cd9647f1d5546be85aad1a",
+      "function_point_context": "The comparison width equals `cfg.slice_width` when both `cfg.native_422` and `cfg.native_420` are zero, and equals the two's-complement arithmetic right shift by one of `cfg.slice_width` when either or both flags are nonzero. This width is the right-hand operand of the `PREDICT` termination comparison `group_base + sample_index + 1 == width` and of the `RATE` comparison `group_base + 3 >= width`. Source: `rtl/dsce_slice_ctrl.sv:19-20,44,52`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-NATIVE-422",
+      "module": "dsce_slice_ctrl",
+      "fg": "WIDTH-CONFIG",
+      "fc": "DERIVED-WIDTH",
+      "ck": "WIDTH-NATIVE-422",
+      "source_tags": [
+        "FG-WIDTH-CONFIG",
+        "FC-DERIVED-WIDTH",
+        "CK-WIDTH-NATIVE-422"
+      ],
+      "line": 238,
+      "statement": "With `cfg.slice_width` = 4 and `cfg.native_422` = 1, from `phase` = `PREDICT`, `group_base` = 0, and `sample_index` = 1, one rising edge must produce `phase` = `VLC_INIT` with `sample_index` still 1, because the derived width is 2 and `0 + 1 + 1` equals it.",
+      "statement_sha256": "6240611a704aa870f6698e153fdaba828fd5c385522c77a78678dac55429fda6",
+      "function_point_context": "The comparison width equals `cfg.slice_width` when both `cfg.native_422` and `cfg.native_420` are zero, and equals the two's-complement arithmetic right shift by one of `cfg.slice_width` when either or both flags are nonzero. This width is the right-hand operand of the `PREDICT` termination comparison `group_base + sample_index + 1 == width` and of the `RATE` comparison `group_base + 3 >= width`. Source: `rtl/dsce_slice_ctrl.sv:19-20,44,52`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-NATIVE-420",
+      "module": "dsce_slice_ctrl",
+      "fg": "WIDTH-CONFIG",
+      "fc": "DERIVED-WIDTH",
+      "ck": "WIDTH-NATIVE-420",
+      "source_tags": [
+        "FG-WIDTH-CONFIG",
+        "FC-DERIVED-WIDTH",
+        "CK-WIDTH-NATIVE-420"
+      ],
+      "line": 239,
+      "statement": "With `cfg.slice_width` = 4 and `cfg.native_420` = 1, from `phase` = `PREDICT`, `group_base` = 0, and `sample_index` = 1, one rising edge must produce `phase` = `VLC_INIT` with `sample_index` still 1, because the derived width is 2.",
+      "statement_sha256": "5906cac4105b7ab49480e996ce2b795665f5a3ab28240e30d7b1b430725a4836",
+      "function_point_context": "The comparison width equals `cfg.slice_width` when both `cfg.native_422` and `cfg.native_420` are zero, and equals the two's-complement arithmetic right shift by one of `cfg.slice_width` when either or both flags are nonzero. This width is the right-hand operand of the `PREDICT` termination comparison `group_base + sample_index + 1 == width` and of the `RATE` comparison `group_base + 3 >= width`. Source: `rtl/dsce_slice_ctrl.sv:19-20,44,52`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-BOTH-FLAGS",
+      "module": "dsce_slice_ctrl",
+      "fg": "WIDTH-CONFIG",
+      "fc": "DERIVED-WIDTH",
+      "ck": "WIDTH-BOTH-FLAGS",
+      "source_tags": [
+        "FG-WIDTH-CONFIG",
+        "FC-DERIVED-WIDTH",
+        "CK-WIDTH-BOTH-FLAGS"
+      ],
+      "line": 240,
+      "statement": "With `cfg.slice_width` = 4 and both `cfg.native_422` and `cfg.native_420` = 1, from `phase` = `PREDICT`, `group_base` = 0, and `sample_index` = 1, one rising edge must produce `phase` = `VLC_INIT` with `sample_index` still 1, confirming that either flag alone enables a single shift and the two do not compound.",
+      "statement_sha256": "c42064195ac3d89a6de120224002cd3b589a38dd4bd8d8d38df8b3f6026204a6",
+      "function_point_context": "The comparison width equals `cfg.slice_width` when both `cfg.native_422` and `cfg.native_420` are zero, and equals the two's-complement arithmetic right shift by one of `cfg.slice_width` when either or both flags are nonzero. This width is the right-hand operand of the `PREDICT` termination comparison `group_base + sample_index + 1 == width` and of the `RATE` comparison `group_base + 3 >= width`. Source: `rtl/dsce_slice_ctrl.sv:19-20,44,52`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:FAULT:FAULT-OVERRIDE:FAULT-FROM-ACTIVE",
+      "module": "dsce_slice_ctrl",
+      "fg": "FAULT",
+      "fc": "FAULT-OVERRIDE",
+      "ck": "FAULT-FROM-ACTIVE",
+      "source_tags": [
+        "FG-FAULT",
+        "FC-FAULT-OVERRIDE",
+        "CK-FAULT-FROM-ACTIVE"
+      ],
+      "line": 268,
+      "statement": "With `phase` at `PREDICT`, `sample_index` nonzero, and `fault` high at a rising edge that also has `prediction_valid` high, `phase` must become `FAULT` and all position outputs must hold.",
+      "statement_sha256": "8364fcc971544d6d8be85a4c7d3448f2934f08f3459b3a9ed53c05aba4adf120",
+      "function_point_context": "With `rst_n` high, a rising edge that samples `fault` high changes `phase` to `FAULT` from any current phase and regardless of `start`, `line_full`, `prediction_valid`, and all drain handshake levels. `group_base`, `row`, and `sample_index` hold their values on that edge. Source: `rtl/dsce_slice_ctrl.sv:28-30`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:FAULT:FAULT-OVERRIDE:FAULT-FROM-WAIT",
+      "module": "dsce_slice_ctrl",
+      "fg": "FAULT",
+      "fc": "FAULT-OVERRIDE",
+      "ck": "FAULT-FROM-WAIT",
+      "source_tags": [
+        "FG-FAULT",
+        "FC-FAULT-OVERRIDE",
+        "CK-FAULT-FROM-WAIT"
+      ],
+      "line": 269,
+      "statement": "With `phase` at `LOAD`, `line_full` high, and `fault` high at a rising edge, `phase` must become `FAULT` on the next edge instead of `GROUP_INIT`, and all position outputs must hold.",
+      "statement_sha256": "18961df3b929ee75911bec04944cbfcaa9c74b500bd74807b48a0637d3377a95",
+      "function_point_context": "With `rst_n` high, a rising edge that samples `fault` high changes `phase` to `FAULT` from any current phase and regardless of `start`, `line_full`, `prediction_valid`, and all drain handshake levels. `group_base`, `row`, and `sample_index` hold their values on that edge. Source: `rtl/dsce_slice_ctrl.sv:28-30`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:FAULT:FAULT-STICKY:FAULT-STICKY",
+      "module": "dsce_slice_ctrl",
+      "fg": "FAULT",
+      "fc": "FAULT-STICKY",
+      "ck": "FAULT-STICKY",
+      "source_tags": [
+        "FG-FAULT",
+        "FC-FAULT-STICKY",
+        "CK-FAULT-STICKY"
+      ],
+      "line": 278,
+      "statement": "After entering `FAULT`, hold `fault` low, `start` high, and all handshake levels high for at least four rising edges; `phase` must remain `FAULT` and all position outputs must hold on every edge.",
+      "statement_sha256": "4530c0a5cb1acd2c8c542b378acc99031113821f28fd182b0866164abffe939f",
+      "function_point_context": "While `phase` reports `FAULT` and `rst_n` is high, every rising edge leaves `phase` at `FAULT` regardless of `start`, `fault`, and all handshake levels, and leaves `group_base`, `row`, and `sample_index` unchanged. Only a rising edge with `rst_n` low exits `FAULT`. Source: `rtl/dsce_slice_ctrl.sv:71`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:FAULT:FAULT-STICKY:FAULT-NO-EXIT",
+      "module": "dsce_slice_ctrl",
+      "fg": "FAULT",
+      "fc": "FAULT-STICKY",
+      "ck": "FAULT-NO-EXIT",
+      "source_tags": [
+        "FG-FAULT",
+        "FC-FAULT-STICKY",
+        "CK-FAULT-NO-EXIT"
+      ],
+      "line": 279,
+      "statement": "From `phase` = `FAULT`, drive every normal input to a value that would otherwise cause progress, including `start` high and `output_drained` high; `phase` must remain `FAULT` until `rst_n` is driven low.",
+      "statement_sha256": "68d3b5c0fa3293e534363a19a91e6782340d25ac0a048e048290070c9833c37a",
+      "function_point_context": "While `phase` reports `FAULT` and `rst_n` is high, every rising edge leaves `phase` at `FAULT` regardless of `start`, `fault`, and all handshake levels, and leaves `group_base`, `row`, and `sample_index` unchanged. Only a rising edge with `rst_n` low exits `FAULT`. Source: `rtl/dsce_slice_ctrl.sv:71`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:RESET:SYNC-RESET:RESET-VALUES",
+      "module": "dsce_slice_ctrl",
+      "fg": "RESET",
+      "fc": "SYNC-RESET",
+      "ck": "RESET-VALUES",
+      "source_tags": [
+        "FG-RESET",
+        "FC-SYNC-RESET",
+        "CK-RESET-VALUES"
+      ],
+      "line": 306,
+      "statement": "From any reachable phase with nonzero `group_base`, `row`, and `sample_index`, drive `rst_n` low for one rising edge; `phase` must be `IDLE` and all three position outputs must be 0 on that edge.",
+      "statement_sha256": "d05973c5d86d834f0d8768c087c8c1736601fef1450a8bd990ae7f8ca559badb",
+      "function_point_context": "On a rising edge that samples `rst_n` low, `phase` becomes `IDLE`, `group_base` becomes 0, `row` becomes 0, and `sample_index` becomes 0, independent of `fault`, `start`, `cfg`, and all handshake levels. `rst_n` is sampled only on rising edges; no output changes solely because `rst_n` changes between edges. Source: `rtl/dsce_slice_ctrl.sv:22-27`.\n\n**Check points:**",
+      "scope": "selected"
+    },
+    {
+      "checkpoint_id": "dsce_slice_ctrl:RESET:SYNC-RESET:RESET-OVER-FAULT",
+      "module": "dsce_slice_ctrl",
+      "fg": "RESET",
+      "fc": "SYNC-RESET",
+      "ck": "RESET-OVER-FAULT",
+      "source_tags": [
+        "FG-RESET",
+        "FC-SYNC-RESET",
+        "CK-RESET-OVER-FAULT"
+      ],
+      "line": 308,
+      "statement": "With `phase` at `FAULT` and `fault` high, drive `rst_n` low at a rising edge; `phase` must become `IDLE` and all three position outputs must be 0, demonstrating that reset overrides fault.",
+      "statement_sha256": "0c12c06f5f574f5fd503b38229aa67975f04e9f3dd0068d61780893ac30a7854",
+      "function_point_context": "On a rising edge that samples `rst_n` low, `phase` becomes `IDLE`, `group_base` becomes 0, `row` becomes 0, and `sample_index` becomes 0, independent of `fault`, `start`, `cfg`, and all handshake levels. `rst_n` is sampled only on rising edges; no output changes solely because `rst_n` changes between edges. Source: `rtl/dsce_slice_ctrl.sv:22-27`.\n\n**Check points:**",
+      "scope": "selected"
+    }
+  ],
+  "catalog": {
+    "module": "dsce_slice_ctrl",
+    "groups": [
+      {
+        "id": "SLICE-SEQUENCE",
+        "tag": "<FG-SLICE-SEQUENCE>",
+        "line": 63,
+        "points": [
+          {
+            "id": "START-ACCEPT",
+            "tag": "<FC-START-ACCEPT>",
+            "line": 72,
+            "context": "With `rst_n` high and `fault` low, when a rising edge samples `phase` reporting `IDLE` and samples `start` high, the next `phase` value is `LOAD`, and `group_base`, `row`, and `sample_index` all become 0. When the same edge samples `start` low, all four outputs hold. Sampling `start` high while `phase` reports any value other than `IDLE` produces no change in `phase`, `group_base`, `row`, or `sample_index`. Source: `rtl/dsce_slice_ctrl.sv:32-37`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:SLICE-SEQUENCE:START-ACCEPT:START-ACCEPT",
+              "dsce_slice_ctrl:SLICE-SEQUENCE:START-ACCEPT:START-IDLE-HOLD",
+              "dsce_slice_ctrl:SLICE-SEQUENCE:START-ACCEPT:START-IGNORED"
+            ]
+          },
+          {
+            "id": "LINE-LOAD",
+            "tag": "<FC-LINE-LOAD>",
+            "line": 83,
+            "context": "While `phase` reports `LOAD`, a rising edge that samples `line_full` low leaves `phase` at `LOAD` and leaves `group_base`, `row`, and `sample_index` unchanged. A rising edge that samples `line_full` high changes `phase` to `GROUP_INIT` and leaves `group_base`, `row`, and `sample_index` unchanged. Source: `rtl/dsce_slice_ctrl.sv:38`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-LOAD:LINE-WAIT",
+              "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-LOAD:LINE-ACCEPT"
+            ]
+          },
+          {
+            "id": "LINE-ADVANCE",
+            "tag": "<FC-LINE-ADVANCE>",
+            "line": 93,
+            "context": "While `phase` reports `NEXT_LINE`, a rising edge that samples `row + 1` not equal to `cfg.slice_height` changes `phase` to `LOAD`, increments `row` by 1 with 16-bit arithmetic, and clears `group_base` to 0; `sample_index` is unchanged. A rising edge that samples `row + 1` equal to `cfg.slice_height` changes `phase` to `FLUSH_WAIT` and leaves `row`, `group_base`, and `sample_index` unchanged. Source: `rtl/dsce_slice_ctrl.sv:58-65`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-ADVANCE:ROW-INCREMENT",
+              "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-ADVANCE:LAST-LINE-END"
+            ]
+          },
+          {
+            "id": "PHASE-PROGRESS",
+            "tag": "<FC-PHASE-PROGRESS>",
+            "line": 103,
+            "context": "With `rst_n` high and `fault` low, the phase moves `VLC_INIT` to `VLC_UNIT`, `COMMIT` to `RATE`, `FINALIZE` to `OUTPUT_DATA`, and `COMPLETE` to `IDLE` on the next rising edge without any external qualification; the handshake levels `mux_push_ready`, `mux_drained`, `drain_complete`, and `output_drained` are not consulted for these four moves. `group_base`, `row`, and `sample_index` hold on each of these moves. Source: `rtl/dsce_slice_ctrl.sv:48-70`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-VLC",
+              "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-COMMIT",
+              "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-FINALIZE",
+              "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-COMPLETE"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "GROUP-ROW",
+        "tag": "<FG-GROUP-ROW>",
+        "line": 115,
+        "points": [
+          {
+            "id": "PREDICT-SAMPLES",
+            "tag": "<FC-PREDICT-SAMPLES>",
+            "line": 124,
+            "context": "With `rst_n` high and `fault` low, at a rising edge where `phase` reports `GROUP_INIT`: if `row` equals 0 or `prediction_valid` is sampled high, the next `phase` value is `PREDICT` and `sample_index` becomes 0; if `row` is nonzero and `prediction_valid` is low, `phase` remains `GROUP_INIT` and `sample_index` retains its previous value. In all four combinations, `group_base` and `row` remain unchanged. Source: `rtl/dsce_slice_ctrl.sv:39-42`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:GROUP-ROW:PREDICT-SAMPLES:PREDICT-GATE"
+            ]
+          },
+          {
+            "id": "SAMPLE-WALK",
+            "tag": "<FC-SAMPLE-WALK>",
+            "line": 133,
+            "context": "While `phase` reports `PREDICT`, a rising edge that samples `sample_index` equal to 2, or samples `group_base + sample_index + 1` equal to the derived width, changes `phase` to `VLC_INIT` and leaves `sample_index` unchanged. Any other rising edge at `PREDICT` increments `sample_index` by 1 and leaves `phase` at `PREDICT`. `group_base` and `row` hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:43-47`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:GROUP-ROW:SAMPLE-WALK:SAMPLE-INCREMENT",
+              "dsce_slice_ctrl:GROUP-ROW:SAMPLE-WALK:SAMPLE-LIMIT",
+              "dsce_slice_ctrl:GROUP-ROW:SAMPLE-WALK:WIDTH-BOUNDARY"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "GROUP-RATE",
+        "tag": "<FG-GROUP-RATE>",
+        "line": 144,
+        "points": [
+          {
+            "id": "GROUP-INCREMENT",
+            "tag": "<FC-GROUP-INCREMENT>",
+            "line": 153,
+            "context": "While `phase` reports `RATE`, a rising edge that samples `group_base + 3` strictly less than the derived width changes `group_base` to `group_base + 3` with 16-bit arithmetic and changes `phase` to `GROUP_INIT`; `row` and `sample_index` hold. A rising edge that samples `group_base + 3` greater than or equal to the derived width leaves `group_base` unchanged and changes `phase` to `NEXT_LINE`; `row` and `sample_index` hold. Source: `rtl/dsce_slice_ctrl.sv:51-57`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:GROUP-RATE:GROUP-INCREMENT:GROUP-ADVANCE",
+              "dsce_slice_ctrl:GROUP-RATE:GROUP-INCREMENT:GROUP-END",
+              "dsce_slice_ctrl:GROUP-RATE:GROUP-INCREMENT:GROUP-BOUNDARY"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "VLC-HANDSHAKE",
+        "tag": "<FG-VLC-HANDSHAKE>",
+        "line": 164,
+        "points": [
+          {
+            "id": "VLC-PUSH",
+            "tag": "<FC-VLC-PUSH>",
+            "line": 173,
+            "context": "While `phase` reports `VLC_UNIT`, a rising edge that samples `mux_push_ready` high changes `phase` to `COMMIT` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `mux_push_ready` low holds `phase` at `VLC_UNIT` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:49`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:VLC-HANDSHAKE:VLC-PUSH:VLC-WAIT",
+              "dsce_slice_ctrl:VLC-HANDSHAKE:VLC-PUSH:VLC-ACCEPT"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FLUSH-OUTPUT",
+        "tag": "<FG-FLUSH-OUTPUT>",
+        "line": 183,
+        "points": [
+          {
+            "id": "FLUSH-DRAIN",
+            "tag": "<FC-FLUSH-DRAIN>",
+            "line": 192,
+            "context": "While `phase` reports `FLUSH_WAIT`, a rising edge that samples `mux_drained` low leaves `phase` at `FLUSH_WAIT` and holds `group_base`, `row`, and `sample_index`. A rising edge that samples `mux_drained` high changes `phase` to `VBR_DRAIN` when `cfg.vbr_enable` is nonzero and to `FINALIZE` when `cfg.vbr_enable` is zero; all three position outputs hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:66`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:FLUSH-OUTPUT:FLUSH-DRAIN:FLUSH-WAIT",
+              "dsce_slice_ctrl:FLUSH-OUTPUT:FLUSH-DRAIN:FLUSH-VBR-PATH",
+              "dsce_slice_ctrl:FLUSH-OUTPUT:FLUSH-DRAIN:FLUSH-NO-VBR-PATH"
+            ]
+          },
+          {
+            "id": "VBR-DRAIN",
+            "tag": "<FC-VBR-DRAIN>",
+            "line": 203,
+            "context": "While `phase` reports `VBR_DRAIN`, a rising edge that samples `drain_complete` high changes `phase` to `FINALIZE` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `drain_complete` low holds `phase` at `VBR_DRAIN` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:67`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:FLUSH-OUTPUT:VBR-DRAIN:VBR-WAIT",
+              "dsce_slice_ctrl:FLUSH-OUTPUT:VBR-DRAIN:VBR-DONE"
+            ]
+          },
+          {
+            "id": "OUTPUT-DRAIN",
+            "tag": "<FC-OUTPUT-DRAIN>",
+            "line": 213,
+            "context": "While `phase` reports `OUTPUT_DATA`, a rising edge that samples `output_drained` high changes `phase` to `COMPLETE` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `output_drained` low holds `phase` at `OUTPUT_DATA` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:69`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:FLUSH-OUTPUT:OUTPUT-DRAIN:OUTPUT-WAIT",
+              "dsce_slice_ctrl:FLUSH-OUTPUT:OUTPUT-DRAIN:OUTPUT-DONE"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "WIDTH-CONFIG",
+        "tag": "<FG-WIDTH-CONFIG>",
+        "line": 223,
+        "points": [
+          {
+            "id": "DERIVED-WIDTH",
+            "tag": "<FC-DERIVED-WIDTH>",
+            "line": 232,
+            "context": "The comparison width equals `cfg.slice_width` when both `cfg.native_422` and `cfg.native_420` are zero, and equals the two's-complement arithmetic right shift by one of `cfg.slice_width` when either or both flags are nonzero. This width is the right-hand operand of the `PREDICT` termination comparison `group_base + sample_index + 1 == width` and of the `RATE` comparison `group_base + 3 >= width`. Source: `rtl/dsce_slice_ctrl.sv:19-20,44,52`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-DIRECT",
+              "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-NATIVE-422",
+              "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-NATIVE-420",
+              "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-BOTH-FLAGS"
+            ]
+          },
+          {
+            "id": "UNUSED-CONFIG",
+            "tag": "<FC-UNUSED-CONFIG>",
+            "line": 244,
+            "context": "For a fixed input sequence, changing any `cfg` field other than `cfg.slice_width`, `cfg.native_422`, `cfg.native_420`, `cfg.slice_height`, and `cfg.vbr_enable` does not change `phase`, `group_base`, `row`, or `sample_index` at any rising edge. In particular, `cfg.simple_422` has no effect on the derived width or on any output. Source: `rtl/dsce_slice_ctrl.sv:20,39,59,66`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:WIDTH-CONFIG:UNUSED-CONFIG:SIMPLE-422-IGNORED",
+              "dsce_slice_ctrl:WIDTH-CONFIG:UNUSED-CONFIG:OTHER-FIELDS-IGNORED"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FAULT",
+        "tag": "<FG-FAULT>",
+        "line": 254,
+        "points": [
+          {
+            "id": "FAULT-OVERRIDE",
+            "tag": "<FC-FAULT-OVERRIDE>",
+            "line": 263,
+            "context": "With `rst_n` high, a rising edge that samples `fault` high changes `phase` to `FAULT` from any current phase and regardless of `start`, `line_full`, `prediction_valid`, and all drain handshake levels. `group_base`, `row`, and `sample_index` hold their values on that edge. Source: `rtl/dsce_slice_ctrl.sv:28-30`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:FAULT:FAULT-OVERRIDE:FAULT-FROM-ACTIVE",
+              "dsce_slice_ctrl:FAULT:FAULT-OVERRIDE:FAULT-FROM-WAIT"
+            ]
+          },
+          {
+            "id": "FAULT-STICKY",
+            "tag": "<FC-FAULT-STICKY>",
+            "line": 273,
+            "context": "While `phase` reports `FAULT` and `rst_n` is high, every rising edge leaves `phase` at `FAULT` regardless of `start`, `fault`, and all handshake levels, and leaves `group_base`, `row`, and `sample_index` unchanged. Only a rising edge with `rst_n` low exits `FAULT`. Source: `rtl/dsce_slice_ctrl.sv:71`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:FAULT:FAULT-STICKY:FAULT-STICKY",
+              "dsce_slice_ctrl:FAULT:FAULT-STICKY:FAULT-NO-EXIT"
+            ]
+          },
+          {
+            "id": "ILLEGAL-PHASE",
+            "tag": "<FC-ILLEGAL-PHASE>",
+            "line": 283,
+            "context": "If `phase` is observed at a value that no rule in this document produces, the next rising edge with `rst_n` high and `fault` low changes `phase` to `FAULT`; `group_base`, `row`, and `sample_index` hold. Source: `rtl/dsce_slice_ctrl.sv:72`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:FAULT:ILLEGAL-PHASE:FAULT-DEFAULT"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "RESET",
+        "tag": "<FG-RESET>",
+        "line": 292,
+        "points": [
+          {
+            "id": "SYNC-RESET",
+            "tag": "<FC-SYNC-RESET>",
+            "line": 301,
+            "context": "On a rising edge that samples `rst_n` low, `phase` becomes `IDLE`, `group_base` becomes 0, `row` becomes 0, and `sample_index` becomes 0, independent of `fault`, `start`, `cfg`, and all handshake levels. `rst_n` is sampled only on rising edges; no output changes solely because `rst_n` changes between edges. Source: `rtl/dsce_slice_ctrl.sv:22-27`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:RESET:SYNC-RESET:RESET-VALUES",
+              "dsce_slice_ctrl:RESET:SYNC-RESET:RESET-SYNCHRONOUS",
+              "dsce_slice_ctrl:RESET:SYNC-RESET:RESET-OVER-FAULT"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "API",
+        "tag": "<FG-API>",
+        "line": 312,
+        "points": [
+          {
+            "id": "DRIVER-API",
+            "tag": "<FC-DRIVER-API>",
+            "line": 321,
+            "context": "The driver controls `clk`, `rst_n`, `start`, all six event levels, and the packed `cfg` input. It must apply `rst_n` low for at least one rising edge before any sequence, drive each event level as a stable value across the rising edge on which it is intended to be sampled, and may hold a level across multiple edges to exercise a wait. The driver must be able to change `cfg` only at times allowed by the test scenario and must not rely on the DUT to validate `cfg`.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:API:DRIVER-API:API-DRIVE-START",
+              "dsce_slice_ctrl:API:DRIVER-API:API-DRIVE-HANDSHAKE"
+            ]
+          },
+          {
+            "id": "MONITOR-API",
+            "tag": "<FC-MONITOR-API>",
+            "line": 331,
+            "context": "The monitor samples `phase`, `group_base`, `row`, and `sample_index` at every rising clock edge after reset release and records the sampled values together with the input values sampled on the same edge. It checks that each output change matches a rule in this document and that no output changes between rising edges.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:API:MONITOR-API:API-MONITOR-EDGE",
+              "dsce_slice_ctrl:API:MONITOR-API:API-MONITOR-HOLD"
+            ]
+          },
+          {
+            "id": "REFERENCE-MODEL",
+            "tag": "<FC-REFERENCE-MODEL>",
+            "line": 341,
+            "context": "The reference model consumes the same sampled input history as the monitor and predicts the next `phase`, `group_base`, `row`, and `sample_index` values from the current observed values. Its prediction must use the derived-width rule and the row-zero/`prediction_valid` gate, and must give reset and fault the same priority as this contract.\n\n**Check points:**",
+            "checks": [
+              "dsce_slice_ctrl:API:REFERENCE-MODEL:API-MODEL-MATCH",
+              "dsce_slice_ctrl:API:REFERENCE-MODEL:API-MODEL-RESET-FAULT"
+            ]
+          }
+        ]
+      }
+    ],
+    "checkpoints": [
+      {
+        "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:START-ACCEPT:START-ACCEPT",
+        "module": "dsce_slice_ctrl",
+        "fg": "SLICE-SEQUENCE",
+        "fc": "START-ACCEPT",
+        "ck": "START-ACCEPT",
+        "source_tags": [
+          "FG-SLICE-SEQUENCE",
+          "FC-START-ACCEPT",
+          "CK-START-ACCEPT"
+        ],
+        "line": 77,
+        "statement": "Drive `phase` at `IDLE`, `start` high, with `group_base`, `row`, and `sample_index` at nonzero values; on the next rising edge `phase` must be `LOAD` and all three position outputs must be 0.",
+        "statement_sha256": "aa0f0228edfccc36848ad646d72c744eebccf1bac4c525239738e29bee6bac14",
+        "function_point_context": "With `rst_n` high and `fault` low, when a rising edge samples `phase` reporting `IDLE` and samples `start` high, the next `phase` value is `LOAD`, and `group_base`, `row`, and `sample_index` all become 0. When the same edge samples `start` low, all four outputs hold. Sampling `start` high while `phase` reports any value other than `IDLE` produces no change in `phase`, `group_base`, `row`, or `sample_index`. Source: `rtl/dsce_slice_ctrl.sv:32-37`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:START-ACCEPT:START-IDLE-HOLD",
+        "module": "dsce_slice_ctrl",
+        "fg": "SLICE-SEQUENCE",
+        "fc": "START-ACCEPT",
+        "ck": "START-IDLE-HOLD",
+        "source_tags": [
+          "FG-SLICE-SEQUENCE",
+          "FC-START-ACCEPT",
+          "CK-START-IDLE-HOLD"
+        ],
+        "line": 78,
+        "statement": "Drive `phase` at `IDLE` with `start` low for at least two consecutive rising edges; `phase` must remain `IDLE` and all three position outputs must retain their values.",
+        "statement_sha256": "c204f0c9fba73e22ff96ae95883640505a36e744237d821eac8382c3f46eca2c",
+        "function_point_context": "With `rst_n` high and `fault` low, when a rising edge samples `phase` reporting `IDLE` and samples `start` high, the next `phase` value is `LOAD`, and `group_base`, `row`, and `sample_index` all become 0. When the same edge samples `start` low, all four outputs hold. Sampling `start` high while `phase` reports any value other than `IDLE` produces no change in `phase`, `group_base`, `row`, or `sample_index`. Source: `rtl/dsce_slice_ctrl.sv:32-37`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:START-ACCEPT:START-IGNORED",
+        "module": "dsce_slice_ctrl",
+        "fg": "SLICE-SEQUENCE",
+        "fc": "START-ACCEPT",
+        "ck": "START-IGNORED",
+        "source_tags": [
+          "FG-SLICE-SEQUENCE",
+          "FC-START-ACCEPT",
+          "CK-START-IGNORED"
+        ],
+        "line": 79,
+        "statement": "While `phase` reports a reachable value other than `IDLE`, hold `start` high for at least two rising edges; `phase` and all three position outputs must follow the rules for that phase and must not restart at `LOAD`.",
+        "statement_sha256": "2c3145dac5f112deeaf37cda186d90992f106934c6918c23444726f34e3d7077",
+        "function_point_context": "With `rst_n` high and `fault` low, when a rising edge samples `phase` reporting `IDLE` and samples `start` high, the next `phase` value is `LOAD`, and `group_base`, `row`, and `sample_index` all become 0. When the same edge samples `start` low, all four outputs hold. Sampling `start` high while `phase` reports any value other than `IDLE` produces no change in `phase`, `group_base`, `row`, or `sample_index`. Source: `rtl/dsce_slice_ctrl.sv:32-37`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-LOAD:LINE-WAIT",
+        "module": "dsce_slice_ctrl",
+        "fg": "SLICE-SEQUENCE",
+        "fc": "LINE-LOAD",
+        "ck": "LINE-WAIT",
+        "source_tags": [
+          "FG-SLICE-SEQUENCE",
+          "FC-LINE-LOAD",
+          "CK-LINE-WAIT"
+        ],
+        "line": 88,
+        "statement": "With `phase` at `LOAD` and `line_full` low for at least three rising edges, `phase` must remain `LOAD` and all three position outputs must hold.",
+        "statement_sha256": "14ca707fca67ae3bc9a3b8ce6e2acf1c82921ea10421731501eea6aab43c7b93",
+        "function_point_context": "While `phase` reports `LOAD`, a rising edge that samples `line_full` low leaves `phase` at `LOAD` and leaves `group_base`, `row`, and `sample_index` unchanged. A rising edge that samples `line_full` high changes `phase` to `GROUP_INIT` and leaves `group_base`, `row`, and `sample_index` unchanged. Source: `rtl/dsce_slice_ctrl.sv:38`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-LOAD:LINE-ACCEPT",
+        "module": "dsce_slice_ctrl",
+        "fg": "SLICE-SEQUENCE",
+        "fc": "LINE-LOAD",
+        "ck": "LINE-ACCEPT",
+        "source_tags": [
+          "FG-SLICE-SEQUENCE",
+          "FC-LINE-LOAD",
+          "CK-LINE-ACCEPT"
+        ],
+        "line": 89,
+        "statement": "With `phase` at `LOAD` and `line_full` high at a rising edge, `phase` must be `GROUP_INIT` on the next edge and all three position outputs must be unchanged from the previous edge.",
+        "statement_sha256": "45b3ce36a3dc9970376c9fa42aed516ceb084ce693a7a3aecc8488d621d5a30b",
+        "function_point_context": "While `phase` reports `LOAD`, a rising edge that samples `line_full` low leaves `phase` at `LOAD` and leaves `group_base`, `row`, and `sample_index` unchanged. A rising edge that samples `line_full` high changes `phase` to `GROUP_INIT` and leaves `group_base`, `row`, and `sample_index` unchanged. Source: `rtl/dsce_slice_ctrl.sv:38`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-ADVANCE:ROW-INCREMENT",
+        "module": "dsce_slice_ctrl",
+        "fg": "SLICE-SEQUENCE",
+        "fc": "LINE-ADVANCE",
+        "ck": "ROW-INCREMENT",
+        "source_tags": [
+          "FG-SLICE-SEQUENCE",
+          "FC-LINE-ADVANCE",
+          "CK-ROW-INCREMENT"
+        ],
+        "line": 98,
+        "statement": "With `phase` at `NEXT_LINE`, `row` at 0, `group_base` nonzero, and `cfg.slice_height` at 3, one rising edge must produce `phase` = `LOAD`, `row` = 1, and `group_base` = 0.",
+        "statement_sha256": "90b1609aac13be2acd8dd0cd9f6cf6976afa11b7dcdffa928b90bbe9c5065043",
+        "function_point_context": "While `phase` reports `NEXT_LINE`, a rising edge that samples `row + 1` not equal to `cfg.slice_height` changes `phase` to `LOAD`, increments `row` by 1 with 16-bit arithmetic, and clears `group_base` to 0; `sample_index` is unchanged. A rising edge that samples `row + 1` equal to `cfg.slice_height` changes `phase` to `FLUSH_WAIT` and leaves `row`, `group_base`, and `sample_index` unchanged. Source: `rtl/dsce_slice_ctrl.sv:58-65`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:LINE-ADVANCE:LAST-LINE-END",
+        "module": "dsce_slice_ctrl",
+        "fg": "SLICE-SEQUENCE",
+        "fc": "LINE-ADVANCE",
+        "ck": "LAST-LINE-END",
+        "source_tags": [
+          "FG-SLICE-SEQUENCE",
+          "FC-LINE-ADVANCE",
+          "CK-LAST-LINE-END"
+        ],
+        "line": 99,
+        "statement": "With `phase` at `NEXT_LINE`, `row + 1` equal to `cfg.slice_height`, and `group_base` nonzero, one rising edge must produce `phase` = `FLUSH_WAIT` with `row` and `group_base` unchanged.",
+        "statement_sha256": "2d647d91d419d0861f3c5c73b43c0f91c2b6ba2ad08f9f633d43da2b0d21b85f",
+        "function_point_context": "While `phase` reports `NEXT_LINE`, a rising edge that samples `row + 1` not equal to `cfg.slice_height` changes `phase` to `LOAD`, increments `row` by 1 with 16-bit arithmetic, and clears `group_base` to 0; `sample_index` is unchanged. A rising edge that samples `row + 1` equal to `cfg.slice_height` changes `phase` to `FLUSH_WAIT` and leaves `row`, `group_base`, and `sample_index` unchanged. Source: `rtl/dsce_slice_ctrl.sv:58-65`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-VLC",
+        "module": "dsce_slice_ctrl",
+        "fg": "SLICE-SEQUENCE",
+        "fc": "PHASE-PROGRESS",
+        "ck": "UNCONDITIONAL-VLC",
+        "source_tags": [
+          "FG-SLICE-SEQUENCE",
+          "FC-PHASE-PROGRESS",
+          "CK-UNCONDITIONAL-VLC"
+        ],
+        "line": 108,
+        "statement": "With `phase` at `VLC_INIT` and all handshake inputs low, one rising edge must produce `phase` = `VLC_UNIT` with all position outputs unchanged.",
+        "statement_sha256": "f9fae12a60bdfc8ccdb9c06787cf322facd191a4515e952809ad635434266bdd",
+        "function_point_context": "With `rst_n` high and `fault` low, the phase moves `VLC_INIT` to `VLC_UNIT`, `COMMIT` to `RATE`, `FINALIZE` to `OUTPUT_DATA`, and `COMPLETE` to `IDLE` on the next rising edge without any external qualification; the handshake levels `mux_push_ready`, `mux_drained`, `drain_complete`, and `output_drained` are not consulted for these four moves. `group_base`, `row`, and `sample_index` hold on each of these moves. Source: `rtl/dsce_slice_ctrl.sv:48-70`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-COMMIT",
+        "module": "dsce_slice_ctrl",
+        "fg": "SLICE-SEQUENCE",
+        "fc": "PHASE-PROGRESS",
+        "ck": "UNCONDITIONAL-COMMIT",
+        "source_tags": [
+          "FG-SLICE-SEQUENCE",
+          "FC-PHASE-PROGRESS",
+          "CK-UNCONDITIONAL-COMMIT"
+        ],
+        "line": 109,
+        "statement": "With `phase` at `COMMIT`, `mux_push_ready` low, and `mux_drained` low, one rising edge must produce `phase` = `RATE` with all position outputs unchanged.",
+        "statement_sha256": "20617efef120056ae8af3e5a3d2adadc0c7e8b136eeb7af3318cd4dae6b9cb37",
+        "function_point_context": "With `rst_n` high and `fault` low, the phase moves `VLC_INIT` to `VLC_UNIT`, `COMMIT` to `RATE`, `FINALIZE` to `OUTPUT_DATA`, and `COMPLETE` to `IDLE` on the next rising edge without any external qualification; the handshake levels `mux_push_ready`, `mux_drained`, `drain_complete`, and `output_drained` are not consulted for these four moves. `group_base`, `row`, and `sample_index` hold on each of these moves. Source: `rtl/dsce_slice_ctrl.sv:48-70`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-FINALIZE",
+        "module": "dsce_slice_ctrl",
+        "fg": "SLICE-SEQUENCE",
+        "fc": "PHASE-PROGRESS",
+        "ck": "UNCONDITIONAL-FINALIZE",
+        "source_tags": [
+          "FG-SLICE-SEQUENCE",
+          "FC-PHASE-PROGRESS",
+          "CK-UNCONDITIONAL-FINALIZE"
+        ],
+        "line": 110,
+        "statement": "With `phase` at `FINALIZE` and `drain_complete` and `output_drained` both low, one rising edge must produce `phase` = `OUTPUT_DATA` with all position outputs unchanged.",
+        "statement_sha256": "94b965bebed0c4625fcdcc05c25697606fac139cac3d9256b7c6e50560961e48",
+        "function_point_context": "With `rst_n` high and `fault` low, the phase moves `VLC_INIT` to `VLC_UNIT`, `COMMIT` to `RATE`, `FINALIZE` to `OUTPUT_DATA`, and `COMPLETE` to `IDLE` on the next rising edge without any external qualification; the handshake levels `mux_push_ready`, `mux_drained`, `drain_complete`, and `output_drained` are not consulted for these four moves. `group_base`, `row`, and `sample_index` hold on each of these moves. Source: `rtl/dsce_slice_ctrl.sv:48-70`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:SLICE-SEQUENCE:PHASE-PROGRESS:UNCONDITIONAL-COMPLETE",
+        "module": "dsce_slice_ctrl",
+        "fg": "SLICE-SEQUENCE",
+        "fc": "PHASE-PROGRESS",
+        "ck": "UNCONDITIONAL-COMPLETE",
+        "source_tags": [
+          "FG-SLICE-SEQUENCE",
+          "FC-PHASE-PROGRESS",
+          "CK-UNCONDITIONAL-COMPLETE"
+        ],
+        "line": 111,
+        "statement": "With `phase` at `COMPLETE` and `start` low, one rising edge must produce `phase` = `IDLE`; `group_base`, `row`, and `sample_index` must retain their pre-edge values rather than being cleared.",
+        "statement_sha256": "c30365a895e2ad0a6a53b7782680bbc92586454de8b146eaed573d99c3935db8",
+        "function_point_context": "With `rst_n` high and `fault` low, the phase moves `VLC_INIT` to `VLC_UNIT`, `COMMIT` to `RATE`, `FINALIZE` to `OUTPUT_DATA`, and `COMPLETE` to `IDLE` on the next rising edge without any external qualification; the handshake levels `mux_push_ready`, `mux_drained`, `drain_complete`, and `output_drained` are not consulted for these four moves. `group_base`, `row`, and `sample_index` hold on each of these moves. Source: `rtl/dsce_slice_ctrl.sv:48-70`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:PREDICT-SAMPLES:PREDICT-GATE",
+        "module": "dsce_slice_ctrl",
+        "fg": "GROUP-ROW",
+        "fc": "PREDICT-SAMPLES",
+        "ck": "PREDICT-GATE",
+        "source_tags": [
+          "FG-GROUP-ROW",
+          "FC-PREDICT-SAMPLES",
+          "CK-PREDICT-GATE"
+        ],
+        "line": 129,
+        "statement": "Check all four cases with `rst_n` high and `fault` low: (1) `row == 0` and `prediction_valid == 0` — `phase` becomes `PREDICT` on the next rising edge and `sample_index` becomes 0; (2) `row == 0` and `prediction_valid == 1` — `phase` becomes `PREDICT` and `sample_index` becomes 0; (3) `row > 0` and `prediction_valid == 0` — `phase` remains `GROUP_INIT` and `sample_index` retains its previous value; (4) `row > 0` and `prediction_valid == 1` — `phase` becomes `PREDICT` and `sample_index` becomes 0. In all four cases `group_base` and `row` must be unchanged.",
+        "statement_sha256": "0f82ec37e27ae624f6aee3bb65e4b7ee0ef9557005e72a8ea445f6c7c187e824",
+        "function_point_context": "With `rst_n` high and `fault` low, at a rising edge where `phase` reports `GROUP_INIT`: if `row` equals 0 or `prediction_valid` is sampled high, the next `phase` value is `PREDICT` and `sample_index` becomes 0; if `row` is nonzero and `prediction_valid` is low, `phase` remains `GROUP_INIT` and `sample_index` retains its previous value. In all four combinations, `group_base` and `row` remain unchanged. Source: `rtl/dsce_slice_ctrl.sv:39-42`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:SAMPLE-WALK:SAMPLE-INCREMENT",
+        "module": "dsce_slice_ctrl",
+        "fg": "GROUP-ROW",
+        "fc": "SAMPLE-WALK",
+        "ck": "SAMPLE-INCREMENT",
+        "source_tags": [
+          "FG-GROUP-ROW",
+          "FC-SAMPLE-WALK",
+          "CK-SAMPLE-INCREMENT"
+        ],
+        "line": 138,
+        "statement": "With `phase` at `PREDICT`, `group_base` at 0, derived width at 8, and `sample_index` at 1, one rising edge must produce `sample_index` = 2 and `phase` must remain `PREDICT`.",
+        "statement_sha256": "fd305520320464dd3c94060932c1d7d62c488b8f34682fb85fcaf44efb8c2c10",
+        "function_point_context": "While `phase` reports `PREDICT`, a rising edge that samples `sample_index` equal to 2, or samples `group_base + sample_index + 1` equal to the derived width, changes `phase` to `VLC_INIT` and leaves `sample_index` unchanged. Any other rising edge at `PREDICT` increments `sample_index` by 1 and leaves `phase` at `PREDICT`. `group_base` and `row` hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:43-47`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:SAMPLE-WALK:SAMPLE-LIMIT",
+        "module": "dsce_slice_ctrl",
+        "fg": "GROUP-ROW",
+        "fc": "SAMPLE-WALK",
+        "ck": "SAMPLE-LIMIT",
+        "source_tags": [
+          "FG-GROUP-ROW",
+          "FC-SAMPLE-WALK",
+          "CK-SAMPLE-LIMIT"
+        ],
+        "line": 139,
+        "statement": "With `phase` at `PREDICT`, `sample_index` at 2, and `group_base + 3` less than the derived width, one rising edge must produce `phase` = `VLC_INIT` with `sample_index` still 2.",
+        "statement_sha256": "c3c39772cd46b4e1084f25dc78845f12d7dd6e39dd51f7b46a487c2a5a6fb495",
+        "function_point_context": "While `phase` reports `PREDICT`, a rising edge that samples `sample_index` equal to 2, or samples `group_base + sample_index + 1` equal to the derived width, changes `phase` to `VLC_INIT` and leaves `sample_index` unchanged. Any other rising edge at `PREDICT` increments `sample_index` by 1 and leaves `phase` at `PREDICT`. `group_base` and `row` hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:43-47`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:GROUP-ROW:SAMPLE-WALK:WIDTH-BOUNDARY",
+        "module": "dsce_slice_ctrl",
+        "fg": "GROUP-ROW",
+        "fc": "SAMPLE-WALK",
+        "ck": "WIDTH-BOUNDARY",
+        "source_tags": [
+          "FG-GROUP-ROW",
+          "FC-SAMPLE-WALK",
+          "CK-WIDTH-BOUNDARY"
+        ],
+        "line": 140,
+        "statement": "With `phase` at `PREDICT`, `group_base` at 3, derived width at 5, and `sample_index` at 1, one rising edge must produce `phase` = `VLC_INIT` with `sample_index` still 1, because `3 + 1 + 1` equals the width before index 2 is reached.",
+        "statement_sha256": "326654b9065fcb1661dba289ca0bcd88942cc59882f0bb03dee3ecdc27ec5f09",
+        "function_point_context": "While `phase` reports `PREDICT`, a rising edge that samples `sample_index` equal to 2, or samples `group_base + sample_index + 1` equal to the derived width, changes `phase` to `VLC_INIT` and leaves `sample_index` unchanged. Any other rising edge at `PREDICT` increments `sample_index` by 1 and leaves `phase` at `PREDICT`. `group_base` and `row` hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:43-47`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:GROUP-RATE:GROUP-INCREMENT:GROUP-ADVANCE",
+        "module": "dsce_slice_ctrl",
+        "fg": "GROUP-RATE",
+        "fc": "GROUP-INCREMENT",
+        "ck": "GROUP-ADVANCE",
+        "source_tags": [
+          "FG-GROUP-RATE",
+          "FC-GROUP-INCREMENT",
+          "CK-GROUP-ADVANCE"
+        ],
+        "line": 158,
+        "statement": "With `phase` at `RATE`, `group_base` at 0, and derived width at 8, one rising edge must produce `phase` = `GROUP_INIT` and `group_base` = 3.",
+        "statement_sha256": "1c7076202ac39e9f8ccf98bd9e19052eb5b1192cef7c95e114b0e3182009cc7a",
+        "function_point_context": "While `phase` reports `RATE`, a rising edge that samples `group_base + 3` strictly less than the derived width changes `group_base` to `group_base + 3` with 16-bit arithmetic and changes `phase` to `GROUP_INIT`; `row` and `sample_index` hold. A rising edge that samples `group_base + 3` greater than or equal to the derived width leaves `group_base` unchanged and changes `phase` to `NEXT_LINE`; `row` and `sample_index` hold. Source: `rtl/dsce_slice_ctrl.sv:51-57`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:GROUP-RATE:GROUP-INCREMENT:GROUP-END",
+        "module": "dsce_slice_ctrl",
+        "fg": "GROUP-RATE",
+        "fc": "GROUP-INCREMENT",
+        "ck": "GROUP-END",
+        "source_tags": [
+          "FG-GROUP-RATE",
+          "FC-GROUP-INCREMENT",
+          "CK-GROUP-END"
+        ],
+        "line": 159,
+        "statement": "With `phase` at `RATE`, `group_base` at 6, and derived width at 8, one rising edge must produce `phase` = `NEXT_LINE` and `group_base` must remain 6.",
+        "statement_sha256": "09984f59dc35882842e65d2cdcb7dac2c90966be98f9cfba5966b1998754e2ae",
+        "function_point_context": "While `phase` reports `RATE`, a rising edge that samples `group_base + 3` strictly less than the derived width changes `group_base` to `group_base + 3` with 16-bit arithmetic and changes `phase` to `GROUP_INIT`; `row` and `sample_index` hold. A rising edge that samples `group_base + 3` greater than or equal to the derived width leaves `group_base` unchanged and changes `phase` to `NEXT_LINE`; `row` and `sample_index` hold. Source: `rtl/dsce_slice_ctrl.sv:51-57`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:GROUP-RATE:GROUP-INCREMENT:GROUP-BOUNDARY",
+        "module": "dsce_slice_ctrl",
+        "fg": "GROUP-RATE",
+        "fc": "GROUP-INCREMENT",
+        "ck": "GROUP-BOUNDARY",
+        "source_tags": [
+          "FG-GROUP-RATE",
+          "FC-GROUP-INCREMENT",
+          "CK-GROUP-BOUNDARY"
+        ],
+        "line": 160,
+        "statement": "With `phase` at `RATE`, `group_base` at 3, and derived width at 6, one rising edge must produce `phase` = `NEXT_LINE` and `group_base` must remain 3, because the sum equals the width.",
+        "statement_sha256": "2ef5cf9ab736eb4d9c29994874885bd01fd31e72cc305808089605447f920ffd",
+        "function_point_context": "While `phase` reports `RATE`, a rising edge that samples `group_base + 3` strictly less than the derived width changes `group_base` to `group_base + 3` with 16-bit arithmetic and changes `phase` to `GROUP_INIT`; `row` and `sample_index` hold. A rising edge that samples `group_base + 3` greater than or equal to the derived width leaves `group_base` unchanged and changes `phase` to `NEXT_LINE`; `row` and `sample_index` hold. Source: `rtl/dsce_slice_ctrl.sv:51-57`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:VLC-HANDSHAKE:VLC-PUSH:VLC-WAIT",
+        "module": "dsce_slice_ctrl",
+        "fg": "VLC-HANDSHAKE",
+        "fc": "VLC-PUSH",
+        "ck": "VLC-WAIT",
+        "source_tags": [
+          "FG-VLC-HANDSHAKE",
+          "FC-VLC-PUSH",
+          "CK-VLC-WAIT"
+        ],
+        "line": 178,
+        "statement": "With `phase` at `VLC_UNIT` and `mux_push_ready` low for at least three consecutive rising edges, `phase` must remain `VLC_UNIT` and all position outputs must hold.",
+        "statement_sha256": "797012c248be32c74472b89b19fab6ec0bd54e6fdf38d246fcad0b1cf0e93504",
+        "function_point_context": "While `phase` reports `VLC_UNIT`, a rising edge that samples `mux_push_ready` high changes `phase` to `COMMIT` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `mux_push_ready` low holds `phase` at `VLC_UNIT` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:49`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:VLC-HANDSHAKE:VLC-PUSH:VLC-ACCEPT",
+        "module": "dsce_slice_ctrl",
+        "fg": "VLC-HANDSHAKE",
+        "fc": "VLC-PUSH",
+        "ck": "VLC-ACCEPT",
+        "source_tags": [
+          "FG-VLC-HANDSHAKE",
+          "FC-VLC-PUSH",
+          "CK-VLC-ACCEPT"
+        ],
+        "line": 179,
+        "statement": "With `phase` at `VLC_UNIT` and `mux_push_ready` high at a rising edge, `phase` must be `COMMIT` on the next edge with all position outputs unchanged.",
+        "statement_sha256": "aebb218edc95976af42c7f1edeaebf57c1030e4a79dd14b31b81b33997ca6a6d",
+        "function_point_context": "While `phase` reports `VLC_UNIT`, a rising edge that samples `mux_push_ready` high changes `phase` to `COMMIT` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `mux_push_ready` low holds `phase` at `VLC_UNIT` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:49`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:FLUSH-DRAIN:FLUSH-WAIT",
+        "module": "dsce_slice_ctrl",
+        "fg": "FLUSH-OUTPUT",
+        "fc": "FLUSH-DRAIN",
+        "ck": "FLUSH-WAIT",
+        "source_tags": [
+          "FG-FLUSH-OUTPUT",
+          "FC-FLUSH-DRAIN",
+          "CK-FLUSH-WAIT"
+        ],
+        "line": 197,
+        "statement": "With `phase` at `FLUSH_WAIT`, `mux_drained` low for at least three rising edges, and `cfg.vbr_enable` nonzero, `phase` must remain `FLUSH_WAIT` and all position outputs must hold.",
+        "statement_sha256": "44e9c4754b2c8985e81c3707ff4fd34d2e867c94d85b95b4ee382f59255fc9c6",
+        "function_point_context": "While `phase` reports `FLUSH_WAIT`, a rising edge that samples `mux_drained` low leaves `phase` at `FLUSH_WAIT` and holds `group_base`, `row`, and `sample_index`. A rising edge that samples `mux_drained` high changes `phase` to `VBR_DRAIN` when `cfg.vbr_enable` is nonzero and to `FINALIZE` when `cfg.vbr_enable` is zero; all three position outputs hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:66`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:FLUSH-DRAIN:FLUSH-VBR-PATH",
+        "module": "dsce_slice_ctrl",
+        "fg": "FLUSH-OUTPUT",
+        "fc": "FLUSH-DRAIN",
+        "ck": "FLUSH-VBR-PATH",
+        "source_tags": [
+          "FG-FLUSH-OUTPUT",
+          "FC-FLUSH-DRAIN",
+          "CK-FLUSH-VBR-PATH"
+        ],
+        "line": 198,
+        "statement": "With `phase` at `FLUSH_WAIT`, `cfg.vbr_enable` nonzero, and `mux_drained` high at a rising edge, `phase` must be `VBR_DRAIN` on the next edge with all position outputs unchanged.",
+        "statement_sha256": "07a1d70b7de2f712982f2dbebd42b9900cf14225c89f58ce32f4acb06c510acb",
+        "function_point_context": "While `phase` reports `FLUSH_WAIT`, a rising edge that samples `mux_drained` low leaves `phase` at `FLUSH_WAIT` and holds `group_base`, `row`, and `sample_index`. A rising edge that samples `mux_drained` high changes `phase` to `VBR_DRAIN` when `cfg.vbr_enable` is nonzero and to `FINALIZE` when `cfg.vbr_enable` is zero; all three position outputs hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:66`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:FLUSH-DRAIN:FLUSH-NO-VBR-PATH",
+        "module": "dsce_slice_ctrl",
+        "fg": "FLUSH-OUTPUT",
+        "fc": "FLUSH-DRAIN",
+        "ck": "FLUSH-NO-VBR-PATH",
+        "source_tags": [
+          "FG-FLUSH-OUTPUT",
+          "FC-FLUSH-DRAIN",
+          "CK-FLUSH-NO-VBR-PATH"
+        ],
+        "line": 199,
+        "statement": "With `phase` at `FLUSH_WAIT`, `cfg.vbr_enable` zero, and `mux_drained` high at a rising edge, `phase` must be `FINALIZE` on the next edge with all position outputs unchanged.",
+        "statement_sha256": "85b12868a111c3448cde101745a2ab3a99875552c3e8c9fd6e9d4005bc28e5cf",
+        "function_point_context": "While `phase` reports `FLUSH_WAIT`, a rising edge that samples `mux_drained` low leaves `phase` at `FLUSH_WAIT` and holds `group_base`, `row`, and `sample_index`. A rising edge that samples `mux_drained` high changes `phase` to `VBR_DRAIN` when `cfg.vbr_enable` is nonzero and to `FINALIZE` when `cfg.vbr_enable` is zero; all three position outputs hold in both cases. Source: `rtl/dsce_slice_ctrl.sv:66`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:VBR-DRAIN:VBR-WAIT",
+        "module": "dsce_slice_ctrl",
+        "fg": "FLUSH-OUTPUT",
+        "fc": "VBR-DRAIN",
+        "ck": "VBR-WAIT",
+        "source_tags": [
+          "FG-FLUSH-OUTPUT",
+          "FC-VBR-DRAIN",
+          "CK-VBR-WAIT"
+        ],
+        "line": 208,
+        "statement": "With `phase` at `VBR_DRAIN` and `drain_complete` low for at least three rising edges, `phase` must remain `VBR_DRAIN` and all position outputs must hold.",
+        "statement_sha256": "a86434636ee8630fe8a2edc3afbdf555fc2c713f7de8717a41511fdf119af407",
+        "function_point_context": "While `phase` reports `VBR_DRAIN`, a rising edge that samples `drain_complete` high changes `phase` to `FINALIZE` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `drain_complete` low holds `phase` at `VBR_DRAIN` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:67`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:VBR-DRAIN:VBR-DONE",
+        "module": "dsce_slice_ctrl",
+        "fg": "FLUSH-OUTPUT",
+        "fc": "VBR-DRAIN",
+        "ck": "VBR-DONE",
+        "source_tags": [
+          "FG-FLUSH-OUTPUT",
+          "FC-VBR-DRAIN",
+          "CK-VBR-DONE"
+        ],
+        "line": 209,
+        "statement": "With `phase` at `VBR_DRAIN` and `drain_complete` high at a rising edge, `phase` must be `FINALIZE` on the next edge with all position outputs unchanged.",
+        "statement_sha256": "59034168753eb75be3bbf65efbec602c50bc874f93371d0b11a1f6bb9a09e27d",
+        "function_point_context": "While `phase` reports `VBR_DRAIN`, a rising edge that samples `drain_complete` high changes `phase` to `FINALIZE` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `drain_complete` low holds `phase` at `VBR_DRAIN` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:67`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:OUTPUT-DRAIN:OUTPUT-WAIT",
+        "module": "dsce_slice_ctrl",
+        "fg": "FLUSH-OUTPUT",
+        "fc": "OUTPUT-DRAIN",
+        "ck": "OUTPUT-WAIT",
+        "source_tags": [
+          "FG-FLUSH-OUTPUT",
+          "FC-OUTPUT-DRAIN",
+          "CK-OUTPUT-WAIT"
+        ],
+        "line": 218,
+        "statement": "With `phase` at `OUTPUT_DATA` and `output_drained` low for at least three rising edges, `phase` must remain `OUTPUT_DATA` and all position outputs must hold.",
+        "statement_sha256": "8c06cb0cee62b6e2c11b6732869f9c1c2e94f80a962c63746c8f6f717a48acac",
+        "function_point_context": "While `phase` reports `OUTPUT_DATA`, a rising edge that samples `output_drained` high changes `phase` to `COMPLETE` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `output_drained` low holds `phase` at `OUTPUT_DATA` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:69`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:FLUSH-OUTPUT:OUTPUT-DRAIN:OUTPUT-DONE",
+        "module": "dsce_slice_ctrl",
+        "fg": "FLUSH-OUTPUT",
+        "fc": "OUTPUT-DRAIN",
+        "ck": "OUTPUT-DONE",
+        "source_tags": [
+          "FG-FLUSH-OUTPUT",
+          "FC-OUTPUT-DRAIN",
+          "CK-OUTPUT-DONE"
+        ],
+        "line": 219,
+        "statement": "With `phase` at `OUTPUT_DATA` and `output_drained` high at a rising edge, `phase` must be `COMPLETE` on the next edge with all position outputs unchanged.",
+        "statement_sha256": "617f70f276d3fa9db80c6e45836b29e7db06e70fccf97b1c2b6cbb3169ebcde7",
+        "function_point_context": "While `phase` reports `OUTPUT_DATA`, a rising edge that samples `output_drained` high changes `phase` to `COMPLETE` and holds `group_base`, `row`, and `sample_index`; a rising edge that samples `output_drained` low holds `phase` at `OUTPUT_DATA` and holds all three position outputs. Source: `rtl/dsce_slice_ctrl.sv:69`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-DIRECT",
+        "module": "dsce_slice_ctrl",
+        "fg": "WIDTH-CONFIG",
+        "fc": "DERIVED-WIDTH",
+        "ck": "WIDTH-DIRECT",
+        "source_tags": [
+          "FG-WIDTH-CONFIG",
+          "FC-DERIVED-WIDTH",
+          "CK-WIDTH-DIRECT"
+        ],
+        "line": 237,
+        "statement": "With `cfg.slice_width` = 4 and both native flags zero, from `phase` = `PREDICT`, `group_base` = 0, and `sample_index` = 1, one rising edge must increment `sample_index` to 2 and keep `phase` = `PREDICT`; with the width shifted to 2 the same edge would instead terminate the group.",
+        "statement_sha256": "cf4eca2f9da1c782f9b6e27fa5e4a59190e6daad77cd9647f1d5546be85aad1a",
+        "function_point_context": "The comparison width equals `cfg.slice_width` when both `cfg.native_422` and `cfg.native_420` are zero, and equals the two's-complement arithmetic right shift by one of `cfg.slice_width` when either or both flags are nonzero. This width is the right-hand operand of the `PREDICT` termination comparison `group_base + sample_index + 1 == width` and of the `RATE` comparison `group_base + 3 >= width`. Source: `rtl/dsce_slice_ctrl.sv:19-20,44,52`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-NATIVE-422",
+        "module": "dsce_slice_ctrl",
+        "fg": "WIDTH-CONFIG",
+        "fc": "DERIVED-WIDTH",
+        "ck": "WIDTH-NATIVE-422",
+        "source_tags": [
+          "FG-WIDTH-CONFIG",
+          "FC-DERIVED-WIDTH",
+          "CK-WIDTH-NATIVE-422"
+        ],
+        "line": 238,
+        "statement": "With `cfg.slice_width` = 4 and `cfg.native_422` = 1, from `phase` = `PREDICT`, `group_base` = 0, and `sample_index` = 1, one rising edge must produce `phase` = `VLC_INIT` with `sample_index` still 1, because the derived width is 2 and `0 + 1 + 1` equals it.",
+        "statement_sha256": "6240611a704aa870f6698e153fdaba828fd5c385522c77a78678dac55429fda6",
+        "function_point_context": "The comparison width equals `cfg.slice_width` when both `cfg.native_422` and `cfg.native_420` are zero, and equals the two's-complement arithmetic right shift by one of `cfg.slice_width` when either or both flags are nonzero. This width is the right-hand operand of the `PREDICT` termination comparison `group_base + sample_index + 1 == width` and of the `RATE` comparison `group_base + 3 >= width`. Source: `rtl/dsce_slice_ctrl.sv:19-20,44,52`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-NATIVE-420",
+        "module": "dsce_slice_ctrl",
+        "fg": "WIDTH-CONFIG",
+        "fc": "DERIVED-WIDTH",
+        "ck": "WIDTH-NATIVE-420",
+        "source_tags": [
+          "FG-WIDTH-CONFIG",
+          "FC-DERIVED-WIDTH",
+          "CK-WIDTH-NATIVE-420"
+        ],
+        "line": 239,
+        "statement": "With `cfg.slice_width` = 4 and `cfg.native_420` = 1, from `phase` = `PREDICT`, `group_base` = 0, and `sample_index` = 1, one rising edge must produce `phase` = `VLC_INIT` with `sample_index` still 1, because the derived width is 2.",
+        "statement_sha256": "5906cac4105b7ab49480e996ce2b795665f5a3ab28240e30d7b1b430725a4836",
+        "function_point_context": "The comparison width equals `cfg.slice_width` when both `cfg.native_422` and `cfg.native_420` are zero, and equals the two's-complement arithmetic right shift by one of `cfg.slice_width` when either or both flags are nonzero. This width is the right-hand operand of the `PREDICT` termination comparison `group_base + sample_index + 1 == width` and of the `RATE` comparison `group_base + 3 >= width`. Source: `rtl/dsce_slice_ctrl.sv:19-20,44,52`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:DERIVED-WIDTH:WIDTH-BOTH-FLAGS",
+        "module": "dsce_slice_ctrl",
+        "fg": "WIDTH-CONFIG",
+        "fc": "DERIVED-WIDTH",
+        "ck": "WIDTH-BOTH-FLAGS",
+        "source_tags": [
+          "FG-WIDTH-CONFIG",
+          "FC-DERIVED-WIDTH",
+          "CK-WIDTH-BOTH-FLAGS"
+        ],
+        "line": 240,
+        "statement": "With `cfg.slice_width` = 4 and both `cfg.native_422` and `cfg.native_420` = 1, from `phase` = `PREDICT`, `group_base` = 0, and `sample_index` = 1, one rising edge must produce `phase` = `VLC_INIT` with `sample_index` still 1, confirming that either flag alone enables a single shift and the two do not compound.",
+        "statement_sha256": "c42064195ac3d89a6de120224002cd3b589a38dd4bd8d8d38df8b3f6026204a6",
+        "function_point_context": "The comparison width equals `cfg.slice_width` when both `cfg.native_422` and `cfg.native_420` are zero, and equals the two's-complement arithmetic right shift by one of `cfg.slice_width` when either or both flags are nonzero. This width is the right-hand operand of the `PREDICT` termination comparison `group_base + sample_index + 1 == width` and of the `RATE` comparison `group_base + 3 >= width`. Source: `rtl/dsce_slice_ctrl.sv:19-20,44,52`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:UNUSED-CONFIG:SIMPLE-422-IGNORED",
+        "module": "dsce_slice_ctrl",
+        "fg": "WIDTH-CONFIG",
+        "fc": "UNUSED-CONFIG",
+        "ck": "SIMPLE-422-IGNORED",
+        "source_tags": [
+          "FG-WIDTH-CONFIG",
+          "FC-UNUSED-CONFIG",
+          "CK-SIMPLE-422-IGNORED"
+        ],
+        "line": 249,
+        "statement": "Run two identical input sequences that differ only in `cfg.simple_422`, with both native flags zero and `cfg.slice_width` = 4; the `phase` and position output sequences must be identical, including the `PREDICT` step that increments `sample_index` from 1 to 2.",
+        "statement_sha256": "a224f0574b5dea161b375d05d97a16cbe77293bd1006269b193162e1d822a18a",
+        "function_point_context": "For a fixed input sequence, changing any `cfg` field other than `cfg.slice_width`, `cfg.native_422`, `cfg.native_420`, `cfg.slice_height`, and `cfg.vbr_enable` does not change `phase`, `group_base`, `row`, or `sample_index` at any rising edge. In particular, `cfg.simple_422` has no effect on the derived width or on any output. Source: `rtl/dsce_slice_ctrl.sv:20,39,59,66`.\n\n**Check points:**",
+        "scope": "not_selected",
+        "reason": "requires additional cfg-field/metamorphic interface"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:WIDTH-CONFIG:UNUSED-CONFIG:OTHER-FIELDS-IGNORED",
+        "module": "dsce_slice_ctrl",
+        "fg": "WIDTH-CONFIG",
+        "fc": "UNUSED-CONFIG",
+        "ck": "OTHER-FIELDS-IGNORED",
+        "source_tags": [
+          "FG-WIDTH-CONFIG",
+          "FC-UNUSED-CONFIG",
+          "CK-OTHER-FIELDS-IGNORED"
+        ],
+        "line": 250,
+        "statement": "Run two identical input sequences that differ only in `cfg` fields outside the five that affect behavior, for example `cfg.flatness_mod` or one element of `cfg.rc_buf_thresh`; every sampled value of `phase`, `group_base`, `row`, and `sample_index` must match.",
+        "statement_sha256": "140e8fc8e67dccddfa2e77124d5945faab6a0fe0f7435796dad14107b0398fb5",
+        "function_point_context": "For a fixed input sequence, changing any `cfg` field other than `cfg.slice_width`, `cfg.native_422`, `cfg.native_420`, `cfg.slice_height`, and `cfg.vbr_enable` does not change `phase`, `group_base`, `row`, or `sample_index` at any rising edge. In particular, `cfg.simple_422` has no effect on the derived width or on any output. Source: `rtl/dsce_slice_ctrl.sv:20,39,59,66`.\n\n**Check points:**",
+        "scope": "not_selected",
+        "reason": "requires additional cfg-field/metamorphic interface"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:FAULT:FAULT-OVERRIDE:FAULT-FROM-ACTIVE",
+        "module": "dsce_slice_ctrl",
+        "fg": "FAULT",
+        "fc": "FAULT-OVERRIDE",
+        "ck": "FAULT-FROM-ACTIVE",
+        "source_tags": [
+          "FG-FAULT",
+          "FC-FAULT-OVERRIDE",
+          "CK-FAULT-FROM-ACTIVE"
+        ],
+        "line": 268,
+        "statement": "With `phase` at `PREDICT`, `sample_index` nonzero, and `fault` high at a rising edge that also has `prediction_valid` high, `phase` must become `FAULT` and all position outputs must hold.",
+        "statement_sha256": "8364fcc971544d6d8be85a4c7d3448f2934f08f3459b3a9ed53c05aba4adf120",
+        "function_point_context": "With `rst_n` high, a rising edge that samples `fault` high changes `phase` to `FAULT` from any current phase and regardless of `start`, `line_full`, `prediction_valid`, and all drain handshake levels. `group_base`, `row`, and `sample_index` hold their values on that edge. Source: `rtl/dsce_slice_ctrl.sv:28-30`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:FAULT:FAULT-OVERRIDE:FAULT-FROM-WAIT",
+        "module": "dsce_slice_ctrl",
+        "fg": "FAULT",
+        "fc": "FAULT-OVERRIDE",
+        "ck": "FAULT-FROM-WAIT",
+        "source_tags": [
+          "FG-FAULT",
+          "FC-FAULT-OVERRIDE",
+          "CK-FAULT-FROM-WAIT"
+        ],
+        "line": 269,
+        "statement": "With `phase` at `LOAD`, `line_full` high, and `fault` high at a rising edge, `phase` must become `FAULT` on the next edge instead of `GROUP_INIT`, and all position outputs must hold.",
+        "statement_sha256": "18961df3b929ee75911bec04944cbfcaa9c74b500bd74807b48a0637d3377a95",
+        "function_point_context": "With `rst_n` high, a rising edge that samples `fault` high changes `phase` to `FAULT` from any current phase and regardless of `start`, `line_full`, `prediction_valid`, and all drain handshake levels. `group_base`, `row`, and `sample_index` hold their values on that edge. Source: `rtl/dsce_slice_ctrl.sv:28-30`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:FAULT:FAULT-STICKY:FAULT-STICKY",
+        "module": "dsce_slice_ctrl",
+        "fg": "FAULT",
+        "fc": "FAULT-STICKY",
+        "ck": "FAULT-STICKY",
+        "source_tags": [
+          "FG-FAULT",
+          "FC-FAULT-STICKY",
+          "CK-FAULT-STICKY"
+        ],
+        "line": 278,
+        "statement": "After entering `FAULT`, hold `fault` low, `start` high, and all handshake levels high for at least four rising edges; `phase` must remain `FAULT` and all position outputs must hold on every edge.",
+        "statement_sha256": "4530c0a5cb1acd2c8c542b378acc99031113821f28fd182b0866164abffe939f",
+        "function_point_context": "While `phase` reports `FAULT` and `rst_n` is high, every rising edge leaves `phase` at `FAULT` regardless of `start`, `fault`, and all handshake levels, and leaves `group_base`, `row`, and `sample_index` unchanged. Only a rising edge with `rst_n` low exits `FAULT`. Source: `rtl/dsce_slice_ctrl.sv:71`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:FAULT:FAULT-STICKY:FAULT-NO-EXIT",
+        "module": "dsce_slice_ctrl",
+        "fg": "FAULT",
+        "fc": "FAULT-STICKY",
+        "ck": "FAULT-NO-EXIT",
+        "source_tags": [
+          "FG-FAULT",
+          "FC-FAULT-STICKY",
+          "CK-FAULT-NO-EXIT"
+        ],
+        "line": 279,
+        "statement": "From `phase` = `FAULT`, drive every normal input to a value that would otherwise cause progress, including `start` high and `output_drained` high; `phase` must remain `FAULT` until `rst_n` is driven low.",
+        "statement_sha256": "68d3b5c0fa3293e534363a19a91e6782340d25ac0a048e048290070c9833c37a",
+        "function_point_context": "While `phase` reports `FAULT` and `rst_n` is high, every rising edge leaves `phase` at `FAULT` regardless of `start`, `fault`, and all handshake levels, and leaves `group_base`, `row`, and `sample_index` unchanged. Only a rising edge with `rst_n` low exits `FAULT`. Source: `rtl/dsce_slice_ctrl.sv:71`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:FAULT:ILLEGAL-PHASE:FAULT-DEFAULT",
+        "module": "dsce_slice_ctrl",
+        "fg": "FAULT",
+        "fc": "ILLEGAL-PHASE",
+        "ck": "FAULT-DEFAULT",
+        "source_tags": [
+          "FG-FAULT",
+          "FC-ILLEGAL-PHASE",
+          "CK-FAULT-DEFAULT"
+        ],
+        "line": 288,
+        "statement": "Force `phase` to an unassigned `phase_t` value with `rst_n` high and `fault` low; one rising edge must produce `phase` = `FAULT` and must leave the three position outputs unchanged.",
+        "statement_sha256": "90b02933aa205d51e314dc1a79e7f9d82d3ef577ea1fe69e4a3c4e74d6a67703",
+        "function_point_context": "If `phase` is observed at a value that no rule in this document produces, the next rising edge with `rst_n` high and `fault` low changes `phase` to `FAULT`; `group_base`, `row`, and `sample_index` hold. Source: `rtl/dsce_slice_ctrl.sv:72`.\n\n**Check points:**",
+        "scope": "not_selected",
+        "reason": "requires internal state force; public-input-only regression"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:RESET:SYNC-RESET:RESET-VALUES",
+        "module": "dsce_slice_ctrl",
+        "fg": "RESET",
+        "fc": "SYNC-RESET",
+        "ck": "RESET-VALUES",
+        "source_tags": [
+          "FG-RESET",
+          "FC-SYNC-RESET",
+          "CK-RESET-VALUES"
+        ],
+        "line": 306,
+        "statement": "From any reachable phase with nonzero `group_base`, `row`, and `sample_index`, drive `rst_n` low for one rising edge; `phase` must be `IDLE` and all three position outputs must be 0 on that edge.",
+        "statement_sha256": "d05973c5d86d834f0d8768c087c8c1736601fef1450a8bd990ae7f8ca559badb",
+        "function_point_context": "On a rising edge that samples `rst_n` low, `phase` becomes `IDLE`, `group_base` becomes 0, `row` becomes 0, and `sample_index` becomes 0, independent of `fault`, `start`, `cfg`, and all handshake levels. `rst_n` is sampled only on rising edges; no output changes solely because `rst_n` changes between edges. Source: `rtl/dsce_slice_ctrl.sv:22-27`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:RESET:SYNC-RESET:RESET-SYNCHRONOUS",
+        "module": "dsce_slice_ctrl",
+        "fg": "RESET",
+        "fc": "SYNC-RESET",
+        "ck": "RESET-SYNCHRONOUS",
+        "source_tags": [
+          "FG-RESET",
+          "FC-SYNC-RESET",
+          "CK-RESET-SYNCHRONOUS"
+        ],
+        "line": 307,
+        "statement": "Drive `rst_n` low between rising edges while all position outputs are nonzero; no output may change before the next rising edge, and on that edge `phase` must become `IDLE` with all three position outputs 0.",
+        "statement_sha256": "8fa923a21232168b626d722829bdc39088359e493da7b8b05cc2aea14d425cdf",
+        "function_point_context": "On a rising edge that samples `rst_n` low, `phase` becomes `IDLE`, `group_base` becomes 0, `row` becomes 0, and `sample_index` becomes 0, independent of `fault`, `start`, `cfg`, and all handshake levels. `rst_n` is sampled only on rising edges; no output changes solely because `rst_n` changes between edges. Source: `rtl/dsce_slice_ctrl.sv:22-27`.\n\n**Check points:**",
+        "scope": "not_selected",
+        "reason": "requires between-edge reset observation"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:RESET:SYNC-RESET:RESET-OVER-FAULT",
+        "module": "dsce_slice_ctrl",
+        "fg": "RESET",
+        "fc": "SYNC-RESET",
+        "ck": "RESET-OVER-FAULT",
+        "source_tags": [
+          "FG-RESET",
+          "FC-SYNC-RESET",
+          "CK-RESET-OVER-FAULT"
+        ],
+        "line": 308,
+        "statement": "With `phase` at `FAULT` and `fault` high, drive `rst_n` low at a rising edge; `phase` must become `IDLE` and all three position outputs must be 0, demonstrating that reset overrides fault.",
+        "statement_sha256": "0c12c06f5f574f5fd503b38229aa67975f04e9f3dd0068d61780893ac30a7854",
+        "function_point_context": "On a rising edge that samples `rst_n` low, `phase` becomes `IDLE`, `group_base` becomes 0, `row` becomes 0, and `sample_index` becomes 0, independent of `fault`, `start`, `cfg`, and all handshake levels. `rst_n` is sampled only on rising edges; no output changes solely because `rst_n` changes between edges. Source: `rtl/dsce_slice_ctrl.sv:22-27`.\n\n**Check points:**",
+        "scope": "selected"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:API:DRIVER-API:API-DRIVE-START",
+        "module": "dsce_slice_ctrl",
+        "fg": "API",
+        "fc": "DRIVER-API",
+        "ck": "API-DRIVE-START",
+        "source_tags": [
+          "FG-API",
+          "FC-DRIVER-API",
+          "CK-API-DRIVE-START"
+        ],
+        "line": 326,
+        "statement": "The driver can place `phase` at `IDLE`, assert `start` for exactly one rising edge, and then deassert it; the monitor must observe `phase` = `LOAD` on the following edge.",
+        "statement_sha256": "220cae36cb24e474fb80e44d9315d98f918c54463b78998bea0eed1a954b8aea",
+        "function_point_context": "The driver controls `clk`, `rst_n`, `start`, all six event levels, and the packed `cfg` input. It must apply `rst_n` low for at least one rising edge before any sequence, drive each event level as a stable value across the rising edge on which it is intended to be sampled, and may hold a level across multiple edges to exercise a wait. The driver must be able to change `cfg` only at times allowed by the test scenario and must not rely on the DUT to validate `cfg`.\n\n**Check points:**",
+        "scope": "not_selected",
+        "reason": "API-level multi-sequence obligation; not counted as a DUT behavior CK"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:API:DRIVER-API:API-DRIVE-HANDSHAKE",
+        "module": "dsce_slice_ctrl",
+        "fg": "API",
+        "fc": "DRIVER-API",
+        "ck": "API-DRIVE-HANDSHAKE",
+        "source_tags": [
+          "FG-API",
+          "FC-DRIVER-API",
+          "CK-API-DRIVE-HANDSHAKE"
+        ],
+        "line": 327,
+        "statement": "The driver can hold each of `line_full`, `prediction_valid`, `mux_push_ready`, `mux_drained`, `drain_complete`, and `output_drained` low for multiple edges and then raise it for one edge; each wait behavior must be exercisable independently.",
+        "statement_sha256": "9e50f793712c66bdf3df85e4708f97b0939eab8680f0f5ca157d2caa7cdb9e8b",
+        "function_point_context": "The driver controls `clk`, `rst_n`, `start`, all six event levels, and the packed `cfg` input. It must apply `rst_n` low for at least one rising edge before any sequence, drive each event level as a stable value across the rising edge on which it is intended to be sampled, and may hold a level across multiple edges to exercise a wait. The driver must be able to change `cfg` only at times allowed by the test scenario and must not rely on the DUT to validate `cfg`.\n\n**Check points:**",
+        "scope": "not_selected",
+        "reason": "API-level multi-sequence obligation; not counted as a DUT behavior CK"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:API:MONITOR-API:API-MONITOR-EDGE",
+        "module": "dsce_slice_ctrl",
+        "fg": "API",
+        "fc": "MONITOR-API",
+        "ck": "API-MONITOR-EDGE",
+        "source_tags": [
+          "FG-API",
+          "FC-MONITOR-API",
+          "CK-API-MONITOR-EDGE"
+        ],
+        "line": 336,
+        "statement": "For a sequence covering every reachable phase, the monitor must capture one sample per rising edge and must report the edge index of every output change.",
+        "statement_sha256": "c41ac228e728cddfbcd1fcbad040eb900b5426d5ab1ac7f479fa4554f0e41ce9",
+        "function_point_context": "The monitor samples `phase`, `group_base`, `row`, and `sample_index` at every rising clock edge after reset release and records the sampled values together with the input values sampled on the same edge. It checks that each output change matches a rule in this document and that no output changes between rising edges.\n\n**Check points:**",
+        "scope": "not_selected",
+        "reason": "API-level multi-sequence obligation; not counted as a DUT behavior CK"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:API:MONITOR-API:API-MONITOR-HOLD",
+        "module": "dsce_slice_ctrl",
+        "fg": "API",
+        "fc": "MONITOR-API",
+        "ck": "API-MONITOR-HOLD",
+        "source_tags": [
+          "FG-API",
+          "FC-MONITOR-API",
+          "CK-API-MONITOR-HOLD"
+        ],
+        "line": 337,
+        "statement": "During a multi-edge wait with a low qualifier, the monitor must observe identical `phase` and position values on consecutive edges and must flag any change.",
+        "statement_sha256": "63b05378608b1b362cde39d9b41c0fea581d855e65311b54831e20615387f8cd",
+        "function_point_context": "The monitor samples `phase`, `group_base`, `row`, and `sample_index` at every rising clock edge after reset release and records the sampled values together with the input values sampled on the same edge. It checks that each output change matches a rule in this document and that no output changes between rising edges.\n\n**Check points:**",
+        "scope": "not_selected",
+        "reason": "API-level multi-sequence obligation; not counted as a DUT behavior CK"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:API:REFERENCE-MODEL:API-MODEL-MATCH",
+        "module": "dsce_slice_ctrl",
+        "fg": "API",
+        "fc": "REFERENCE-MODEL",
+        "ck": "API-MODEL-MATCH",
+        "source_tags": [
+          "FG-API",
+          "FC-REFERENCE-MODEL",
+          "CK-API-MODEL-MATCH"
+        ],
+        "line": 346,
+        "statement": "For a randomized legal sequence that exercises both native-mode settings and both `cfg.vbr_enable` values, the reference model prediction must equal the monitor sample at every rising edge.",
+        "statement_sha256": "942a6162f4258f95b4228913fac84842dd2e995bb184768ec1770f872e1e2e17",
+        "function_point_context": "The reference model consumes the same sampled input history as the monitor and predicts the next `phase`, `group_base`, `row`, and `sample_index` values from the current observed values. Its prediction must use the derived-width rule and the row-zero/`prediction_valid` gate, and must give reset and fault the same priority as this contract.\n\n**Check points:**",
+        "scope": "not_selected",
+        "reason": "API-level multi-sequence obligation; not counted as a DUT behavior CK"
+      },
+      {
+        "checkpoint_id": "dsce_slice_ctrl:API:REFERENCE-MODEL:API-MODEL-RESET-FAULT",
+        "module": "dsce_slice_ctrl",
+        "fg": "API",
+        "fc": "REFERENCE-MODEL",
+        "ck": "API-MODEL-RESET-FAULT",
+        "source_tags": [
+          "FG-API",
+          "FC-REFERENCE-MODEL",
+          "CK-API-MODEL-RESET-FAULT"
+        ],
+        "line": 347,
+        "statement": "For sequences that inject reset and fault at arbitrary phases, the reference model must predict reset values for a low `rst_n` edge and `FAULT` for a high `fault` edge before applying any normal rule.",
+        "statement_sha256": "c1a5ab45f6b6da32b9b5e56f27e5b1033fb96d4c7c8b62f165405fc4cdf9d1c7",
+        "function_point_context": "The reference model consumes the same sampled input history as the monitor and predicts the next `phase`, `group_base`, `row`, and `sample_index` values from the current observed values. Its prediction must use the derived-width rule and the row-zero/`prediction_valid` gate, and must give reset and fault the same priority as this contract.\n\n**Check points:**",
+        "scope": "not_selected",
+        "reason": "API-level multi-sequence obligation; not counted as a DUT behavior CK"
+      }
+    ]
+  },
+  "raw_spec": "<WORKSPACE>/runs/controller_complete_20261208_02/profile/raw/dsce_slice_ctrl_spec.md",
+  "raw_spec_sha256": "083df0a4684320a20fc8eca34b195a66f4cfece53dd4dfa2608b72b0bcb503dd",
+  "inputs": {
+    "rtl": "8e4202471e9cd027bb385dddf6820c413987604a0c8990fa26bd3cefa09a052a",
+    "model": "5238629b6d4c7c3c408f23a8d25266386d1b35d79dc8864494a8031282a77835"
+  },
+  "sampling": "drive at falling edge; observe settled outputs +1ns after rising edge",
+  "authority": "reviewed case adapter; native prose retained, not automatically synthesized checker semantics",
+  "interface": {
+    "module": "slice_port_tb",
+    "ports": [
+      {
+        "name": "clk",
+        "direction": "input",
+        "width": 1,
+        "type": "logic"
+      },
+      {
+        "name": "rst_n",
+        "direction": "input",
+        "width": 1,
+        "type": "logic"
+      },
+      {
+        "name": "start",
+        "direction": "input",
+        "width": 1,
+        "type": "logic"
+      },
+      {
+        "name": "line_full",
+        "direction": "input",
+        "width": 1,
+        "type": "logic"
+      },
+      {
+        "name": "prediction_valid",
+        "direction": "input",
+        "width": 1,
+        "type": "logic"
+      },
+      {
+        "name": "mux_push_ready",
+        "direction": "input",
+        "width": 1,
+        "type": "logic"
+      },
+      {
+        "name": "mux_drained",
+        "direction": "input",
+        "width": 1,
+        "type": "logic"
+      },
+      {
+        "name": "drain_complete",
+        "direction": "input",
+        "width": 1,
+        "type": "logic"
+      },
+      {
+        "name": "output_drained",
+        "direction": "input",
+        "width": 1,
+        "type": "logic"
+      },
+      {
+        "name": "fault",
+        "direction": "input",
+        "width": 1,
+        "type": "logic"
+      },
+      {
+        "name": "width",
+        "direction": "input",
+        "width": 32,
+        "type": "int"
+      },
+      {
+        "name": "height",
+        "direction": "input",
+        "width": 32,
+        "type": "int"
+      },
+      {
+        "name": "native_422",
+        "direction": "input",
+        "width": 32,
+        "type": "int"
+      },
+      {
+        "name": "native_420",
+        "direction": "input",
+        "width": 32,
+        "type": "int"
+      },
+      {
+        "name": "vbr_enable",
+        "direction": "input",
+        "width": 32,
+        "type": "int"
+      },
+      {
+        "name": "phase",
+        "direction": "output",
+        "width": 5,
+        "type": "phase_t"
+      },
+      {
+        "name": "group_base",
+        "direction": "output",
+        "width": 16,
+        "type": "logic"
+      },
+      {
+        "name": "row",
+        "direction": "output",
+        "width": 16,
+        "type": "logic"
+      },
+      {
+        "name": "sample_index",
+        "direction": "output",
+        "width": 2,
+        "type": "logic"
+      }
+    ],
+    "sources": [
+      {
+        "path": "<WORKSPACE>/inputs/dsc/rtl/dsce_types_pkg.sv",
+        "sha256": "6c58552662daad6c2fdae956ae542445c06f7d49536e66aa8b6f51c9a2869023"
+      },
+      {
+        "path": "<WORKSPACE>/inputs/dsc/rtl/dsce_slice_ctrl.sv",
+        "sha256": "8e4202471e9cd027bb385dddf6820c413987604a0c8990fa26bd3cefa09a052a"
+      },
+      {
+        "path": "<WORKSPACE>/inputs/dsc/verification/slice_port_tb.sv",
+        "sha256": "61f4d25b979ca3172b2b33fb39196636eb84e3adf62663a855f820218e3a07fe"
+      }
+    ],
+    "method": "pinned Verilator 5.052 elaborated JSON AST; declaration names and packed widths",
+    "ast_sha256": "e4ea834c9b3402ef00f4d0c3e84f52338ddf3cd0f2f0db42d23ee99d06266a60"
+  },
+  "targets": [
+    "controller.behavior.start_accept",
+    "controller.behavior.start_idle_hold",
+    "controller.behavior.start_ignored",
+    "controller.behavior.line_wait",
+    "controller.behavior.line_accept",
+    "controller.behavior.row_increment",
+    "controller.behavior.last_line_end",
+    "controller.behavior.unconditional_vlc",
+    "controller.behavior.unconditional_commit",
+    "controller.behavior.unconditional_finalize",
+    "controller.behavior.unconditional_complete",
+    "controller.behavior.prediction_first_low",
+    "controller.behavior.prediction_first_high",
+    "controller.behavior.prediction_later_wait",
+    "controller.behavior.prediction_later_go",
+    "controller.behavior.sample_increment",
+    "controller.behavior.sample_limit",
+    "controller.behavior.width_boundary",
+    "controller.behavior.group_advance",
+    "controller.behavior.group_end",
+    "controller.behavior.group_boundary",
+    "controller.behavior.vlc_wait",
+    "controller.behavior.vlc_accept",
+    "controller.behavior.flush_wait",
+    "controller.behavior.flush_vbr_path",
+    "controller.behavior.flush_no_vbr_path",
+    "controller.behavior.vbr_wait",
+    "controller.behavior.vbr_done",
+    "controller.behavior.output_wait",
+    "controller.behavior.output_done",
+    "controller.behavior.width_direct",
+    "controller.behavior.width_native_422",
+    "controller.behavior.width_native_420",
+    "controller.behavior.width_both_flags",
+    "controller.behavior.fault_from_active",
+    "controller.behavior.fault_from_wait",
+    "controller.behavior.fault_sticky",
+    "controller.behavior.fault_no_exit",
+    "controller.behavior.reset_values",
+    "controller.behavior.reset_over_fault",
+    "controller.probe.SIMPLE-422-IGNORED",
+    "controller.probe.OTHER-FIELDS-IGNORED",
+    "controller.probe.RESET-SYNCHRONOUS",
+    "controller.probe.FAULT-DEFAULT",
+    "controller.api.API-DRIVE-START",
+    "controller.api.API-DRIVE-HANDSHAKE",
+    "controller.api.API-MONITOR-EDGE",
+    "controller.api.API-MONITOR-HOLD",
+    "controller.api.API-MODEL-MATCH",
+    "controller.api.API-MODEL-RESET-FAULT"
+  ],
+  "event_obligations": {
+    "unused_config": [
+      "SIMPLE-422-IGNORED",
+      "OTHER-FIELDS-IGNORED"
+    ],
+    "sync_reset": [
+      "RESET-SYNCHRONOUS"
+    ],
+    "illegal_phase": [
+      "FAULT-DEFAULT"
+    ]
+  },
+  "api_obligations": [
+    "API-DRIVE-START",
+    "API-DRIVE-HANDSHAKE",
+    "API-MONITOR-EDGE",
+    "API-MONITOR-HOLD",
+    "API-MODEL-MATCH",
+    "API-MODEL-RESET-FAULT"
+  ],
+  "native_generation": {
+    "source_contract": "<WORKSPACE>/runs/fm_to_tri_20261208_01/contract/contract.json",
+    "sha256": "25777858b9753983d1429c1b30e9d2e6b105bea4136ce363ba537d88c50ee6ac",
+    "mode": "reuse_verified_native_spec"
+  }
+}

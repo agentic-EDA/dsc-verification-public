@@ -1,0 +1,81 @@
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13178, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13211, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13244, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13277, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13310, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13343, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13376, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14772, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14805, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14838, timing group from output port.
+ time 1ps
+ capacitance 1fF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1pW
+ distance 1um
+LINK_COMPLETE
+Clock                   Period          Waveform
+----------------------------------------------------
+core_clk                500.00        0.00    250.00
+CONSTRAINT_CHECK 1
+TIMING max
+worst slack max -341.04709
+tns max -9399.67480
+NEGATIVE_ENDPOINTS max 39
+Startpoint                           Endpoint                                 Slack
+----------------------------------------------------------------------------------
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1067_/D (DFFHQx4_ASAP7_75t_R)       -341.0471
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1064_/D (DFFHQx4_ASAP7_75t_R)       -340.6970
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1065_/D (DFFHQx4_ASAP7_75t_R)       -340.6970
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1073_/D (DFFHQx4_ASAP7_75t_R)       -340.3464
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1059_/D (DFFHQx4_ASAP7_75t_R)       -318.9738
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1060_/D (DFFHQx4_ASAP7_75t_R)       -318.9476
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1061_/D (DFFHQx4_ASAP7_75t_R)       -318.9476
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1062_/D (DFFHQx4_ASAP7_75t_R)       -318.9476
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1066_/D (DFFHQx4_ASAP7_75t_R)       -318.9476
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1069_/D (DFFHQx4_ASAP7_75t_R)       -318.9476
+
+TIMING min
+worst slack min 6.45199
+tns min 0.00000
+NEGATIVE_ENDPOINTS min 0
+Startpoint                           Endpoint                                 Slack
+----------------------------------------------------------------------------------
+rst_n (input)                        _1071_/D (DFFHQx4_ASAP7_75t_R)          6.4520
+rst_n (input)                        _1086_/D (DFFHQx4_ASAP7_75t_R)          6.4520
+rst_n (input)                        _1091_/D (DFFHQx4_ASAP7_75t_R)          6.4520
+rst_n (input)                        _1059_/D (DFFHQx4_ASAP7_75t_R)         28.5096
+rst_n (input)                        _1060_/D (DFFHQx4_ASAP7_75t_R)         28.5096
+rst_n (input)                        _1061_/D (DFFHQx4_ASAP7_75t_R)         28.5096
+rst_n (input)                        _1062_/D (DFFHQx4_ASAP7_75t_R)         28.5096
+rst_n (input)                        _1063_/D (DFFHQx4_ASAP7_75t_R)         28.5096
+rst_n (input)                        _1064_/D (DFFHQx4_ASAP7_75t_R)         28.5096
+rst_n (input)                        _1065_/D (DFFHQx4_ASAP7_75t_R)         28.5096
+
+REGISTERS 39
+REG_TO_REG
+Startpoint                           Endpoint                                 Slack
+----------------------------------------------------------------------------------
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1067_/D (DFFHQx4_ASAP7_75t_R)       -341.0471
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1064_/D (DFFHQx4_ASAP7_75t_R)       -340.6970
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1065_/D (DFFHQx4_ASAP7_75t_R)       -340.6970
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1073_/D (DFFHQx4_ASAP7_75t_R)       -340.3464
+_1059_/Q (DFFHQx4_ASAP7_75t_R)       _1059_/D (DFFHQx4_ASAP7_75t_R)       -318.9738
+
+STA_ENDPOINTS 78
+TIMING_COMPLETE
+FIXED_Q_ACTIVITY 39 0.5
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           1.743188e-04 2.839486e-05 1.894932e-08 2.027326e-04  51.3%
+Combinational        1.093888e-04 8.290611e-05 4.994703e-08 1.923449e-04  48.7%
+Clock                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                2.837077e-04 1.113009e-04 6.889629e-08 3.950776e-04 100.0%
+                            71.8%        28.2%         0.0%
+POWER_COMPLETE

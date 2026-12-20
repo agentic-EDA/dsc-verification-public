@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "scope": "Source-based Verilator/UVM replay with behavior, interface and event checks",
+  "modules": [
+    {
+      "passed": true,
+      "rtl_sha256": "8e4202471e9cd027bb385dddf6820c413987604a0c8990fa26bd3cefa09a052a",
+      "spec_sha256": "083df0a4684320a20fc8eca34b195a66f4cfece53dd4dfa2608b72b0bcb503dd",
+      "vectors_sha256": "bed825aa723f3a231a980ba2b5e92889daaff12fa8f3eed020262bc2aedd8f87",
+      "tested_ck": 45,
+      "excluded_ck": [
+        "FAULT-DEFAULT",
+        "API-MONITOR-HOLD"
+      ],
+      "target_counts": {
+        "behavior": 40,
+        "event": 3,
+        "interface": 5
+      },
+      "module": "dsce_slice_ctrl",
+      "function": "dsce_ctrl_next",
+      "reference_sha256": "5238629b6d4c7c3c408f23a8d25266386d1b35d79dc8864494a8031282a77835",
+      "ck_count": 47,
+      "targets": 48,
+      "samples": 2290,
+      "new_llm_calls": 0,
+      "native_coverage_agrees": true,
+      "log_sha256": "9df5edae7438f015ab5d66851221ce4b2f318b6df633b5f382241efb0ed0ee60",
+      "coverage_sha256": "a465020d323b2acc8bac758732b71b13b2b72eebb63167c10595b95b22544e11",
+      "waveform_sha256": "bb5e439b93af09ba1bdceec599dfc4c449050dc954fa6422482b56bbcf113cf9"
+    },
+    {
+      "passed": true,
+      "rtl_sha256": "1624ba89802ac74b40be0aa9c58da6ceef641516eef3a5c8f38dd327534c29e2",
+      "spec_sha256": "e7973d901f56cfcd3dca2fd60329d01afd9b30cb4bc038ed534139543566ea76",
+      "vectors_sha256": "7b94bff7fb1ea684c2d654f39793caef86cacdba64c89c4d5837ac86a1c1f4f8",
+      "tested_ck": 45,
+      "excluded_ck": [],
+      "target_counts": {
+        "behavior": 45,
+        "event": 2,
+        "interface": 7
+      },
+      "module": "dsce_pixel_frontend",
+      "function": "dsce_pixel_frontend_subc",
+      "reference_sha256": "40099df19c85237548fbcc4bcecfb17cf69de905f01ef983178f301ad1307a78",
+      "ck_count": 45,
+      "targets": 54,
+      "samples": 687,
+      "new_llm_calls": 0,
+      "native_coverage_agrees": true,
+      "log_sha256": "2306db18bdf6365facc93fcead28520226438575629bf7597f589854f8a67fa3",
+      "coverage_sha256": "62d7cc9a395012781b9eadbac117e8d683f29444e03eefd7b55923bd154b39dc",
+      "waveform_sha256": "aa457ea7f82c314bb8f1785ef983a82f22d589de3c4a40b3f8043fe757843f1b"
+    }
+  ],
+  "tests": "47 passed in 0.31s",
+  "vcs": {
+    "controller": {
+      "status": "prepared_not_executed",
+      "source_files": 42,
+      "bash_syntax_checked": true
+    },
+    "frontend": {
+      "status": "prepared_not_executed",
+      "source_files": 41,
+      "bash_syntax_checked": true
+    }
+  },
+  "new_llm_calls": 0,
+  "online_regeneration_rerun": false,
+  "licensed_vcs_executed": false
+}

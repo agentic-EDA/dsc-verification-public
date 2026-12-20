@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "checks": {
+    "SIMPLE-422-IGNORED": {
+      "ck": "SIMPLE-422-IGNORED",
+      "checks": 80,
+      "passed": true,
+      "native_coverage": {
+        "simple_422_ignored": 1,
+        "other_fields_ignored": 1,
+        "reset_synchronous": 0,
+        "fault_default": 0
+      },
+      "log": "<WORKSPACE>/runs/controller_complete_20261208_02/loop/iteration_03/event_probes/unused_config/sim.log",
+      "log_sha256": "c58bf1d906af50868221e54c70ebad3e3a84d30e2cf55aa63f566a9488227e64",
+      "coverage_sha256": "4503de0c3d16244bba6f8b24de181462de73f17da0b5e8603bdd5cf7cd516a15"
+    },
+    "OTHER-FIELDS-IGNORED": {
+      "ck": "OTHER-FIELDS-IGNORED",
+      "checks": 80,
+      "passed": true,
+      "native_coverage": {
+        "simple_422_ignored": 1,
+        "other_fields_ignored": 1,
+        "reset_synchronous": 0,
+        "fault_default": 0
+      },
+      "log": "<WORKSPACE>/runs/controller_complete_20261208_02/loop/iteration_03/event_probes/unused_config/sim.log",
+      "log_sha256": "c58bf1d906af50868221e54c70ebad3e3a84d30e2cf55aa63f566a9488227e64",
+      "coverage_sha256": "4503de0c3d16244bba6f8b24de181462de73f17da0b5e8603bdd5cf7cd516a15"
+    },
+    "RESET-SYNCHRONOUS": {
+      "ck": "RESET-SYNCHRONOUS",
+      "checks": 2,
+      "passed": true,
+      "native_coverage": {
+        "simple_422_ignored": 0,
+        "other_fields_ignored": 0,
+        "reset_synchronous": 1,
+        "fault_default": 0
+      },
+      "log": "<WORKSPACE>/runs/controller_complete_20261208_02/loop/iteration_03/event_probes/sync_reset/sim.log",
+      "log_sha256": "1e01991d88957acc6daae50a7b570a6802efbbec33746adacaa723e1bb5585e4",
+      "coverage_sha256": "9ed08348f622a5b9a7d0bec2239e554b8f83947d03abfefc1208d7183a3d74b2"
+    },
+    "FAULT-DEFAULT": {
+      "ck": "FAULT-DEFAULT",
+      "checks": 1,
+      "passed": true,
+      "native_coverage": {
+        "simple_422_ignored": 0,
+        "other_fields_ignored": 0,
+        "reset_synchronous": 0,
+        "fault_default": 1
+      },
+      "log": "<WORKSPACE>/runs/controller_complete_20261208_02/loop/iteration_03/event_probes/illegal_phase/sim.log",
+      "log_sha256": "bcbb1d830eaa13dd8394333ef2ec9220147bc3fdb58d8ea6567873babadd2aaf",
+      "coverage_sha256": "64782885315683e96f1e06bd7666f5735c30264fa498ae4cfefe26715802aa03"
+    }
+  },
+  "build": {
+    "executable": "<RUNTIME_HOME>/.cache/fmagent_verif/controller-probes/0902a28b488742c5bb40625ede597f2b/simv",
+    "binary_sha256": "baabbbdab811feeea40902633ee791ab6153bf511df1f7259ff0b9c58e4e7b9a",
+    "source_sha256": "0920b3ca95bdd075afb5bb620c4a89d62fbd1a732e970bd8e0974c192ca03677"
+  }
+}

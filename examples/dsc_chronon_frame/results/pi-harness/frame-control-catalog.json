@@ -1,0 +1,1346 @@
+{
+  "modules": {
+    "dsce_frame_top": {
+      "instance": "dsce_frame_top",
+      "role": "Config/start handshake, PPS, image pixels, compressed payload and chunk lengths. Encode one frame.",
+      "ports": {
+        "cfg_valid": [
+          "in",
+          1
+        ],
+        "cfg_ready": [
+          "out",
+          1
+        ],
+        "cfg_payload": [
+          "in",
+          3392
+        ],
+        "start_valid": [
+          "in",
+          1
+        ],
+        "start_ready": [
+          "out",
+          1
+        ],
+        "pixel_valid": [
+          "in",
+          1
+        ],
+        "pixel_ready": [
+          "out",
+          1
+        ],
+        "pixel_data": [
+          "in",
+          64
+        ],
+        "pps_valid": [
+          "out",
+          1
+        ],
+        "pps_ready": [
+          "in",
+          1
+        ],
+        "pps_data": [
+          "out",
+          8
+        ],
+        "out_valid": [
+          "out",
+          1
+        ],
+        "out_ready": [
+          "in",
+          1
+        ],
+        "out_data": [
+          "out",
+          32
+        ],
+        "out_keep": [
+          "out",
+          4
+        ],
+        "chunk_valid": [
+          "out",
+          1
+        ],
+        "chunk_ready": [
+          "in",
+          1
+        ],
+        "chunk_bytes": [
+          "out",
+          16
+        ],
+        "frame_done": [
+          "out",
+          1
+        ],
+        "error_valid": [
+          "out",
+          1
+        ],
+        "error_code": [
+          "out",
+          8
+        ],
+        "recon_valid": [
+          "out",
+          2
+        ],
+        "recon_data": [
+          "out",
+          256
+        ],
+        "recon_x": [
+          "out",
+          32
+        ],
+        "recon_y": [
+          "out",
+          32
+        ],
+        "peak_core_output_bytes": [
+          "out",
+          64
+        ]
+      },
+      "input_bindings": {}
+    },
+    "dsce_cfg_pps": {
+      "instance": "dsce_frame_top.u_frame_cfg",
+      "role": "Accept config when allowed. Emit exactly 128 PPS bytes per configuration and hold bytes under PPS backpressure.",
+      "ports": {
+        "allow_config": [
+          "in",
+          1
+        ],
+        "cfg_valid": [
+          "in",
+          1
+        ],
+        "cfg_ready": [
+          "out",
+          1
+        ],
+        "cfg_input": [
+          "in",
+          3392
+        ],
+        "cfg": [
+          "out",
+          3392
+        ],
+        "configured": [
+          "out",
+          1
+        ],
+        "fault": [
+          "out",
+          1
+        ],
+        "pps_valid": [
+          "out",
+          1
+        ],
+        "pps_ready": [
+          "in",
+          1
+        ],
+        "pps_data": [
+          "out",
+          8
+        ]
+      },
+      "input_bindings": {
+        "allow_config": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 81
+          },
+          "binding": {
+            "kind": "UnaryOp",
+            "op": "LogicalNot",
+            "operand": {
+              "kind": "NamedValue",
+              "symbol": "frame_active"
+            }
+          }
+        },
+        "cfg_valid": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 81
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "cfg_valid"
+          }
+        },
+        "cfg_input": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 81
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "cfg_payload"
+          }
+        },
+        "pps_ready": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 82
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "pps_ready"
+          }
+        }
+      }
+    },
+    "dsce_band_input": {
+      "instance": "dsce_frame_top.u_input",
+      "role": "Two bank band input. Accept pixels and mark a full band; release a bank to be filled again. Read supplies requested pixels.",
+      "ports": {
+        "clear": [
+          "in",
+          1
+        ],
+        "frame_width": [
+          "in",
+          16
+        ],
+        "frame_height": [
+          "in",
+          16
+        ],
+        "band_height": [
+          "in",
+          16
+        ],
+        "in_valid": [
+          "in",
+          1
+        ],
+        "in_ready": [
+          "out",
+          1
+        ],
+        "in_data": [
+          "in",
+          64
+        ],
+        "band_full": [
+          "out",
+          2
+        ],
+        "band_index": [
+          "out",
+          32
+        ],
+        "band_y": [
+          "out",
+          32
+        ],
+        "release_valid": [
+          "in",
+          1
+        ],
+        "release_bank": [
+          "in",
+          1
+        ],
+        "read_valid": [
+          "in",
+          2
+        ],
+        "read_bank": [
+          "in",
+          2
+        ],
+        "read_address": [
+          "in",
+          32
+        ],
+        "read_data": [
+          "out",
+          128
+        ]
+      },
+      "input_bindings": {
+        "clear": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 85
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "start"
+          }
+        },
+        "frame_width": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 85
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "internal_frame_width"
+          }
+        },
+        "frame_height": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 85
+          },
+          "binding": {
+            "kind": "Conversion",
+            "operand": {
+              "kind": "Conversion",
+              "operand": {
+                "kind": "Conversion",
+                "operand": {
+                  "kind": "MemberAccess",
+                  "member": "pic_height",
+                  "value": {
+                    "kind": "NamedValue",
+                    "symbol": "cfg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "band_height": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 86
+          },
+          "binding": {
+            "kind": "Conversion",
+            "operand": {
+              "kind": "Conversion",
+              "operand": {
+                "kind": "Conversion",
+                "operand": {
+                  "kind": "MemberAccess",
+                  "member": "slice_height",
+                  "value": {
+                    "kind": "NamedValue",
+                    "symbol": "cfg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "in_valid": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 86
+          },
+          "binding": {
+            "kind": "BinaryOp",
+            "op": "LogicalAnd",
+            "left": {
+              "kind": "NamedValue",
+              "symbol": "pixel_valid"
+            },
+            "right": {
+              "kind": "NamedValue",
+              "symbol": "pixel_ready"
+            }
+          }
+        },
+        "in_data": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 86
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "pixel_data"
+          }
+        },
+        "release_valid": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 88
+          },
+          "binding": {
+            "kind": "BinaryOp",
+            "op": "LogicalAnd",
+            "left": {
+              "kind": "NamedValue",
+              "symbol": "frame_active"
+            },
+            "right": {
+              "kind": "BinaryOp",
+              "op": "Equality",
+              "left": {
+                "kind": "NamedValue",
+                "symbol": "encoder_phase"
+              },
+              "right": {
+                "kind": "NamedValue",
+                "symbol": "ENC_SEAL"
+              }
+            }
+          }
+        },
+        "release_bank": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 88
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "active_bank"
+          }
+        },
+        "read_valid": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 89
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "read_valid"
+          }
+        },
+        "read_bank": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 89
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "read_banks"
+          }
+        },
+        "read_address": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 89
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "read_address"
+          }
+        }
+      }
+    },
+    "dsce_frame_output": {
+      "instance": "dsce_frame_top.u_output",
+      "role": "Assembles both slice outputs into frame order. Output and chunk valid/data are retained under downstream backpressure.",
+      "ports": {
+        "clear": [
+          "in",
+          1
+        ],
+        "frame_height": [
+          "in",
+          16
+        ],
+        "slice_height": [
+          "in",
+          16
+        ],
+        "begin_band": [
+          "in",
+          1
+        ],
+        "begin_bank": [
+          "in",
+          1
+        ],
+        "begin_index": [
+          "in",
+          16
+        ],
+        "begin_y": [
+          "in",
+          16
+        ],
+        "seal_band": [
+          "in",
+          1
+        ],
+        "seal_bank": [
+          "in",
+          1
+        ],
+        "write_valid": [
+          "in",
+          2
+        ],
+        "write_ready": [
+          "out",
+          2
+        ],
+        "write_bank": [
+          "in",
+          2
+        ],
+        "write_half": [
+          "in",
+          2
+        ],
+        "write_data": [
+          "in",
+          16
+        ],
+        "chunk_write": [
+          "in",
+          2
+        ],
+        "chunk_index": [
+          "in",
+          32
+        ],
+        "chunk_size": [
+          "in",
+          32
+        ],
+        "band_ready": [
+          "out",
+          2
+        ],
+        "out_valid": [
+          "out",
+          1
+        ],
+        "out_ready": [
+          "in",
+          1
+        ],
+        "out_data": [
+          "out",
+          32
+        ],
+        "out_keep": [
+          "out",
+          4
+        ],
+        "chunk_valid": [
+          "out",
+          1
+        ],
+        "chunk_ready": [
+          "in",
+          1
+        ],
+        "chunk_bytes": [
+          "out",
+          16
+        ],
+        "band_done": [
+          "out",
+          1
+        ],
+        "band_done_bank": [
+          "out",
+          1
+        ],
+        "frame_done": [
+          "out",
+          1
+        ],
+        "fault": [
+          "out",
+          1
+        ]
+      },
+      "input_bindings": {
+        "clear": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 92
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "start"
+          }
+        },
+        "frame_height": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 92
+          },
+          "binding": {
+            "kind": "Conversion",
+            "operand": {
+              "kind": "Conversion",
+              "operand": {
+                "kind": "Conversion",
+                "operand": {
+                  "kind": "MemberAccess",
+                  "member": "pic_height",
+                  "value": {
+                    "kind": "NamedValue",
+                    "symbol": "cfg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "slice_height": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 92
+          },
+          "binding": {
+            "kind": "Conversion",
+            "operand": {
+              "kind": "Conversion",
+              "operand": {
+                "kind": "Conversion",
+                "operand": {
+                  "kind": "MemberAccess",
+                  "member": "slice_height",
+                  "value": {
+                    "kind": "NamedValue",
+                    "symbol": "cfg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "begin_band": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 93
+          },
+          "binding": {
+            "kind": "BinaryOp",
+            "op": "LogicalAnd",
+            "left": {
+              "kind": "NamedValue",
+              "symbol": "frame_active"
+            },
+            "right": {
+              "kind": "BinaryOp",
+              "op": "Equality",
+              "left": {
+                "kind": "NamedValue",
+                "symbol": "encoder_phase"
+              },
+              "right": {
+                "kind": "NamedValue",
+                "symbol": "ENC_BEGIN"
+              }
+            }
+          }
+        },
+        "begin_bank": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 93
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "active_bank"
+          }
+        },
+        "begin_index": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 93
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "active_index"
+          }
+        },
+        "begin_y": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 93
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "active_y"
+          }
+        },
+        "seal_band": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 94
+          },
+          "binding": {
+            "kind": "BinaryOp",
+            "op": "LogicalAnd",
+            "left": {
+              "kind": "NamedValue",
+              "symbol": "frame_active"
+            },
+            "right": {
+              "kind": "BinaryOp",
+              "op": "Equality",
+              "left": {
+                "kind": "NamedValue",
+                "symbol": "encoder_phase"
+              },
+              "right": {
+                "kind": "NamedValue",
+                "symbol": "ENC_SEAL"
+              }
+            }
+          }
+        },
+        "seal_bank": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 94
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "active_bank"
+          }
+        },
+        "write_valid": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 95
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "core_out_valid"
+          }
+        },
+        "write_bank": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 95
+          },
+          "binding": {
+            "kind": "Replication"
+          }
+        },
+        "write_half": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 96
+          },
+          "binding": {
+            "kind": "Replication"
+          }
+        },
+        "write_data": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 96
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "core_out_data"
+          }
+        },
+        "chunk_write": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 96
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "core_chunk_valid"
+          }
+        },
+        "chunk_index": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 97
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "core_chunk_index"
+          }
+        },
+        "chunk_size": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 97
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "core_chunk_data"
+          }
+        },
+        "out_ready": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 98
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "out_ready"
+          }
+        },
+        "chunk_ready": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 98
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "chunk_ready"
+          }
+        }
+      }
+    },
+    "dsce_top": {
+      "instance": "dsce_frame_top.encoders[0].u_core",
+      "role": "Slice encoder coordinates input/start, reconstruction, valid payload bytes and chunk metadata, and per-slice completion.",
+      "ports": {
+        "cfg_valid": [
+          "in",
+          1
+        ],
+        "cfg_ready": [
+          "out",
+          1
+        ],
+        "cfg_payload": [
+          "in",
+          3392
+        ],
+        "start_valid": [
+          "in",
+          1
+        ],
+        "start_ready": [
+          "out",
+          1
+        ],
+        "pixel_valid": [
+          "in",
+          1
+        ],
+        "pixel_ready": [
+          "out",
+          1
+        ],
+        "pixel_data": [
+          "in",
+          64
+        ],
+        "pps_valid": [
+          "out",
+          1
+        ],
+        "pps_ready": [
+          "in",
+          1
+        ],
+        "pps_data": [
+          "out",
+          8
+        ],
+        "out_valid": [
+          "out",
+          1
+        ],
+        "out_ready": [
+          "in",
+          1
+        ],
+        "out_data": [
+          "out",
+          8
+        ],
+        "chunk_valid": [
+          "out",
+          1
+        ],
+        "chunk_ready": [
+          "in",
+          1
+        ],
+        "chunk_bytes": [
+          "out",
+          16
+        ],
+        "slice_done": [
+          "out",
+          1
+        ],
+        "error_valid": [
+          "out",
+          1
+        ],
+        "error_code": [
+          "out",
+          8
+        ],
+        "recon_valid": [
+          "out",
+          1
+        ],
+        "recon_data": [
+          "out",
+          128
+        ],
+        "recon_x": [
+          "out",
+          16
+        ],
+        "recon_y": [
+          "out",
+          16
+        ],
+        "peak_output_bytes": [
+          "out",
+          32
+        ]
+      },
+      "input_bindings": {
+        "cfg_valid": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 113
+          },
+          "binding": {
+            "kind": "BinaryOp",
+            "op": "LogicalAnd",
+            "left": {
+              "kind": "NamedValue",
+              "symbol": "frame_active"
+            },
+            "right": {
+              "kind": "BinaryOp",
+              "op": "Equality",
+              "left": {
+                "kind": "ElementSelect",
+                "value": {
+                  "kind": "NamedValue",
+                  "symbol": "core_phase"
+                },
+                "selector": {
+                  "kind": "NamedValue",
+                  "symbol": "core",
+                  "constant": "0"
+                }
+              },
+              "right": {
+                "kind": "NamedValue",
+                "symbol": "CORE_CONFIG"
+              }
+            }
+          }
+        },
+        "cfg_payload": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 114
+          },
+          "binding": {
+            "kind": "ElementSelect",
+            "value": {
+              "kind": "NamedValue",
+              "symbol": "core_cfg"
+            },
+            "selector": {
+              "kind": "NamedValue",
+              "symbol": "core",
+              "constant": "0"
+            }
+          }
+        },
+        "start_valid": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 114
+          },
+          "binding": {
+            "kind": "BinaryOp",
+            "op": "LogicalAnd",
+            "left": {
+              "kind": "NamedValue",
+              "symbol": "frame_active"
+            },
+            "right": {
+              "kind": "BinaryOp",
+              "op": "Equality",
+              "left": {
+                "kind": "ElementSelect",
+                "value": {
+                  "kind": "NamedValue",
+                  "symbol": "core_phase"
+                },
+                "selector": {
+                  "kind": "NamedValue",
+                  "symbol": "core",
+                  "constant": "0"
+                }
+              },
+              "right": {
+                "kind": "NamedValue",
+                "symbol": "CORE_START"
+              }
+            }
+          }
+        },
+        "pixel_valid": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 115
+          },
+          "binding": {
+            "kind": "ElementSelect",
+            "value": {
+              "kind": "NamedValue",
+              "symbol": "read_valid"
+            },
+            "selector": {
+              "kind": "NamedValue",
+              "symbol": "core",
+              "constant": "0"
+            }
+          }
+        },
+        "pixel_data": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 115
+          },
+          "binding": {
+            "kind": "ElementSelect",
+            "value": {
+              "kind": "NamedValue",
+              "symbol": "read_data"
+            },
+            "selector": {
+              "kind": "NamedValue",
+              "symbol": "core",
+              "constant": "0"
+            }
+          }
+        },
+        "pps_ready": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 116
+          },
+          "binding": {
+            "kind": "Conversion",
+            "operand": {
+              "kind": "IntegerLiteral",
+              "value": "1'b1",
+              "constant": "1'b1"
+            },
+            "constant": "1'b1"
+          }
+        },
+        "out_ready": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 117
+          },
+          "binding": {
+            "kind": "ElementSelect",
+            "value": {
+              "kind": "NamedValue",
+              "symbol": "core_out_ready"
+            },
+            "selector": {
+              "kind": "NamedValue",
+              "symbol": "core",
+              "constant": "0"
+            }
+          }
+        },
+        "chunk_ready": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_frame_top.sv",
+            "line": 118
+          },
+          "binding": {
+            "kind": "Conversion",
+            "operand": {
+              "kind": "IntegerLiteral",
+              "value": "1'b1",
+              "constant": "1'b1"
+            },
+            "constant": "1'b1"
+          }
+        }
+      }
+    },
+    "dsce_slice_ctrl": {
+      "instance": "dsce_frame_top.encoders[0].u_core.u_control",
+      "role": "Synchronous control. In LOAD (1), wait for line_full and advance to GROUP_INIT (2) on the next sampled cycle. GROUP_INIT uses prediction readiness outside the first row. Fault has priority.",
+      "ports": {
+        "start": [
+          "in",
+          1
+        ],
+        "cfg": [
+          "in",
+          3392
+        ],
+        "line_full": [
+          "in",
+          1
+        ],
+        "prediction_valid": [
+          "in",
+          1
+        ],
+        "mux_push_ready": [
+          "in",
+          1
+        ],
+        "mux_drained": [
+          "in",
+          1
+        ],
+        "drain_complete": [
+          "in",
+          1
+        ],
+        "output_drained": [
+          "in",
+          1
+        ],
+        "fault": [
+          "in",
+          1
+        ],
+        "phase": [
+          "out",
+          5
+        ],
+        "group_base": [
+          "out",
+          16
+        ],
+        "row": [
+          "out",
+          16
+        ],
+        "sample_index": [
+          "out",
+          2
+        ]
+      },
+      "input_bindings": {
+        "start": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_top.sv",
+            "line": 88
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "start"
+          }
+        },
+        "cfg": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_top.sv",
+            "line": 88
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "cfg"
+          }
+        },
+        "line_full": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_top.sv",
+            "line": 88
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "line_full"
+          }
+        },
+        "prediction_valid": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_top.sv",
+            "line": 88
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "prediction_valid"
+          }
+        },
+        "mux_push_ready": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_top.sv",
+            "line": 88
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "mux_push_ready"
+          }
+        },
+        "mux_drained": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_top.sv",
+            "line": 88
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "mux_drained"
+          }
+        },
+        "drain_complete": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_top.sv",
+            "line": 89
+          },
+          "binding": {
+            "kind": "Conversion",
+            "operand": {
+              "kind": "BinaryOp",
+              "op": "GreaterThanEqual",
+              "left": {
+                "kind": "MemberAccess",
+                "member": "chunkCount",
+                "value": {
+                  "kind": "MemberAccess",
+                  "member": "s",
+                  "value": {
+                    "kind": "NamedValue",
+                    "symbol": "work_q"
+                  }
+                }
+              },
+              "right": {
+                "kind": "BinaryOp",
+                "op": "Subtract",
+                "left": {
+                  "kind": "MemberAccess",
+                  "member": "slice_height",
+                  "value": {
+                    "kind": "NamedValue",
+                    "symbol": "cfg"
+                  }
+                },
+                "right": {
+                  "kind": "IntegerLiteral",
+                  "value": "1"
+                }
+              }
+            }
+          }
+        },
+        "output_drained": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_top.sv",
+            "line": 90
+          },
+          "binding": {
+            "kind": "BinaryOp",
+            "op": "LogicalAnd",
+            "left": {
+              "kind": "NamedValue",
+              "symbol": "output_drained"
+            },
+            "right": {
+              "kind": "UnaryOp",
+              "op": "LogicalNot",
+              "operand": {
+                "kind": "NamedValue",
+                "symbol": "pps_valid"
+              }
+            }
+          }
+        },
+        "fault": {
+          "direction": "In",
+          "at": {
+            "file": "dsce_top.sv",
+            "line": 90
+          },
+          "binding": {
+            "kind": "NamedValue",
+            "symbol": "error_valid"
+          }
+        }
+      }
+    }
+  },
+  "fixtures": {
+    "cbr97": [
+      "CBR RGB 384x48, four horizontal slices, height 24",
+      [
+        0
+      ]
+    ],
+    "vbr97": [
+      "VBR RGB 384x48, four horizontal slices, height 24",
+      [
+        1
+      ]
+    ],
+    "h12c99": [
+      "CBR RGB 384x48, slice height 12",
+      [
+        2
+      ]
+    ],
+    "native420": [
+      "native 4:2:0, 384x48",
+      [
+        0
+      ]
+    ]
+  }
+}

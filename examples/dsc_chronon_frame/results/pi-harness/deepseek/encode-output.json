@@ -1,0 +1,247 @@
+{
+  "strategy": "针对 DSC 编码链路的六个子模块（历史查询 u_ich、熵编码 u_entropy_zero、模式选择 u_decision、码率控制 u_rate、子流复用 u_mux、输出缓冲 u_output）各设计 2-3 条自然语言 CK，并用端口三元组写成可执行判据。整帧用例选择 CBR 与 VBR 两种码率控制特性以及不同 slice 结构来触发不同路径：cbr97 使用四水平 slice、每 slice 高 24 的 CBR 整帧；vbr97 用同结构但 VBR，使码率控制进入 VBR drain 路径、输出缓冲使用非固定 chunk 长度；h12c99 用 slice 高 12 的 CBR，产生更多 slice 起止、更多 flush/drain 与 seal 事件，便于观察 mux 排空和 output 计数。三个用例的 ready 激励刻意不同：cbr97 全速 ready（period=1,start=0,blocked=0）；vbr97 对 payload 与 chunk 交替施加周期性背压（period=3,start=1,blocked=1 与 period=5,start=2,blocked=2）以覆盖握手交错；h12c99 采用更细的背压（period=2,start=1,blocked=1 于 chunk，payload period=7,start=4,blocked=2）制造 valid&&!ready 的停顿点来检查协议保持。验证目标：先用 Chronon 参考模型和项目 C 参考对整帧输出比对，再在原 RTL 上跑相同配置与刺激，逐拍对比轨迹并执行模块端口检查；用 mode=all 表达每次触发都必须成立的断言（如使能关闭时的旁路、flush 后的计数一致性），用 mode=some 表达存在性覆盖（如 ich_preferred 判决活动、mux 排空、output 排空、熵编码产生非零码字）。跨拍条件用 after=1 配合 prev.port 精确指定源拍与目标拍，避免把组合旁路与有活动时的结果变化混为一谈。这些检查只是针对关键行为的抽样断言，并不穷尽模块全部功能。",
+  "cases": [
+    {
+      "id": "cbr-full-speed",
+      "suite": "cbr97",
+      "frame": 0,
+      "ready": {
+        "pps": {"period": 1, "start": 0, "blocked": 0},
+        "payload": {"period": 1, "start": 0, "blocked": 0},
+        "chunk": {"period": 1, "start": 0, "blocked": 0}
+      }
+    },
+    {
+      "id": "vbr-backpressure",
+      "suite": "vbr97",
+      "frame": 1,
+      "ready": {
+        "pps": {"period": 3, "start": 1, "blocked": 1},
+        "payload": {"period": 3, "start": 1, "blocked": 1},
+        "chunk": {"period": 5, "start": 2, "blocked": 2}
+      }
+    },
+    {
+      "id": "h12-fine-slices",
+      "suite": "h12c99",
+      "frame": 2,
+      "ready": {
+        "pps": {"period": 5, "start": 0, "blocked": 2},
+        "payload": {"period": 7, "start": 4, "blocked": 2},
+        "chunk": {"period": 2, "start": 1, "blocked": 1}
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "CK-ICH-PASS-THROUGH",
+      "module": "dsce_ich",
+      "statement": "当 enable 为 0 时历史模块直通，组合路径上的 result 与 request 完全相同；只要出现 enable=0 的拍就必须成立。",
+      "cases": ["cbr-full-speed", "vbr-backpressure", "h12-fine-slices"],
+      "when": [["enable", "eq", 0]],
+      "expect": [["result", "eq", "request"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-ICH-QUERY-MODE-HOLD",
+      "module": "dsce_ich",
+      "statement": "在查询模式下（enable=1 且 query_mode=1）历史只被查询不被更新，连续两拍查询时 result 保持不变，说明查询路径不写入历史。",
+      "cases": ["cbr-full-speed", "vbr-backpressure", "h12-fine-slices"],
+      "when": [["enable", "eq", 1], ["query_mode", "eq", 1]],
+      "expect": [["result", "eq", "prev.result"]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-ICH-RESULT-ACTIVE",
+      "module": "dsce_ich",
+      "statement": "历史使能且处于查询模式的拍上，result 应给出有效的历史输出（与 request 不同），证明历史确实参与运算而不是被旁路。",
+      "cases": ["cbr-full-speed", "vbr-backpressure"],
+      "when": [["enable", "eq", 1], ["query_mode", "eq", 1]],
+      "expect": [["result", "ne", "request"]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-ENTROPY-DISABLED-PASS",
+      "module": "dsce_entropy",
+      "statement": "熵编码 enable 为 0 时工作请求被原样透传，result 与 request 相同，码字 code 为零。",
+      "cases": ["cbr-full-speed", "vbr-backpressure", "h12-fine-slices"],
+      "when": [["enable", "eq", 0]],
+      "expect": [["result", "eq", "request"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-ENTROPY-CODEWORD-ACTIVE",
+      "module": "dsce_entropy",
+      "statement": "熵编码使能且 initialize_group=0 时进入编码分支，产生非零码字 code，说明编码行为与关闭初始化组是不同路径。",
+      "cases": ["cbr-full-speed", "vbr-backpressure", "h12-fine-slices"],
+      "when": [["enable", "eq", 1], ["initialize_group", "eq", 0]],
+      "expect": [["code", "ne", 0]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-ENTROPY-ENABLED-RESULT",
+      "module": "dsce_entropy",
+      "statement": "熵编码使能拍上 result 由编码逻辑产生，与 request 不同，且与上一拍 result 的跨拍变化反映编码活动。",
+      "cases": ["cbr-full-speed"],
+      "when": [["enable", "eq", 1], ["initialize_group", "eq", 0]],
+      "expect": [["result", "ne", "request"]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-MODE-BYPASS",
+      "module": "dsce_mode_select",
+      "statement": "模式选择模块 enable 固定为 0，未提交时工作请求直通，result 必须每拍等于 request。",
+      "cases": ["cbr-full-speed", "vbr-backpressure", "h12-fine-slices"],
+      "when": [["enable", "eq", 0]],
+      "expect": [["result", "eq", "request"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-MODE-DECIDE-ACTIVITY",
+      "module": "dsce_mode_select",
+      "statement": "decide_enable 有效时产生判决，ich_preferred 至少一次输出 1，说明判决分支确实被激活而非恒为 0。",
+      "cases": ["cbr-full-speed", "vbr-backpressure", "h12-fine-slices"],
+      "when": [["decide_enable", "eq", 1]],
+      "expect": [["ich_preferred", "eq", 1]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-MODE-DECIDE-TOGGLE",
+      "module": "dsce_mode_select",
+      "statement": "连续判决拍之间 ich_preferred 出现跨拍翻转，表明判决依赖输入配置与请求内容而非固定常量。",
+      "cases": ["cbr-full-speed", "vbr-backpressure"],
+      "when": [["decide_enable", "eq", 1]],
+      "expect": [["ich_preferred", "ne", "prev.ich_preferred"]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-RATE-DISABLED-PASS",
+      "module": "dsce_rate_control",
+      "statement": "码率控制 enable 为 0 时直通，result 与 request 相同。",
+      "cases": ["cbr-full-speed", "vbr-backpressure", "h12-fine-slices"],
+      "when": [["enable", "eq", 0]],
+      "expect": [["result", "eq", "request"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-RATE-OP-ACTIVE",
+      "module": "dsce_rate_control",
+      "statement": "码率控制在使能拍上处理请求时，result 由码率更新逻辑产生并与 request 不同，证明编码旁路之外的更新路径被执行。",
+      "cases": ["cbr-full-speed", "vbr-backpressure"],
+      "when": [["enable", "eq", 1]],
+      "expect": [["result", "ne", "request"]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-RATE-VBR-DRAIN-OP",
+      "module": "dsce_rate_control",
+      "statement": "VBR 用例中码率控制进入排空操作（operation 非 0）时，编码仍在推进，result 相对上一拍的跨拍变化反映排空期间结果被真实更新而不是保持不变。",
+      "cases": ["vbr-backpressure"],
+      "when": [["enable", "eq", 1], ["operation", "ne", 0]],
+      "expect": [["result", "ne", "prev.result"]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-MUX-PUSH-ACCEPT",
+      "module": "dsce_substream_mux",
+      "statement": "上一拍 push_valid 为 1 且 push_ready 为 1 时推入被接受，当前拍 byte_count 相比上一拍增加或保持非零，反映队列累积。",
+      "cases": ["cbr-full-speed", "h12-fine-slices"],
+      "when": [["push_valid", "eq", 1], ["push_ready", "eq", 1]],
+      "expect": [["byte_count", "ge", "prev.byte_count"]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-MUX-OUT-HANDSHAKE",
+      "module": "dsce_substream_mux",
+      "statement": "输出握手存在背压时，有效拍之后的 out_bytes 仍大于 0：即上一拍 out_valid 为 1 后（无论是否被接收），当前拍输出字节计数保持非零，说明字节计数随有效载荷持续存在而不会被清零。",
+      "cases": ["vbr-backpressure", "h12-fine-slices"],
+      "when": [["out_valid", "eq", 1]],
+      "expect": [["out_bytes", "gt", 0]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-MUX-DRAINED-AFTER-FLUSH",
+      "module": "dsce_substream_mux",
+      "statement": "flush 后模块进入排空过程，drained 至少一次有效，并且排空后 completed_count 大于零，说明压缩数据被完整排出。",
+      "cases": ["cbr-full-speed", "h12-fine-slices"],
+      "when": [["flush", "eq", 1]],
+      "expect": [["drained", "eq", 1]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-MUX-PUSH-ADVANCE",
+      "module": "dsce_substream_mux",
+      "statement": "被接受的推入之后输出字节推进：上一拍推入握手成立，当前拍 out_valid 或 out_data 至少发生一次由无到有的变化，说明入队数据最终被排成字节流。",
+      "cases": ["cbr-full-speed", "h12-fine-slices"],
+      "when": [["push_valid", "eq", 1], ["push_ready", "eq", 1]],
+      "expect": [["out_bytes", "gt", 0]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-MUX-CLEAR-ZERO-COUNT",
+      "module": "dsce_substream_mux",
+      "statement": "clear 有效后的下一拍 byte_count 与 completed_count 归零，说明 start 时的清空真正重置了队列状态。",
+      "cases": ["cbr-full-speed", "vbr-backpressure", "h12-fine-slices"],
+      "when": [["clear", "eq", 1]],
+      "expect": [["byte_count", "eq", 0]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-OUT-BUFFER-DRAIN-HOLD",
+      "module": "dsce_output_buffer",
+      "statement": "输出缓冲开始转发（上一拍 out_valid 为 1）之后，written_bytes 记录不被回退，当前拍不小于上一拍，说明停滞与转发期间已接收的载荷记账一致，验证分离握手协议下的记账一致性。",
+      "cases": ["vbr-backpressure", "h12-fine-slices"],
+      "when": [["out_valid", "eq", 1]],
+      "expect": [["written_bytes", "ge", "prev.written_bytes"]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-OUT-BUFFER-WRITTEN-GROW",
+      "module": "dsce_output_buffer",
+      "statement": "in_valid 且 in_ready 的写入被接受后，written_bytes 单调不减并在整帧内增长，说明写入记账正确。",
+      "cases": ["cbr-full-speed", "vbr-backpressure"],
+      "when": [["in_valid", "eq", 1], ["in_ready", "eq", 1]],
+      "expect": [["written_bytes", "ge", "prev.written_bytes"]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-OUT-BUFFER-SEAL-DRAINED",
+      "module": "dsce_output_buffer",
+      "statement": "seal 拍上缓冲记录封装总字节数，下一拍 written_bytes 已累加整帧压缩数据（大于零），说明封装后的载荷记账与排空链路已启动。",
+      "cases": ["cbr-full-speed", "h12-fine-slices"],
+      "when": [["seal", "eq", 1]],
+      "expect": [["written_bytes", "gt", 0]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-OUT-BUFFER-HIGHWATER",
+      "module": "dsce_output_buffer",
+      "statement": "缓冲写入过程中 high_watermark 至少要一次大于零，说明高水位统计随数据累积被更新。",
+      "cases": ["cbr-full-speed", "vbr-backpressure", "h12-fine-slices"],
+      "when": [["in_valid", "eq", 1], ["in_ready", "eq", 1]],
+      "expect": [["high_watermark", "gt", 0]],
+      "mode": "some",
+      "after": 1
+    }
+  ]
+}

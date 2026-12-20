@@ -1,0 +1,62 @@
+{
+  "calls": [
+    {
+      "role": "rtl_cov",
+      "call": 1,
+      "session_id": "session-6d861130-98b9-4eaf-838b-6ab7be5c10d2",
+      "usage_records": [
+        {
+          "inputTokens": 32744,
+          "outputTokens": 7971,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 46347
+        }
+      ],
+      "status": "completed",
+      "raw_usage_missing": false,
+      "events": "<WORKSPACE>/runs/frontend_chronon_20261209_01/loop/dsh/call_001_rtl_cov/events.jsonl"
+    },
+    {
+      "role": "rtl_cov",
+      "call": 2,
+      "session_id": "session-f71a18e1-28aa-4b17-aa89-b31cabf77886",
+      "usage_records": [
+        {
+          "inputTokens": 2074,
+          "outputTokens": 989,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 8695
+        }
+      ],
+      "status": "completed",
+      "raw_usage_missing": false,
+      "events": "<WORKSPACE>/runs/frontend_chronon_20261209_01/loop/dsh/call_002_rtl_cov/events.jsonl"
+    },
+    {
+      "role": "module_stimulus_writer",
+      "call": 3,
+      "session_id": "session-68a6ac0d-4eb6-445c-a890-311feb4644c8",
+      "usage_records": [
+        {
+          "inputTokens": 34277,
+          "outputTokens": 2454,
+          "cacheReadTokens": 6016,
+          "cacheWriteTokens": 0,
+          "totalTokens": 42747
+        }
+      ],
+      "status": "completed",
+      "raw_usage_missing": false,
+      "events": "<WORKSPACE>/runs/frontend_chronon_20261209_01/loop/dsh/call_003_module_stimulus_writer/events.jsonl"
+    }
+  ],
+  "totals": {
+    "cacheReadTokens": 17280,
+    "cacheWriteTokens": 0,
+    "inputTokens": 69095,
+    "outputTokens": 11414,
+    "totalTokens": 97789
+  }
+}

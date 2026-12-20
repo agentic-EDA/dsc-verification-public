@@ -1,0 +1,34 @@
+{
+  "scope": "Fixed DSC full-frame baseline and constrained-random experiment. Positive 8-bit configurations, plus explicit observation of runtime fault behavior on both slice controllers.",
+  "seed": 291126,
+  "random_cases": 36,
+  "profiles": {
+    "cbr97": {"format": "rgb", "mode": "cbr", "geometry": [384, 48, 96, 24], "bpp_x16": 129},
+    "vbr97": {"format": "rgb", "mode": "vbr", "geometry": [384, 48, 96, 24], "bpp_x16": 129},
+    "h12c99": {"format": "rgb", "mode": "cbr", "geometry": [384, 48, 96, 12], "bpp_x16": 132},
+    "native420": {"format": "420", "mode": "cbr", "geometry": [384, 48, 96, 24], "bpp_x16": 192},
+    "native422": {"format": "422", "mode": "cbr", "geometry": [384, 48, 96, 24], "bpp_x16": 256},
+    "wide": {"format": "rgb", "mode": "cbr", "geometry": [1920, 48, 480, 24], "bpp_x16": 129}
+  },
+  "functional_bins": {
+    "configuration": ["profile.cbr97", "profile.vbr97", "profile.h12c99", "profile.native420", "profile.native422", "profile.wide"],
+    "encoded_output": ["pps.complete", "vbr.chunk.zero", "vbr.chunk.nonzero"],
+    "tail_word": ["payload.last_word.1", "payload.last_word.2", "payload.last_word.3", "payload.last_word.4"],
+    "backpressure_length": ["pps.stall.1", "pps.stall.2-4", "pps.stall.5+", "payload.stall.1", "payload.stall.2-4", "payload.stall.5+", "chunk.stall.1", "chunk.stall.2-4", "chunk.stall.5+"],
+    "format_by_backpressure": ["rgb.pps.stall", "rgb.payload.stall", "rgb.chunk.stall", "420.pps.stall", "420.payload.stall", "420.chunk.stall", "422.pps.stall", "422.payload.stall", "422.chunk.stall"],
+    "slice_control": ["core0.load_wait", "core0.load_advance", "core0.group_init_wait", "core0.fault", "core1.load_wait", "core1.load_advance", "core1.group_init_wait", "core1.fault"]
+  },
+  "rtl_diagnostic_bins": [
+    "core0.mux_blocked", "core0.output_payload_blocked", "core0.output_chunk_blocked",
+    "core1.mux_blocked", "core1.output_payload_blocked", "core1.output_chunk_blocked"
+  ],
+  "sources": {
+    "configuration": "Project C PPS out of the frozen encoder profile templates, geometry ordered as picture width/height and slice width/height. Bins concern 8-bit input.",
+    "encoded_output": "Project C PPS and chunk lengths. A zero-length VBR chunk is legal and observed as a zero-length handshake.",
+    "tail_word": "Original dsce_frame_output.sv, output valid/ready handshake and out_keep, final word of a nonempty chunk.",
+    "backpressure_length": "Original dsce_frame_output.sv and module contract. Count consecutive valid&&!ready followed by a handshake on each top-level output.",
+    "format_by_backpressure": "Cross the three input sampling formats with the three top-level backpressure channels. Count a completed blocked transfer.",
+    "slice_control": "dsce_types_pkg.sv and dsce_slice_ctrl.sv. LOAD self-loop/advance, GROUP_INIT self-loop, and FAULT reached, scored per slice core.",
+    "rtl_diagnostic_bins": "Original RTL port probes. Internal valid&&!ready in the installed hierarchy, sampled separately from the two-model functional score."
+  }
+}

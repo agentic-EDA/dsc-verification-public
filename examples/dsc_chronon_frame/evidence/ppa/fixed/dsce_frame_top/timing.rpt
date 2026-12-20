@@ -1,0 +1,74 @@
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13178, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13211, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13244, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13277, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13310, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13343, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13376, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14772, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14805, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14838, timing group from output port.
+ time 1ps
+ capacitance 1fF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1pW
+ distance 1um
+LINK_COMPLETE
+Clock                   Period          Waveform
+----------------------------------------------------
+core_clk               4000.00        0.00   2000.00
+CONSTRAINT_CHECK 1
+TIMING max
+worst slack max -18444.03125
+tns max -614730496.00000
+NEGATIVE_ENDPOINTS max 61859
+Startpoint                           Endpoint                                 Slack
+----------------------------------------------------------------------------------
+core0/_3157153_/Q (DFFHQx4_ASAP7_75t_R) core0/_3176130_/D (DFFHQx4_ASAP7_75t_R) -18444.0312
+core0/_3157153_/Q (DFFHQx4_ASAP7_75t_R) core0/_3176134_/D (DFFHQx4_ASAP7_75t_R) -18444.0078
+core0/_3157153_/Q (DFFHQx4_ASAP7_75t_R) core0/_3176138_/D (DFFHQx4_ASAP7_75t_R) -18444.0117
+core0/_3157153_/Q (DFFHQx4_ASAP7_75t_R) core0/_3176162_/D (DFFHQx4_ASAP7_75t_R) -18444.0312
+core1/_3157153_/Q (DFFHQx4_ASAP7_75t_R) core1/_3176162_/D (DFFHQx4_ASAP7_75t_R) -18444.0312
+core0/_3157153_/Q (DFFHQx4_ASAP7_75t_R) core0/_3176142_/D (DFFHQx4_ASAP7_75t_R) -18444.0078
+core0/_3157153_/Q (DFFHQx4_ASAP7_75t_R) core0/_3176146_/D (DFFHQx4_ASAP7_75t_R) -18444.0078
+core0/_3157153_/Q (DFFHQx4_ASAP7_75t_R) core0/_3176150_/D (DFFHQx4_ASAP7_75t_R) -18444.0078
+core0/_3157153_/Q (DFFHQx4_ASAP7_75t_R) core0/_3176158_/D (DFFHQx4_ASAP7_75t_R) -18444.0078
+core0/_3157153_/Q (DFFHQx4_ASAP7_75t_R) core0/_3176166_/D (DFFHQx4_ASAP7_75t_R) -18444.0078
+
+TIMING min
+worst slack min 0.00000
+tns min 0.00000
+NEGATIVE_ENDPOINTS min 0
+Startpoint                           Endpoint                                 Slack
+----------------------------------------------------------------------------------
+pixel_data[0] (input)                cutmem000_WR_DATA[0] (output)           0.0000
+pixel_data[10] (input)               cutmem000_WR_DATA[10] (output)          0.0000
+pixel_data[11] (input)               cutmem000_WR_DATA[11] (output)          0.0000
+pixel_data[12] (input)               cutmem000_WR_DATA[12] (output)          0.0000
+pixel_data[13] (input)               cutmem000_WR_DATA[13] (output)          0.0000
+pixel_data[14] (input)               cutmem000_WR_DATA[14] (output)          0.0000
+pixel_data[15] (input)               cutmem000_WR_DATA[15] (output)          0.0000
+pixel_data[16] (input)               cutmem000_WR_DATA[16] (output)          0.0000
+pixel_data[17] (input)               cutmem000_WR_DATA[17] (output)          0.0000
+pixel_data[18] (input)               cutmem000_WR_DATA[18] (output)          0.0000
+
+REGISTERS 65291
+REG_TO_REG
+CHECK_MAX_PATH_PINS
+STA_ENDPOINTS 89580
+TIMING_COMPLETE
+FIXED_Q_ACTIVITY 65291 0.5
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           3.647360e-02 4.129291e-03 3.171478e-05 4.063460e-02  21.5%
+Combinational        6.997282e-02 7.780297e-02 2.890838e-04 1.480649e-01  78.5%
+Clock                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                1.064597e-01 8.192048e-02 3.209743e-04 1.887011e-01 100.0%
+                            56.4%        43.4%         0.2%
+POWER_COMPLETE

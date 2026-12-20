@@ -1,0 +1,2743 @@
+{
+  "source_revision": "ed696616e62c885e3df1f42d1885cfb9f033bf37",
+  "verified_rtl_files": 22,
+  "verilator": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260701",
+  "settings": {
+    "normal": {
+      "command": [
+        "verilator",
+        "--lint-only",
+        "-Wno-fatal",
+        "--top-module",
+        "dsce_frame_top",
+        "-I.",
+        "-f",
+        "files.f"
+      ],
+      "exit_code": 0,
+      "seconds": 2.267,
+      "counts": {
+        "ASCRANGE": 110,
+        "WIDTHCONCAT": 6
+      },
+      "locations": [
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 34,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 35,
+          "column": 21
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 69,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 79,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 81,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 82,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 82,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 86,
+          "column": 25
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 86,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 86,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 87,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 88,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 89,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 90,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 91,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 92,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 92,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 93,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 102,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 106,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 106,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 107,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 118,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 118,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 119,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 119,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 123,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 132,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 133,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 134,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 137,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 139,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 140,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 140,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 144,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 144,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 145,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 145,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 146,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 146,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 156,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 157,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_math_pkg.sv",
+          "line": 7,
+          "column": 13
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_output_buffer.sv",
+          "line": 37,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_substream_mux.sv",
+          "line": 9,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_substream_mux.sv",
+          "line": 12,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_substream_mux.sv",
+          "line": 13,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_ich.sv",
+          "line": 10,
+          "column": 19
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 11,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 11,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 15,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 15,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 16,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 16,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 17,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 17,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 29,
+          "column": 21
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 29,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 12,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 14,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 14,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 19,
+          "column": 21
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 19,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 19,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_frontend.sv",
+          "line": 3,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_frontend.sv",
+          "line": 4,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 16,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 30,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 54,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 55,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 55,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 56,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 56,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 57,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 57,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 61,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 150,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 201,
+          "column": 22
+        },
+        {
+          "severity": "Warning",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 224,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 227,
+          "column": 25
+        },
+        {
+          "severity": "Warning",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 236,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 20,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 22,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 23,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 39,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 39,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 40,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 40,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 41,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 41,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 47,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 48,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 48,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 49,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 49,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 15,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 16,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 21,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 22,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 27,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 27,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 16,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 31,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 31,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 32,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 33,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 34,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 45,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 50,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 51,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 54,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 55,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 56,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 57,
+          "column": 11
+        }
+      ],
+      "log_sha256": "c8e80ed4499e6714c353515e89d8b77d160ff123e9d6ccf629c1641decb18295"
+    },
+    "wall": {
+      "command": [
+        "verilator",
+        "--lint-only",
+        "-Wno-fatal",
+        "--top-module",
+        "dsce_frame_top",
+        "-I.",
+        "-f",
+        "files.f",
+        "-Wall"
+      ],
+      "exit_code": 0,
+      "seconds": 2.267,
+      "counts": {
+        "PINCONNECTEMPTY": 6,
+        "VARHIDDEN": 2,
+        "ASCRANGE": 110,
+        "WIDTHCONCAT": 6,
+        "UNUSEDSIGNAL": 22
+      },
+      "locations": [
+        {
+          "severity": "Warning",
+          "rule": "PINCONNECTEMPTY",
+          "file": "dsce_top.sv",
+          "line": 114,
+          "column": 56
+        },
+        {
+          "severity": "Warning",
+          "rule": "PINCONNECTEMPTY",
+          "file": "dsce_top.sv",
+          "line": 129,
+          "column": 50
+        },
+        {
+          "severity": "Warning",
+          "rule": "PINCONNECTEMPTY",
+          "file": "dsce_top.sv",
+          "line": 137,
+          "column": 52
+        },
+        {
+          "severity": "Warning",
+          "rule": "PINCONNECTEMPTY",
+          "file": "dsce_top.sv",
+          "line": 137,
+          "column": 66
+        },
+        {
+          "severity": "Warning",
+          "rule": "PINCONNECTEMPTY",
+          "file": "dsce_frame_top.sv",
+          "line": 116,
+          "column": 14
+        },
+        {
+          "severity": "Warning",
+          "rule": "PINCONNECTEMPTY",
+          "file": "dsce_frame_top.sv",
+          "line": 116,
+          "column": 46
+        },
+        {
+          "severity": "Warning",
+          "rule": "VARHIDDEN",
+          "file": "dsce_ich.sv",
+          "line": 12,
+          "column": 59
+        },
+        {
+          "severity": "Warning",
+          "rule": "VARHIDDEN",
+          "file": "dsce_rate_control.sv",
+          "line": 11,
+          "column": 57
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 34,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 35,
+          "column": 21
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 69,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 79,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 81,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 82,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 82,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 86,
+          "column": 25
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 86,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 86,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 87,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 88,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 89,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 90,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 91,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 92,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 92,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 93,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 102,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 106,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 106,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 107,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 118,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 118,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 119,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 119,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 123,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 132,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 133,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 134,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 137,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 139,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 140,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 140,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 144,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 144,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 145,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 145,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 146,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 146,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 156,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 157,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_math_pkg.sv",
+          "line": 7,
+          "column": 13
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_output_buffer.sv",
+          "line": 37,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_substream_mux.sv",
+          "line": 9,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_substream_mux.sv",
+          "line": 12,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_substream_mux.sv",
+          "line": 13,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_ich.sv",
+          "line": 10,
+          "column": 19
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 11,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 11,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 15,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 15,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 16,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 16,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 17,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 17,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 29,
+          "column": 21
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 29,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 12,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 14,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 14,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 19,
+          "column": 21
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 19,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 19,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_frontend.sv",
+          "line": 3,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_frontend.sv",
+          "line": 4,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 16,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 30,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 54,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 55,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 55,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 56,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 56,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 57,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 57,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 61,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 150,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 201,
+          "column": 22
+        },
+        {
+          "severity": "Warning",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 224,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 227,
+          "column": 25
+        },
+        {
+          "severity": "Warning",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 236,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 20,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 22,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 23,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 39,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 39,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 40,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 40,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 41,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 41,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 47,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 48,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 48,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 49,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 49,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 15,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 16,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 21,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 22,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 27,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 27,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 16,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 31,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 31,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 32,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 33,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 34,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 45,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 50,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 51,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 54,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 55,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 56,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 57,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_frame_top.sv",
+          "line": 48,
+          "column": 38
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_frame_top.sv",
+          "line": 48,
+          "column": 56
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_frame_output.sv",
+          "line": 50,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_top.sv",
+          "line": 45,
+          "column": 24
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_top.sv",
+          "line": 47,
+          "column": 35
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_top.sv",
+          "line": 64,
+          "column": 29
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_slice_ctrl.sv",
+          "line": 5,
+          "column": 34
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_pixel_frontend.sv",
+          "line": 2,
+          "column": 34
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_bp_search.sv",
+          "line": 9,
+          "column": 34
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_ich.sv",
+          "line": 12,
+          "column": 59
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_rate_control.sv",
+          "line": 11,
+          "column": 57
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_substream_mux.sv",
+          "line": 8,
+          "column": 34
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_substream_mux.sv",
+          "line": 73,
+          "column": 25
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_math_pkg.sv",
+          "line": 5,
+          "column": 58
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_math_pkg.sv",
+          "line": 83,
+          "column": 47
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_math_pkg.sv",
+          "line": 83,
+          "column": 66
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_math_pkg.sv",
+          "line": 108,
+          "column": 52
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_math_pkg.sv",
+          "line": 115,
+          "column": 49
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_math_pkg.sv",
+          "line": 119,
+          "column": 49
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_math_pkg.sv",
+          "line": 123,
+          "column": 49
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_math_pkg.sv",
+          "line": 208,
+          "column": 56
+        },
+        {
+          "severity": "Warning",
+          "rule": "UNUSEDSIGNAL",
+          "file": "dsce_math_pkg.sv",
+          "line": 215,
+          "column": 73
+        }
+      ],
+      "log_sha256": "f650f3fc726f53188765ce54032656596146079b3f221304ba002ed41547d4d6"
+    },
+    "strict-width": {
+      "command": [
+        "verilator",
+        "--lint-only",
+        "-Wno-fatal",
+        "--top-module",
+        "dsce_frame_top",
+        "-I.",
+        "-f",
+        "files.f",
+        "-Werror-WIDTHCONCAT"
+      ],
+      "exit_code": 1,
+      "seconds": 0.108,
+      "counts": {
+        "ASCRANGE": 110,
+        "WIDTHCONCAT": 6
+      },
+      "locations": [
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 34,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 35,
+          "column": 21
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 69,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 79,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 81,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 82,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 82,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 86,
+          "column": 25
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 86,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 86,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 87,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 88,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 89,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 90,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 91,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 92,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 92,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 93,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 102,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 106,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 106,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 107,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 118,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 118,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 119,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 119,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 123,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 132,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 133,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 134,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 137,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 139,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 140,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 140,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 144,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 144,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 145,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 145,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 146,
+          "column": 20
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 146,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 156,
+          "column": 15
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_types_pkg.sv",
+          "line": 157,
+          "column": 15
+        },
+        {
+          "severity": "Error",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_math_pkg.sv",
+          "line": 7,
+          "column": 13
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_output_buffer.sv",
+          "line": 37,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_substream_mux.sv",
+          "line": 9,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_substream_mux.sv",
+          "line": 12,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_substream_mux.sv",
+          "line": 13,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_ich.sv",
+          "line": 10,
+          "column": 19
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 11,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 11,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 15,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 15,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 16,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 16,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 17,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 17,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 29,
+          "column": 21
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 29,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_line_buffer.sv",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 12,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 14,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 14,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 19,
+          "column": 21
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 19,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_buffer.sv",
+          "line": 19,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_frontend.sv",
+          "line": 3,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_pixel_frontend.sv",
+          "line": 4,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 16,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 30,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 54,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 55,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 55,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 56,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 56,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 57,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 57,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_top.sv",
+          "line": 61,
+          "column": 11
+        },
+        {
+          "severity": "Error",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 150,
+          "column": 23
+        },
+        {
+          "severity": "Error",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 201,
+          "column": 22
+        },
+        {
+          "severity": "Error",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 224,
+          "column": 23
+        },
+        {
+          "severity": "Error",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 227,
+          "column": 25
+        },
+        {
+          "severity": "Error",
+          "rule": "WIDTHCONCAT",
+          "file": "dsce_top.sv",
+          "line": 236,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 20,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 22,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 23,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 39,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 39,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 40,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 40,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 41,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 41,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 43,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 47,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 48,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 48,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 49,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_output.sv",
+          "line": 49,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 15,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 16,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 21,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 22,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 27,
+          "column": 16
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_band_input.sv",
+          "line": 27,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 16,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 31,
+          "column": 23
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 31,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 32,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 33,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 34,
+          "column": 18
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 45,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 50,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 51,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 54,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 55,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 56,
+          "column": 11
+        },
+        {
+          "severity": "Warning",
+          "rule": "ASCRANGE",
+          "file": "dsce_frame_top.sv",
+          "line": 57,
+          "column": 11
+        }
+      ],
+      "log_sha256": "ac2515a93bad710c26f89d7f201d3a48f05f08d726be35931cb9aa9f2bbc0d18"
+    }
+  },
+  "replication_limit_control": {
+    "command": [
+      "verilator",
+      "--lint-only",
+      "-Wno-fatal",
+      "--top-module",
+      "dsce_frame_top",
+      "-I.",
+      "-f",
+      "files.f",
+      "-Werror-WIDTHCONCAT",
+      "--replication-limit",
+      "32768"
+    ],
+    "exit_code": 0,
+    "seconds": 2.017,
+    "counts": {
+      "ASCRANGE": 110
+    },
+    "widthconcat_diagnostics": 0,
+    "log_sha256": "0f7e2d92ba1d931940a59a3d14c8c30293687a44c58ce6795902d0975732c1cb"
+  }
+}

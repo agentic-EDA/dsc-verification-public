@@ -1,0 +1,35 @@
+{
+  "mid_error": {
+    "pins": [
+      "_3149756_/Q",
+      "_3169110_/D"
+    ],
+    "fields": [
+      "u_cfg.cfg.bits_per_component[26]",
+      "work_q.s.maxMidError[2][0]"
+    ],
+    "slack_ps": -13321.1064
+  },
+  "residual": {
+    "pins": [
+      "_3162130_/Q",
+      "_3167907_/D"
+    ],
+    "fields": [
+      "work_q.x[10]",
+      "work_q.s.quantizedResidual[0][2][23]"
+    ],
+    "slack_ps": -11573.0078
+  },
+  "bp_low": {
+    "pins": [
+      "_3157143_/Q",
+      "_3176138_/D"
+    ],
+    "fields": [
+      "bp_x[0]",
+      "u_bp.decisions[3][3]"
+    ],
+    "slack_ps": -17814.6992
+  }
+}

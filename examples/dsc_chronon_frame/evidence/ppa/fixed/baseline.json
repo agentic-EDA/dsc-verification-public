@@ -1,0 +1,253 @@
+{
+  "period_ps": 4000,
+  "clock_MHz": 250,
+  "method": "ASAP7 RVT TT 0.7V 25C NLDM, pre-layout, zero I/O delay and no STA wire/load parasitics, vectorless primary input and register output activity=0.5, duty=0.5, large array boundaries excluded",
+  "rows": [
+    {
+      "target": "dsce_slice_ctrl",
+      "count": 566,
+      "registers": 39,
+      "area_um2": 63.7146,
+      "sequential_um2": 14.2155,
+      "raw_memory_bits": 0,
+      "memory_instances": 0,
+      "excluded_arrays": 0,
+      "excluded_bits": 0,
+      "max": {
+        "worst_slack_ps": 3158.95312,
+        "tns_ps": 0.0,
+        "violating_endpoints": 0,
+        "first_path": {
+          "pins": [
+            "_1059_/Q",
+            "_1067_/D"
+          ],
+          "fields": [
+            "group_base[0]",
+            "group_base[8]"
+          ],
+          "slack_ps": 3158.9531
+        }
+      },
+      "min": {
+        "worst_slack_ps": 6.45199,
+        "tns_ps": 0.0,
+        "violating_endpoints": 0,
+        "first_path": {
+          "pins": [
+            "rst_n",
+            "_1071_/D"
+          ],
+          "fields": [
+            "rst_n",
+            "group_base[12]"
+          ],
+          "slack_ps": 6.452
+        }
+      },
+      "worst_reg2reg": {
+        "pins": [
+          "_1059_/Q",
+          "_1067_/D"
+        ],
+        "fields": [
+          "group_base[0]",
+          "group_base[8]"
+        ],
+        "slack_ps": 3158.9531
+      },
+      "endpoints": 78,
+      "vectorless_mW": {
+        "internal": 0.035463470000000004,
+        "switching": 0.013912619999999999,
+        "leakage": 6.889629e-05,
+        "total": 0.049444989999999994
+      },
+      "warnings": {
+        "1212": 10
+      }
+    },
+    {
+      "target": "dsce_pred_quant_recon",
+      "count": 360362,
+      "registers": 0,
+      "area_um2": 31226.39424,
+      "sequential_um2": 0.0,
+      "raw_memory_bits": 0,
+      "memory_instances": 0,
+      "excluded_arrays": 0,
+      "excluded_bits": 0,
+      "max": {
+        "worst_slack_ps": -23289.17969,
+        "tns_ps": -87093704.0,
+        "violating_endpoints": 5888,
+        "first_path": {
+          "pins": [
+            "request[19361]",
+            "result[24417]"
+          ],
+          "fields": [
+            "request.s.unitCType[2][1]",
+            "result.s.maxMidError[2][1]"
+          ],
+          "slack_ps": -23289.1836
+        }
+      },
+      "min": {
+        "worst_slack_ps": 0.0,
+        "tns_ps": 0.0,
+        "violating_endpoints": 0,
+        "first_path": {
+          "pins": [
+            "request[0]",
+            "result[0]"
+          ],
+          "fields": [
+            "request.base[0]",
+            "result.base[0]"
+          ],
+          "slack_ps": 0.0
+        }
+      },
+      "worst_reg2reg": null,
+      "endpoints": 31872,
+      "vectorless_mW": {
+        "internal": 7.925227,
+        "switching": 9.604215,
+        "leakage": 0.03130395,
+        "total": 17.56075
+      },
+      "warnings": {
+        "1212": 10
+      }
+    },
+    {
+      "target": "dsce_top",
+      "count": 1604801,
+      "registers": 28744,
+      "area_um2": 149585.347079,
+      "sequential_um2": 10477.188,
+      "raw_memory_bits": 280380,
+      "memory_instances": 42,
+      "excluded_arrays": 37,
+      "excluded_bits": 278928,
+      "max": {
+        "worst_slack_ps": -18444.03125,
+        "tns_ps": -307360960.0,
+        "violating_endpoints": 30929,
+        "first_path": {
+          "pins": [
+            "_3157153_/Q",
+            "_3176130_/D"
+          ],
+          "fields": [
+            "bp_x[10]",
+            "u_bp.decisions[1][3]"
+          ],
+          "slack_ps": -18444.0312
+        }
+      },
+      "min": {
+        "worst_slack_ps": 0.0,
+        "tns_ps": 0.0,
+        "violating_endpoints": 0,
+        "first_path": {
+          "pins": [
+            "pixel_data[0]",
+            "cutmem003_WR_DATA[0]"
+          ],
+          "fields": [
+            "pixel_data[0]",
+            "cutmem003_WR_DATA[0]"
+          ],
+          "slack_ps": 0.0
+        }
+      },
+      "worst_reg2reg": {
+        "pins": [
+          "_3157153_/Q",
+          "_3176130_/D"
+        ],
+        "fields": [
+          "bp_x[10]",
+          "u_bp.decisions[1][3]"
+        ],
+        "slack_ps": -18444.0312
+      },
+      "endpoints": 40276,
+      "vectorless_mW": {
+        "internal": 50.014,
+        "switching": 39.93088,
+        "leakage": 0.154902,
+        "total": 90.09976999999999
+      },
+      "warnings": {
+        "1212": 10
+      }
+    },
+    {
+      "target": "dsce_frame_top",
+      "count": 3284822,
+      "registers": 65291,
+      "area_um2": 308145.106978,
+      "sequential_um2": 23798.5695,
+      "raw_memory_bits": 8034940,
+      "memory_instances": 103,
+      "excluded_arrays": 84,
+      "excluded_bits": 8028960,
+      "max": {
+        "worst_slack_ps": -18444.03125,
+        "tns_ps": -614730496.0,
+        "violating_endpoints": 61859,
+        "first_path": {
+          "pins": [
+            "core0/_3157153_/Q",
+            "core0/_3176130_/D"
+          ],
+          "fields": [
+            "core0/bp_x[10]",
+            "core0/u_bp.decisions[1][3]"
+          ],
+          "slack_ps": -18444.0312
+        }
+      },
+      "min": {
+        "worst_slack_ps": 0.0,
+        "tns_ps": 0.0,
+        "violating_endpoints": 0,
+        "first_path": {
+          "pins": [
+            "pixel_data[0]",
+            "cutmem000_WR_DATA[0]"
+          ],
+          "fields": [
+            "pixel_data[0]",
+            "cutmem000_WR_DATA[0]"
+          ],
+          "slack_ps": 0.0
+        }
+      },
+      "worst_reg2reg": {
+        "pins": [
+          "core0/_3157153_/Q",
+          "core0/_3176130_/D"
+        ],
+        "fields": [
+          "core0/bp_x[10]",
+          "core0/u_bp.decisions[1][3]"
+        ],
+        "slack_ps": -18444.0312
+      },
+      "endpoints": 89580,
+      "vectorless_mW": {
+        "internal": 106.4597,
+        "switching": 81.92048,
+        "leakage": 0.3209743,
+        "total": 188.7011
+      },
+      "warnings": {
+        "1212": 10
+      }
+    }
+  ]
+}

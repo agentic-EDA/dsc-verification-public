@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "binding_policy": "Exact reviewed spec and implementation versions; changed versions require a new checked execution binding",
+  "profiles": {
+    "dsce_slice_ctrl": {
+      "native_spec_sha256": "083df0a4684320a20fc8eca34b195a66f4cfece53dd4dfa2608b72b0bcb503dd",
+      "rtl": "inputs/dsc/rtl/dsce_slice_ctrl.sv",
+      "rtl_sha256": "8e4202471e9cd027bb385dddf6820c413987604a0c8990fa26bd3cefa09a052a",
+      "cmodel": "inputs/dsc/models/controller/module.c",
+      "cmodel_sha256": "5238629b6d4c7c3c408f23a8d25266386d1b35d79dc8864494a8031282a77835",
+      "model_function": "dsce_ctrl_next",
+      "reviewed_checkpoints": 47
+    },
+    "dsce_pixel_frontend": {
+      "native_spec_sha256": "e7973d901f56cfcd3dca2fd60329d01afd9b30cb4bc038ed534139543566ea76",
+      "rtl": "inputs/dsc_full/rtl/dsce_pixel_frontend.sv",
+      "rtl_sha256": "1624ba89802ac74b40be0aa9c58da6ceef641516eef3a5c8f38dd327534c29e2",
+      "cmodel": "inputs/dsc/models/frontend/module.c",
+      "cmodel_sha256": "40099df19c85237548fbcc4bcecfb17cf69de905f01ef983178f301ad1307a78",
+      "model_function": "dsce_pixel_frontend_subc",
+      "reviewed_checkpoints": 45,
+      "domain": {
+        "bpc": [
+          8,
+          10,
+          12,
+          14,
+          16
+        ],
+        "convert": [
+          0,
+          1,
+          2
+        ],
+        "pixel_range": "0..(1<<bpc)-1",
+        "raw_port_probes": {
+          "bpc": [
+            8,
+            9,
+            15
+          ],
+          "pixel_range": "0..65535"
+        }
+      }
+    }
+  }
+}

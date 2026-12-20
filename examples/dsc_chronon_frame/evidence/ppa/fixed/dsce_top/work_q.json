@@ -1,0 +1,34 @@
+{
+  "width": 31872,
+  "counts": {
+    "direct_Q": 17108,
+    "0": 2576,
+    "aliased_Q": 2478,
+    "x": 7584,
+    "other": 2126
+  },
+  "unique_q": 17172,
+  "total_dff": 28744,
+  "unresolved": {
+    "decision_unused": 2045,
+    "flat_result": 81
+  },
+  "example": [
+    [
+      "work_q[4480]",
+      "decision_unused[4480]"
+    ],
+    [
+      "work_q[4481]",
+      "decision_unused[4481]"
+    ],
+    [
+      "work_q[4482]",
+      "decision_unused[4482]"
+    ]
+  ],
+  "independent_Q_by_signal": {
+    "work_q": 17108,
+    "bp_state": 64
+  }
+}

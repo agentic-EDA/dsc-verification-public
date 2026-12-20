@@ -1,0 +1,37 @@
+flowchart TB
+    C["项目软件 C 模型<br/>编码算法与整帧参考结果"]:::source
+    S["GPT 生成的 DSC RTL<br/>Slang 提取语义 AST"]:::source
+    D["DeepSeek Harness<br/>通过 MCP 调度验证"]:::source
+    C --> A["FM-Agent 调用 DeepSeek<br/>生成模块 C 函数"]
+    S --> A
+    S --> Y["脚本生成 YAML 连接配置<br/>和 C++ 模块框架"]
+    S --> R["存储预检<br/>统计各模块的缓冲容量"]:::cost
+    D -.-> R
+    A --> M["周期精确 C++ 模型<br/>逐拍计算并更新状态"]:::model
+    Y --> M
+    R --> V["第一层 · 校准周期精确 C++ 模型<br/>核对整帧编码结果，固定模型和配置"]:::check
+    C -->|整帧参考输出| V
+    M --> V
+    S --> K["FM-Agent 生成模块规约<br/>FG → FC → CK"]
+    D -.-> K
+    V --> T["按检查点编写测试计划<br/>生成激励和判定条件"]
+    K --> T
+    T --> A1["开发用例试跑<br/>独立模型复核测试"]
+    A1 -->|退回修订| T
+    A1 -->|疑似设计问题| STOP["暂停并保留证据"]:::result
+    A1 -->|批准| B["第二层 · 并行验证原 RTL<br/>复用已校准的模型和配置"]:::check
+    B -->|不同帧并行| F["整帧测试<br/>用新图像复核编码结果"]:::check
+    F -->|与软件 C 模型一致| V2["每帧按时钟逐拍对照<br/>顶层接口和两个切片核的关键状态"]:::check
+    B -->|独立测试组并行| U["模块单测<br/>模型函数与对应 RTL 使用相同输入<br/>逐拍检查状态或逐组比较结果"]:::check
+    V2 -->|逐拍通过| N["Yosys 与 ABC 综合<br/>复核存储，统计逻辑面积"]:::cost
+    N --> STA["OpenSTA 分析<br/>关键路径、时序裕量和功耗"]:::cost
+    V2 --> E["检查点验收与覆盖率"]:::result
+    U --> E
+    E --> Q["验证总报告"]:::result
+    STA --> Q
+    classDef source fill:#f2f5f9,stroke:#71839c,color:#1c304b
+    classDef default fill:#f8fafc,stroke:#97a9c3,color:#173853
+    classDef model fill:#e4f0ff,stroke:#4a81bd,color:#123e71
+    classDef check fill:#e3f6f1,stroke:#479885,color:#114e40
+    classDef cost fill:#fff1d9,stroke:#bc8947,color:#714817
+    classDef result fill:#eeecff,stroke:#897cbc,color:#372e72

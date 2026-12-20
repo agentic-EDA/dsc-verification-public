@@ -1,0 +1,24 @@
+{
+  "review": {
+    "summary.json": "97b98c4e5c055d73b540603a257a21d48e21140dd1b98737e51b2af187550e21",
+    "逐条复核对照.csv": "aacc746883e556df1b0074e67cd9327278377525f5394a8f9478a66ca5f52838",
+    "逐次用量.csv": "8d719effbef8169c5e523d5bf54e4f4fcb9d94c7542f5bf075a239ac22a1bd4c",
+    "已有仿真证据的版本.csv": "e34d4efce087bfeb7f4c32389d9df9acfcf7f9e4b3c00273a4d1011e0f4e9085",
+    "review/source-set.json": "8c85e34602bc0d58144b89ad38f0ecc805ff9b70982792d708364a5762b9f4e0"
+  },
+  "review_baseline": {
+    "review-report/model-usage.json": "046e32947e04604fe94a9e0e4efa4b1b67d2c36379e8682795e5ab324b195ad3"
+  },
+  "generation": {
+    "summary.json": "b344593f8a81f812bc39e64f06ec0f029b71fb1f1339e02451d17a6b786e6285",
+    "逐条CK结果.csv": "4e4330ef107d3760bfe606d85de96fab3d5bfca6ec6645477c9b200e8450837c",
+    "逐次模型用量.csv": "8dae27c62a40de8d254ba0d3f7b0b87b4486658bcfbaf82301912a9158705694",
+    "模块对照.csv": "e7940e175d4d14c5d5a520fed629f99600e474bfeec73ae46403052a335879e7",
+    "证据核验.json": "030d6b6bc9b0a28f63c77a52721f37e88609458c8f1bd7c06609dcaf72c74f90",
+    "生成输入核对.json": "011cef1eb3221275999573a6c70f4f9588e25543ce604834ec03eaa20b3a6183",
+    "m4-固定CK.csv": "96e62079ae53bd8ff7ccd4473e2a168dafe2283e97ac3052883474ee26d1bb35",
+    "kimi-固定CK.csv": "a10ddbc687133b888764afc8e93eb8436d954decaf148dba464ea477bd2e9331",
+    "m4/run/results.json": "86aa503a047bc7e7b2260532a4038c4fca977f96b991b92969c706656ff716ae",
+    "kimi/run/results-recovered.json": "b6a4208f81597c003d227811ec7663a6a8d8e839cda65df7b0419a4a7d302425"
+  }
+}

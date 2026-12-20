@@ -1,0 +1,114 @@
+
+8. Printing statistics.
+
+=== dsce_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+  1583717        - wires
+  3971743        - wire bits
+    10107        - public wires
+  2398102        - public wire bits
+      212        - ports
+    54777        - port bits
+  1604898  1.5E+05 cells
+       97        -   $scopeinfo
+   147467 1.29E+04   A2O1A1Ixp33_ASAP7_75t_R
+    17454 2.29E+03   A2O1A1O1Ixp25_ASAP7_75t_R
+    41128  3.6E+03   AND2x2_ASAP7_75t_R
+       66   11.547   AND2x6_ASAP7_75t_R
+     9929  868.589   AND3x1_ASAP7_75t_R
+     5671  661.465   AND4x2_ASAP7_75t_R
+     2573  300.115   AND5x1_ASAP7_75t_R
+       17    4.957   AND5x2_ASAP7_75t_R
+        1    0.233   AO211x2_ASAP7_75t_R
+    14891  1.3E+03   AO21x1_ASAP7_75t_R
+      249   39.935   AO221x2_ASAP7_75t_R
+      147   19.289   AO22x1_ASAP7_75t_R
+      595   69.401   AO32x1_ASAP7_75t_R
+      224   32.659   AO33x2_ASAP7_75t_R
+       11    1.925   AOI211x1_ASAP7_75t_R
+     3720  325.426   AOI211xp5_ASAP7_75t_R
+   106360 7.75E+03   AOI21xp33_ASAP7_75t_R
+     3194  232.843   AOI21xp5_ASAP7_75t_R
+     1538  156.968   AOI221xp5_ASAP7_75t_R
+        1    0.146   AOI222xp33_ASAP7_75t_R
+      414   36.217   AOI22xp33_ASAP7_75t_R
+        1    0.087   AOI22xp5_ASAP7_75t_R
+      484   49.397   AOI311xp33_ASAP7_75t_R
+     9910  866.927   AOI31xp33_ASAP7_75t_R
+      156   29.568   AOI31xp67_ASAP7_75t_R
+      320   37.325   AOI321xp33_ASAP7_75t_R
+      492   50.214   AOI32xp33_ASAP7_75t_R
+      552   64.385   AOI33xp33_ASAP7_75t_R
+        1    0.233   BUFx12_ASAP7_75t_R
+      299   95.907   BUFx16f_ASAP7_75t_R
+    38084 2.78E+03   BUFx2_ASAP7_75t_R
+    23329 2.04E+03   BUFx3_ASAP7_75t_R
+     2265  231.166   BUFx4_ASAP7_75t_R
+     1701  198.405   BUFx4f_ASAP7_75t_R
+        6      0.7   BUFx5_ASAP7_75t_R
+    23942 3.49E+03   BUFx6f_ASAP7_75t_R
+     2969  519.456   BUFx8_ASAP7_75t_R
+    28744 1.05E+04   DFFHQx4_ASAP7_75t_R
+    39575 2.89E+03   HB2xp67_ASAP7_75t_R
+    37610 3.29E+03   HB3xp67_ASAP7_75t_R
+     6950  709.317   HB4xp67_ASAP7_75t_R
+      956   41.815   INVx1_ASAP7_75t_R
+     8011  467.202   INVx2_ASAP7_75t_R
+      473   34.482   INVx3_ASAP7_75t_R
+    56384 2.47E+03   INVxp33_ASAP7_75t_R
+     4462  195.168   INVxp67_ASAP7_75t_R
+    22555  2.3E+03   MAJIxp5_ASAP7_75t_R
+     5603  816.917   MAJx3_ASAP7_75t_R
+       57    4.986   NAND2x1_ASAP7_75t_R
+   183554 1.07E+04   NAND2xp33_ASAP7_75t_R
+     2992  174.493   NAND2xp5_ASAP7_75t_R
+      336   29.393   NAND2xp67_ASAP7_75t_R
+       77   12.349   NAND3x1_ASAP7_75t_R
+    53452  3.9E+03   NAND3xp33_ASAP7_75t_R
+    30625 2.68E+03   NAND4xp25_ASAP7_75t_R
+       80    16.33   NAND4xp75_ASAP7_75t_R
+     8915  909.865   NAND5xp2_ASAP7_75t_R
+       54    4.724   NOR2x1_ASAP7_75t_R
+   138628 8.08E+03   NOR2xp33_ASAP7_75t_R
+     2745  240.133   NOR2xp67_ASAP7_75t_R
+      270   43.303   NOR3x1_ASAP7_75t_R
+    28574 2.08E+03   NOR3xp33_ASAP7_75t_R
+    19942 1.74E+03   NOR4xp25_ASAP7_75t_R
+       75   15.309   NOR4xp75_ASAP7_75t_R
+    10071 1.03E+03   NOR5xp2_ASAP7_75t_R
+   101679 8.89E+03   O2A1O1Ixp33_ASAP7_75t_R
+      349   40.707   O2A1O1Ixp5_ASAP7_75t_R
+      413   48.172   OA211x2_ASAP7_75t_R
+     7238   738.71   OA21x2_ASAP7_75t_R
+        1    0.175   OA222x2_ASAP7_75t_R
+       49    7.144   OA22x2_ASAP7_75t_R
+        2    0.437   OA31x2_ASAP7_75t_R
+      128   18.662   OA33x2_ASAP7_75t_R
+     2570  224.824   OAI211xp5_ASAP7_75t_R
+    94559 6.89E+03   OAI21xp33_ASAP7_75t_R
+     8544  622.858   OAI21xp5_ASAP7_75t_R
+     1485  151.559   OAI221xp5_ASAP7_75t_R
+      511   44.702   OAI22xp33_ASAP7_75t_R
+      612   62.461   OAI311xp33_ASAP7_75t_R
+     4603   402.67   OAI31xp33_ASAP7_75t_R
+      121   22.934   OAI31xp67_ASAP7_75t_R
+      676   78.849   OAI321xp33_ASAP7_75t_R
+     1142  116.553   OAI32xp33_ASAP7_75t_R
+      407   47.472   OAI33xp33_ASAP7_75t_R
+     6451  752.445   OR2x4_ASAP7_75t_R
+    13329 1.17E+03   OR3x1_ASAP7_75t_R
+     8175  953.532   OR4x2_ASAP7_75t_R
+     5734  752.415   OR5x2_ASAP7_75t_R
+   137530 2.21E+04   XNOR2x2_ASAP7_75t_R
+        1    0.131   XNOR2xp5_ASAP7_75t_R
+    56560 9.07E+03   XOR2x2_ASAP7_75t_R
+        1    0.131   XOR2xp5_ASAP7_75t_R
+
+   Area for cell type $scopeinfo is unknown!
+
+   Chip area for module '\dsce_top': 149585.347080
+     of which used for sequential elements: 10477.188000 (7.00%)
+

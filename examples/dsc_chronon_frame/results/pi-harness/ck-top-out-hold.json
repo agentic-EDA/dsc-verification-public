@@ -1,0 +1,177 @@
+{
+  "ck": {
+    "id": "CK-TOP-OUT-HOLD",
+    "module": "dsce_frame_top",
+    "statement": "顶层压缩输出有效而下游未就绪时，下一拍必须继续保持有效，且输出数据和有效字节掩码均不得改变。",
+    "cases": [
+      "cbr-stress",
+      "vbr-stress"
+    ],
+    "when": [
+      [
+        "out_valid",
+        "eq",
+        1
+      ],
+      [
+        "out_ready",
+        "eq",
+        0
+      ]
+    ],
+    "expect": [
+      [
+        "out_valid",
+        "eq",
+        1
+      ],
+      [
+        "out_data",
+        "eq",
+        "prev.out_data"
+      ],
+      [
+        "out_keep",
+        "eq",
+        "prev.out_keep"
+      ]
+    ],
+    "mode": "all",
+    "after": 1
+  },
+  "plan": "kimi/frame-control.json",
+  "plan_sha256": "db3ba1fe9bd235cf8ee14e116903e22687f0a9ae476c08845c05a7a8092030c1",
+  "catalog": "frame-control-catalog.json",
+  "instance": "dsce_frame_top",
+  "rtl_repository": "DSC frozen source",
+  "rtl_revision": "ed696616e62c885e3df1f42d1885cfb9f033bf37",
+  "rtl_locations": [
+    {
+      "path": "rtl/dsce_frame_top.sv",
+      "lines": [
+        [
+          91,
+          100
+        ]
+      ],
+      "sha256": "90228e7c24db4d8a2c97c9b033579782e345b7b11f011287fe3a61e1800d6970"
+    },
+    {
+      "path": "rtl/dsce_frame_output.sv",
+      "lines": [
+        [
+          55,
+          66
+        ],
+        [
+          151,
+          155
+        ]
+      ],
+      "sha256": "fa4278be9551ade1c594b89d494cbd701651673738ecdc6987cc9b65cf601fad"
+    }
+  ],
+  "summary": {
+    "triggered": 7936,
+    "matched": 7936,
+    "passed": true
+  },
+  "cases": [
+    {
+      "test": {
+        "id": "cbr-stress",
+        "suite": "cbr97",
+        "frame": 0,
+        "ready": {
+          "pps": {
+            "period": 7,
+            "start": 1,
+            "blocked": 3
+          },
+          "payload": {
+            "period": 11,
+            "start": 3,
+            "blocked": 5
+          },
+          "chunk": {
+            "period": 5,
+            "start": 0,
+            "blocked": 2
+          }
+        }
+      },
+      "triggered": 3996,
+      "matched": 3996,
+      "first_match": {
+        "trigger_cycle": 23393,
+        "observed_cycle": 23394
+      },
+      "first_mismatch": null,
+      "samples": [
+        {
+          "cycle": 23393,
+          "out_valid": 1,
+          "out_ready": 0,
+          "out_data": 26101909,
+          "out_keep": 15
+        },
+        {
+          "cycle": 23394,
+          "out_valid": 1,
+          "out_ready": 1,
+          "out_data": 26101909,
+          "out_keep": 15
+        }
+      ],
+      "archive_probe_sha256": "6e60f0bb0e9fdf020ef66863a773f3ffd9f5c87e6d30a9e720e82db9a549ae98"
+    },
+    {
+      "test": {
+        "id": "vbr-stress",
+        "suite": "vbr97",
+        "frame": 1,
+        "ready": {
+          "pps": {
+            "period": 9,
+            "start": 4,
+            "blocked": 4
+          },
+          "payload": {
+            "period": 13,
+            "start": 2,
+            "blocked": 6
+          },
+          "chunk": {
+            "period": 8,
+            "start": 5,
+            "blocked": 3
+          }
+        }
+      },
+      "triggered": 3940,
+      "matched": 3940,
+      "first_match": {
+        "trigger_cycle": 24028,
+        "observed_cycle": 24029
+      },
+      "first_mismatch": null,
+      "samples": [
+        {
+          "cycle": 24028,
+          "out_valid": 1,
+          "out_ready": 0,
+          "out_data": 59918628,
+          "out_keep": 15
+        },
+        {
+          "cycle": 24029,
+          "out_valid": 1,
+          "out_ready": 0,
+          "out_data": 59918628,
+          "out_keep": 15
+        }
+      ],
+      "archive_probe_sha256": "79e97c0bfa21e86fbe92e0d54363cea883787edd15d0fa04e157396c7eca9c75"
+    }
+  ]
+}

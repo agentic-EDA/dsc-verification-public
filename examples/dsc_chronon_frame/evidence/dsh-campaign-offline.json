@@ -1,0 +1,240 @@
+{
+  "scope": "离线流程联调。DSH 工具请求与计划、审计回复采用测试数据，FM-Agent 复用 Kimi 历史回复。仿真真实运行，PPA 复算归档数据。此记录不计入模型能力、在线调用量或覆盖率实验。",
+  "date": "2026-12-16",
+  "external_model_calls": 0,
+  "mcp_actions": [
+    "fm-ck",
+    "campaign"
+  ],
+  "archive": {
+    "modules": 18,
+    "checkpoints": 193,
+    "selected": [
+      "dsce_frame_top",
+      "dsce_frame_output"
+    ],
+    "selected_ck": 22,
+    "catalog_sha256": "566a52f682f8313c038ff6ca66734cc26b2316a1989512f728e2fd91398948b9"
+  },
+  "offline_fm_replay": {
+    "recorded_responses": 8,
+    "catalog_matches_selection": true,
+    "raw_rtl_bytes": 0
+  },
+  "review_test_double": {
+    "decisions": [
+      "revise",
+      "accept"
+    ],
+    "negative_control": {
+      "drafts": 3,
+      "status": "blocked",
+      "started_final_verification": false,
+      "started_ppa": false
+    }
+  },
+  "frames": {
+    "calibration": [
+      [
+        "cbr97",
+        1
+      ],
+      [
+        "vbr97",
+        0
+      ],
+      [
+        "native422",
+        0
+      ]
+    ],
+    "development": [
+      [
+        "cbr97",
+        2
+      ],
+      [
+        "vbr97",
+        2
+      ]
+    ],
+    "final": [
+      [
+        "cbr97",
+        0
+      ],
+      [
+        "vbr97",
+        1
+      ]
+    ]
+  },
+  "simulation": {
+    "passed": true,
+    "rtl_cycles": 84649,
+    "checks": {
+      "project_c": {
+        "selected": 3,
+        "triggered": 3,
+        "passed": 3
+      },
+      "port": {
+        "selected": 1,
+        "triggered": 1,
+        "passed": 1
+      },
+      "defer": {
+        "selected": 18,
+        "triggered": 0,
+        "passed": 0
+      }
+    },
+    "observations": {
+      "CK-FM-0010": {
+        "module": "dsce_frame_top",
+        "mode": "all",
+        "triggered": 2,
+        "matched": 2,
+        "passed": true,
+        "cases": {
+          "case-1": {
+            "triggered": 1,
+            "matched": 1,
+            "first_match": {
+              "trigger_cycle": 0,
+              "observed_cycle": 1
+            },
+            "first_mismatch": null
+          },
+          "case-2": {
+            "triggered": 1,
+            "matched": 1,
+            "first_match": {
+              "trigger_cycle": 0,
+              "observed_cycle": 1
+            },
+            "first_mismatch": null
+          }
+        }
+      },
+      "CK-FM-0016": {
+        "module": "dsce_frame_top",
+        "mode": "all",
+        "triggered": 2,
+        "matched": 2,
+        "passed": true,
+        "cases": {
+          "case-1": {
+            "triggered": 1,
+            "matched": 1,
+            "project_c": {
+              "pps": {
+                "compared": 128,
+                "differences": 0,
+                "first": null
+              }
+            }
+          },
+          "case-2": {
+            "triggered": 1,
+            "matched": 1,
+            "project_c": {
+              "pps": {
+                "compared": 128,
+                "differences": 0,
+                "first": null
+              }
+            }
+          }
+        }
+      },
+      "CK-FM-0017": {
+        "module": "dsce_frame_top",
+        "mode": "all",
+        "triggered": 2,
+        "matched": 2,
+        "passed": true,
+        "cases": {
+          "case-1": {
+            "triggered": 1,
+            "matched": 1,
+            "project_c": {
+              "payload": {
+                "compared": 18624,
+                "differences": 0,
+                "first": null
+              }
+            }
+          },
+          "case-2": {
+            "triggered": 1,
+            "matched": 1,
+            "project_c": {
+              "payload": {
+                "compared": 17848,
+                "differences": 0,
+                "first": null
+              }
+            }
+          }
+        }
+      },
+      "CK-FM-0018": {
+        "module": "dsce_frame_top",
+        "mode": "all",
+        "triggered": 2,
+        "matched": 2,
+        "passed": true,
+        "cases": {
+          "case-1": {
+            "triggered": 1,
+            "matched": 1,
+            "project_c": {
+              "chunks": {
+                "compared": 192,
+                "differences": 0,
+                "first": null
+              }
+            }
+          },
+          "case-2": {
+            "triggered": 1,
+            "matched": 1,
+            "project_c": {
+              "chunks": {
+                "compared": 192,
+                "differences": 0,
+                "first": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "sha256": {
+      "model": "988ae31ccefe35a183c254100a7638317957f6c49b583b1a45c6ebf53b7c92c4",
+      "rtl": "847c0c4d21d32210c207aa2210672a6ec51dba2185b30a7a65b95db8b5359c54",
+      "chronon_yaml": "6215cf53b6d64c0fc9589071e588e7a73b82367deafc3c57586959abacf93560",
+      "source_cases": "998438cf7f3641ae9fee3dd88182f191cfc7b67a2e9167d15b739855e14f257f",
+      "catalog": "1e0a368b280f807d8d9a31a7d8319789c9e5e6546eee7dd4ece96dad8ed92a87",
+      "module_tests": "f19af12d1febfe8de04314a95c1e50e30ef308b2d789dabad68baf8de16fabd3"
+    }
+  },
+  "resources": {
+    "revision": "ed696616e62c885e3df1f42d1885cfb9f033bf37",
+    "large_array_bits": 8028960,
+    "capacity_warning": true,
+    "budget_status": "not_configured",
+    "slang_shapes_matched": true,
+    "configured_budget_example": {
+      "storage_budget_bytes": 65536,
+      "budget_status": "exceeded"
+    }
+  },
+  "ppa": {
+    "origin": "baseline",
+    "target_MHz": 250,
+    "setup_slack_ns": -18.44403125,
+    "timing_met": false
+  }
+}

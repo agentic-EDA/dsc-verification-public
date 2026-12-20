@@ -1,0 +1,156 @@
+{
+  "same_upfront_contract": [
+    "modules",
+    "compilation_id",
+    "binding",
+    "budget",
+    "upstream",
+    "declaration_query_service",
+    "full_visible_callable_bootstrap"
+  ],
+  "modules": [
+    {
+      "module": "dsce_band_input",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "92c888e962739742ff40070e1620c67067ab22139f5e3ae887eed8dc5a0f9f01",
+      "m4_input_sha256": "20471d1c8d4d3ea8065e39c4aa2213acc8174b6ab1892dfe584d7cff37909b3d"
+    },
+    {
+      "module": "dsce_bp_search",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "9490cf1be79acdfd7faeb6fd52571ce92137af8b82fdc252d44da35abcf161a8",
+      "m4_input_sha256": "9fd0778345a64c123a95d6facef3665892b8fd2d4c58c867f9dd43e5161ef81b"
+    },
+    {
+      "module": "dsce_cfg_pps",
+      "changed_fields": [
+        "batch_prompt",
+        "instruction"
+      ],
+      "kimi_input_sha256": "ad2e7c99a0de99aef75923187f4fdcbae7a56d0546fa9bbfd37ef453009b8c12",
+      "m4_input_sha256": "8afa21f37b0b5e7e3c439461b1fce494e6174dda3403dd8b6734d866980c6745"
+    },
+    {
+      "module": "dsce_entropy",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "fb1bc2842a471f870bd2ce97a06e7a219daad3d7fc18575ebf06b5c44fcc6c1c",
+      "m4_input_sha256": "4663f1b512d3c59344592b939a42f6ca78f165c463cc5008674868714e35be8d"
+    },
+    {
+      "module": "dsce_flatness",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "4de6646fb65199d9eccfd27caec7863a31b6a098d461481542dc3b91f401a6a8",
+      "m4_input_sha256": "5e5b7fe70d61ecd4e5ce5a12c95634e191cb9f375725fe7415dd8a5166422d4e"
+    },
+    {
+      "module": "dsce_frame_output",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "b7b2822487cec8ba9dfa28dcef6ca1d5037317fa13c1b8e113b3a2c6de417a07",
+      "m4_input_sha256": "530561bf20ce1240d852ecc008a53de215ef025bf4946146d59309cd3300f611"
+    },
+    {
+      "module": "dsce_frame_top",
+      "changed_fields": [],
+      "kimi_input_sha256": "ecfa3d7ced430f16356f50817c481826b132fd70eee8bd7544fb13829e20435b",
+      "m4_input_sha256": "ecfa3d7ced430f16356f50817c481826b132fd70eee8bd7544fb13829e20435b"
+    },
+    {
+      "module": "dsce_ich",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "801fc759cabea012cbba1d37f40d78d9d29658d7a810019cbe351d291ff135ac",
+      "m4_input_sha256": "0e07086aecbc0b388d8461eab426f537d00a026c2321dcf708bce8f5d22765e2"
+    },
+    {
+      "module": "dsce_line_buffer",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "0566fc73a2081505407bdd145598d52bf797fe3d2ac8457f99837211a3aa5141",
+      "m4_input_sha256": "77de5348c4e0e4cee86b2bde386b4ef61030aa3ade60c73d837a7639b6111a12"
+    },
+    {
+      "module": "dsce_mode_select",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "f1f8288f08d910931796b0ade280be80025228030353cad87eb761aefd628fa9",
+      "m4_input_sha256": "60b4e528374b0e8d37840aae657f22d80a418ab12f6a66ec4833694e9c73d13a"
+    },
+    {
+      "module": "dsce_output_buffer",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "ae3468c29c07978493ec487f4e3007ca2068fdf2ea3e3a1c4853583ab4f8b158",
+      "m4_input_sha256": "b252e1c2f919aa0d1933011fd24b2572c02d2a72a9e1678d545ec9f027adadba"
+    },
+    {
+      "module": "dsce_pixel_buffer",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "a5cdabdf4eedc6c89a2e576f1e9b26d4eb17d3b88132854841216d565952c17d",
+      "m4_input_sha256": "8f979b412907fe5d788653593d2c3267119d3d5ceb8e496646ddc8e91593468f"
+    },
+    {
+      "module": "dsce_pixel_frontend",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "c182cfec261b689a96efe6bb853a39b92f0c46f7b105c5cb1f92322b0ef1b103",
+      "m4_input_sha256": "8f6de3baec97dd66dbd8dafbd938edb1b9ddea97744e1511d1ee693ecba2e8da"
+    },
+    {
+      "module": "dsce_pred_quant_recon",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "5bcf2fa28337f612ee676496fee0d315efbe97bc468784fbfe0287318f5f433c",
+      "m4_input_sha256": "56937ef34604953f14d3ea70179e1a21a89daf217a479ee9a9d1bad9cc2b995e"
+    },
+    {
+      "module": "dsce_rate_control",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "54be234723b0bd2837a933b13470171dad038ff29a297f8e7fb9a6ba94132c9e",
+      "m4_input_sha256": "cf1c1422517fa9b1e8e9f489608827331e14ed20c7a85bf38d4ce32d251ab187"
+    },
+    {
+      "module": "dsce_slice_ctrl",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "8aad1ce1a0ab49234192d8cf3c631a54009221574c996c46630d3a35931c4151",
+      "m4_input_sha256": "8c1375c59d94ea8bcef55d3033ae9bb1c7ee1bdccc42c25c996ed4d9547e0138"
+    },
+    {
+      "module": "dsce_substream_mux",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "087a7f2d64f81f7a8b7cf3b30e3ca017a9b73d1c998019c32eeb1123b17729a5",
+      "m4_input_sha256": "63f5ed00482efe0f2f0a37d3227725cfd6b08c29c7353c03971ec81a18a32f96"
+    },
+    {
+      "module": "dsce_top",
+      "changed_fields": [
+        "batch_prompt"
+      ],
+      "kimi_input_sha256": "9d3ebcd1205b36ecdb979214294857c889274b95f154b2c1e6d478556880bd7e",
+      "m4_input_sha256": "8a7f64c011245fc93ba67d747b99afacded2a0053960afadfa41c7c83a382e68"
+    }
+  ]
+}

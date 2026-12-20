@@ -1,0 +1,1604 @@
+{
+  "date": "2026-12-06",
+  "scope": "fixed DSC source revision; summary of recorded experiments",
+  "original_checkpoints": {
+    "deepseek": {
+      "generated": 456,
+      "triggered": 396,
+      "passed": 307,
+      "partial": 26,
+      "failed": 63,
+      "not_triggered": 60
+    },
+    "kimi": {
+      "generated": 193,
+      "triggered": 186,
+      "passed": 166,
+      "partial": 14,
+      "failed": 6,
+      "not_triggered": 7
+    }
+  },
+  "frame_tests": {
+    "directed": 105,
+    "constrained_random": 132,
+    "directed_cycles": 3327252,
+    "random_cycles": 10430454,
+    "unsupported_before_simulation": 12
+  },
+  "rewritten_checkpoints": {
+    "first": {
+      "registered": 25,
+      "triggered": 25,
+      "pass": 24,
+      "partial_hit": 0,
+      "fail": 1,
+      "not_triggered": 0,
+      "blocked": 0
+    },
+    "revised": {
+      "registered": 25,
+      "triggered": 25,
+      "pass": 25,
+      "partial_hit": 0,
+      "fail": 0,
+      "not_triggered": 0,
+      "blocked": 0
+    },
+    "first_coverage": {
+      "registered": 58,
+      "hit": 58,
+      "clean": 57
+    },
+    "revised_coverage": {
+      "registered": 63,
+      "hit": 63,
+      "clean": 63
+    },
+    "frames": {
+      "distinct": 10,
+      "paired_ticks": 254308,
+      "known_prior_pixels": 143,
+      "checked_raw_frame_files": 280
+    },
+    "runner_seconds": 35.754
+  },
+  "dsh": {
+    "version": "0.2.2-rc.5",
+    "model_tokens": 3530,
+    "calibration_and_validation": {
+      "pi-parity": {
+        "calibration_frames": 3,
+        "heldout_rtl_frames": 2,
+        "rtl_cycles": 84649,
+        "checkpoint_count": 12,
+        "passed_checkpoints": 12,
+        "checkpoint_stats_identical_to_pi": true
+      },
+      "latest-freeze": {
+        "calibration_frames": 3,
+        "heldout_rtl_frames": 2,
+        "rtl_cycles": 84649,
+        "checkpoint_count": 12,
+        "passed_checkpoints": 12,
+        "checkpoint_stats_identical_to_pi": true
+      }
+    }
+  },
+  "model_usage": {
+    "checkpoints": {
+      "kimi": {
+        "model": "k3.1-pro",
+        "effort": "low",
+        "api": {
+          "counts": {
+            "200": 67,
+            "with_usage": 67
+          },
+          "provider_models": {
+            "k3.1-pro": 67
+          },
+          "tokens": {
+            "input": 1648926,
+            "output": 85283,
+            "total": 1734209,
+            "cached_input": 897024,
+            "reported_reasoning": 21649
+          },
+          "sum_http_seconds": 2132.2798406268703,
+          "median_http_seconds": 12.834624999959487,
+          "http_window_seconds": 767.345412
+        }
+      },
+      "deepseek": {
+        "model": "deepseek-v4-flash",
+        "effort": "disabled",
+        "api": {
+          "counts": {
+            "200": 34,
+            "with_usage": 34
+          },
+          "provider_models": {
+            "deepseek-flash": 34
+          },
+          "tokens": {
+            "input": 3909189,
+            "output": 280068,
+            "total": 4189257,
+            "cached_input": 1377280
+          },
+          "sum_http_seconds": 977.5584917490487,
+          "median_http_seconds": 25.040569853998022,
+          "http_window_seconds": 543.426049
+        }
+      }
+    },
+    "planning": {
+      "deepseek": {
+        "request_model": "deepseek-v4-flash",
+        "tokens": 9917,
+        "seconds": 4.99510179203935,
+        "passing_frames": 4
+      },
+      "kimi": {
+        "request_model": "k3.1-pro",
+        "tokens": 4132,
+        "seconds": 34.26831325003877,
+        "passing_frames": 4
+      }
+    },
+    "module_functions": {
+      "full_frame": {
+        "calls": 80,
+        "input_tokens": 3325309,
+        "cached_input_tokens": 1721088,
+        "output_tokens": 230198,
+        "total_tokens": 3555507,
+        "duration_sum_seconds": 792,
+        "duration_median_seconds": 9.0,
+        "duration_min_seconds": 2,
+        "duration_max_seconds": 31,
+        "first_created_at_cst": "2026-11-24T21:44:50+08:00",
+        "last_completed_at_cst": "2026-11-24T21:52:00+08:00",
+        "request_window_seconds": 430,
+        "records": [
+          {
+            "unit": "frontend",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 6950,
+            "cached_input_tokens": 0,
+            "output_tokens": 451,
+            "total_tokens": 7401,
+            "created_at_unix": 1795527890,
+            "completed_at_unix": 1795527893,
+            "duration_seconds": 3,
+            "receipt_sha256": "b47809c53f5c0c1522d52a9997cd0ea8bb6580dd05cd9640e4e95cab477e9f6d",
+            "response_sha256": "4bd160f85db7c24dbc68a05e88fdfec469ac969379be867e41c3cbd766ed6a43"
+          },
+          {
+            "unit": "band",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 11098,
+            "cached_input_tokens": 0,
+            "output_tokens": 1288,
+            "total_tokens": 12386,
+            "created_at_unix": 1795527891,
+            "completed_at_unix": 1795527895,
+            "duration_seconds": 4,
+            "receipt_sha256": "dd70f22d2c1c80f9227f52070a24aa6b7a0f7173dbd7a0063ce22b6eb5d32f0d",
+            "response_sha256": "238faf289d71d81af1723756d78cf29fcf9d502a98444d1231d7b1b73cdc50e4"
+          },
+          {
+            "unit": "cfg",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 30337,
+            "cached_input_tokens": 0,
+            "output_tokens": 2101,
+            "total_tokens": 32438,
+            "created_at_unix": 1795527891,
+            "completed_at_unix": 1795527898,
+            "duration_seconds": 7,
+            "receipt_sha256": "97b1d8fe3c83082eada9cc16250587bf84be22e82c255fe4d50ff1a42f5af88a",
+            "response_sha256": "2462641eda6f6388e975a6fbcbff409b8c0107cf2e86d43874391823e452aeb4"
+          },
+          {
+            "unit": "line",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 47987,
+            "cached_input_tokens": 0,
+            "output_tokens": 3186,
+            "total_tokens": 51173,
+            "created_at_unix": 1795527891,
+            "completed_at_unix": 1795527906,
+            "duration_seconds": 15,
+            "receipt_sha256": "fa9237d85cf3d0a3cdee34224ec46ade5624952826cbcb8412bc280d1753f2bd",
+            "response_sha256": "76079384c83543ca8ae0fb030febcb509a0f020150784ff348abbe3a3375c2fc"
+          },
+          {
+            "unit": "pixels",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 19130,
+            "cached_input_tokens": 0,
+            "output_tokens": 1461,
+            "total_tokens": 20591,
+            "created_at_unix": 1795527891,
+            "completed_at_unix": 1795527895,
+            "duration_seconds": 4,
+            "receipt_sha256": "19aeae66dceeaaa2aed0017e04fc5414019463203d8bbc05f31f95dab25ab48c",
+            "response_sha256": "a26504b43bd19759865926aee7593d052106572e6009565197c7154bf0ed5f22"
+          },
+          {
+            "unit": "frame_output",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 54405,
+            "cached_input_tokens": 0,
+            "output_tokens": 3471,
+            "total_tokens": 57876,
+            "created_at_unix": 1795527892,
+            "completed_at_unix": 1795527902,
+            "duration_seconds": 10,
+            "receipt_sha256": "8eaf44242f56c6187eccac0b73088d72454d5e576db01eb34f819abd98f2d87a",
+            "response_sha256": "e3879ae78f7fc17a8461fa9842a25b0f36855ddc2f0a0207bce00c317f38d8ba"
+          },
+          {
+            "unit": "bp",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 14754,
+            "cached_input_tokens": 0,
+            "output_tokens": 1827,
+            "total_tokens": 16581,
+            "created_at_unix": 1795527893,
+            "completed_at_unix": 1795527899,
+            "duration_seconds": 6,
+            "receipt_sha256": "c7ec778699e97d9b31c9faba6a210e5134a45f1ee7c666bb3357873e09a4ad10",
+            "response_sha256": "953a8a82e8e2cc2cd937ed3309512f23fe793eb248bd76ca6a0ecceffcaff026"
+          },
+          {
+            "unit": "flat",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 14143,
+            "cached_input_tokens": 0,
+            "output_tokens": 2413,
+            "total_tokens": 16556,
+            "created_at_unix": 1795527896,
+            "completed_at_unix": 1795527903,
+            "duration_seconds": 7,
+            "receipt_sha256": "9e4bb42821ca46f395dcd9382a661353e1350b17ef4853237f939bf563d03048",
+            "response_sha256": "84166ee33c07b688ef56c2d890c605e613d0ca302673f2be1b8c54eb45284382"
+          },
+          {
+            "unit": "pqr",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 21502,
+            "cached_input_tokens": 0,
+            "output_tokens": 3025,
+            "total_tokens": 24527,
+            "created_at_unix": 1795527896,
+            "completed_at_unix": 1795527906,
+            "duration_seconds": 10,
+            "receipt_sha256": "2e5cae75436515f93542f64905cba4da73205226a7a51e11afee5272c4179833",
+            "response_sha256": "4c085226f6194b7031e8d7b28f5ffaecf5bda621685c6a5570a88e94d35334c8"
+          },
+          {
+            "unit": "ich",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 24788,
+            "cached_input_tokens": 0,
+            "output_tokens": 2397,
+            "total_tokens": 27185,
+            "created_at_unix": 1795527899,
+            "completed_at_unix": 1795527906,
+            "duration_seconds": 7,
+            "receipt_sha256": "641ae001e4680e990d719678b183648c700f6d7bf19484d154868eb1708ce49c",
+            "response_sha256": "a27b6beb7b282da091ec002b68da6fbe84e3989c252247e567d128b769a4363c"
+          },
+          {
+            "unit": "mode",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 34532,
+            "cached_input_tokens": 0,
+            "output_tokens": 3119,
+            "total_tokens": 37651,
+            "created_at_unix": 1795527900,
+            "completed_at_unix": 1795527908,
+            "duration_seconds": 8,
+            "receipt_sha256": "bfb0dccbccea3248fac5e7b814925fe2948724230e160b51617554145ab628ff",
+            "response_sha256": "74f15454c8b4a839029a0db2b036d9927cef7da185d045d39808800c56e0b4dd"
+          },
+          {
+            "unit": "entropy",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 29963,
+            "cached_input_tokens": 0,
+            "output_tokens": 4534,
+            "total_tokens": 34497,
+            "created_at_unix": 1795527903,
+            "completed_at_unix": 1795527922,
+            "duration_seconds": 19,
+            "receipt_sha256": "fc7b2d9d4c63bfece91569af9c30aead903c78c631a7c0dd12b9c5ff62726be2",
+            "response_sha256": "e8faa06596a0b3727593d2401e770bfdf61c71a80ca56c86c1212266ccb80bab"
+          },
+          {
+            "unit": "rate",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 21793,
+            "cached_input_tokens": 0,
+            "output_tokens": 3094,
+            "total_tokens": 24887,
+            "created_at_unix": 1795527904,
+            "completed_at_unix": 1795527917,
+            "duration_seconds": 13,
+            "receipt_sha256": "7879ae2146ce17eec76e8c2c38cab4f5572abb939c127fe8d31b5cb519cdd644",
+            "response_sha256": "822fd5db3afad8610d2244f0ce5d175e49f880e391b439245529d7f05f27c5d9"
+          },
+          {
+            "unit": "mux",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 42737,
+            "cached_input_tokens": 0,
+            "output_tokens": 2959,
+            "total_tokens": 45696,
+            "created_at_unix": 1795527906,
+            "completed_at_unix": 1795527916,
+            "duration_seconds": 10,
+            "receipt_sha256": "98753e30f09c53f9802531a4b42bd5892948b42077eb12262fca447c00bdb319",
+            "response_sha256": "d6f7a96fc99527c6099a21f842f7ca8e9c2ec4aa43e63635adb4b818d67ae878"
+          },
+          {
+            "unit": "output",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 18206,
+            "cached_input_tokens": 0,
+            "output_tokens": 1457,
+            "total_tokens": 19663,
+            "created_at_unix": 1795527906,
+            "completed_at_unix": 1795527913,
+            "duration_seconds": 7,
+            "receipt_sha256": "1b0a2cfba59cb1b77c49a593d2043694f40dbe6c351db17828d9e5dc300b74ae",
+            "response_sha256": "8b2b5ba1779b0515a85507c203ffd7968034f08149af7c4affa76a6f347765ea"
+          },
+          {
+            "unit": "datapath",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 74826,
+            "cached_input_tokens": 0,
+            "output_tokens": 2547,
+            "total_tokens": 77373,
+            "created_at_unix": 1795527907,
+            "completed_at_unix": 1795527920,
+            "duration_seconds": 13,
+            "receipt_sha256": "ad88fed58de73aa0b0aa592d647c17bcdbdae4f682ec1a4c79d4ecbb2c189726",
+            "response_sha256": "8b068019645950edc472e31c72b1d8493d41ffb3fdc18823ff7e5227978fe78b"
+          },
+          {
+            "unit": "slice_wiring",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 76008,
+            "cached_input_tokens": 0,
+            "output_tokens": 4172,
+            "total_tokens": 80180,
+            "created_at_unix": 1795527909,
+            "completed_at_unix": 1795527921,
+            "duration_seconds": 12,
+            "receipt_sha256": "9025459744a5672cb19ef6f47a6380ccba71b714b355d47a71a9baf72abe2e5e",
+            "response_sha256": "cb93de330b6ec13837d063a7bdc350bedabcd15b6bee7e6f574fa9d155c4f96d"
+          },
+          {
+            "unit": "scheduler",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 47502,
+            "cached_input_tokens": 0,
+            "output_tokens": 2781,
+            "total_tokens": 50283,
+            "created_at_unix": 1795527914,
+            "completed_at_unix": 1795527924,
+            "duration_seconds": 10,
+            "receipt_sha256": "5cc227df855337f56682ecab2d99bc0aa88bb9274e027f326701c00cbe7c922f",
+            "response_sha256": "c0a89ac31e2eee9b49d3e0860debbb5a3898b2f3dcecb54fd02bef1dbc6e309f"
+          },
+          {
+            "unit": "frame_wiring",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 50304,
+            "cached_input_tokens": 0,
+            "output_tokens": 5888,
+            "total_tokens": 56192,
+            "created_at_unix": 1795527917,
+            "completed_at_unix": 1795527936,
+            "duration_seconds": 19,
+            "receipt_sha256": "c8d6010b3e40fa9cd7ea3bd44555a3144242b3d157f2b9417db780431a727c61",
+            "response_sha256": "40596866f9e52f7dba102e07e3d48a6c5fdb01d6ab1d040c357d65c3e82453bd"
+          },
+          {
+            "unit": "bp",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 17795,
+            "cached_input_tokens": 14720,
+            "output_tokens": 1670,
+            "total_tokens": 19465,
+            "created_at_unix": 1795527926,
+            "completed_at_unix": 1795527933,
+            "duration_seconds": 7,
+            "receipt_sha256": "8e06426eeec6274d81e2147b6b6e2ddf128fcc5a69fe0cb21ef9fcc5db4eb700",
+            "response_sha256": "741eb5df10ae9bd59fd0b6293cd585706c96a6f1b4b8e99800692719594e3cfb"
+          },
+          {
+            "unit": "cfg",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 32422,
+            "cached_input_tokens": 30080,
+            "output_tokens": 2029,
+            "total_tokens": 34451,
+            "created_at_unix": 1795527926,
+            "completed_at_unix": 1795527931,
+            "duration_seconds": 5,
+            "receipt_sha256": "cea3c7cf1335a1e7e4e16ac07167499c62b5729202b811480378ebcaf0283f0c",
+            "response_sha256": "08e8a375e009f486de061c61c323724fb986eb8081ad7e80c75661f25089c905"
+          },
+          {
+            "unit": "frame_output",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 58640,
+            "cached_input_tokens": 54400,
+            "output_tokens": 3237,
+            "total_tokens": 61877,
+            "created_at_unix": 1795527926,
+            "completed_at_unix": 1795527939,
+            "duration_seconds": 13,
+            "receipt_sha256": "6696ee5c4942f66b9cd297342ef93bc67aec841da4a51427d913fb61d4033334",
+            "response_sha256": "d3942c385c35c9ae37296605a67e067222b6cca9a37181f7ae097ca536745c9c"
+          },
+          {
+            "unit": "line",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 52228,
+            "cached_input_tokens": 47872,
+            "output_tokens": 2605,
+            "total_tokens": 54833,
+            "created_at_unix": 1795527926,
+            "completed_at_unix": 1795527937,
+            "duration_seconds": 11,
+            "receipt_sha256": "6a05e1bd54e3239405e881668866df4aff6f551bce557ba4b9530ecd155a1fb3",
+            "response_sha256": "6eb268541f4026afd5aed2ecc4060e777e5cf7ab6760c8210f1985fc30a31588"
+          },
+          {
+            "unit": "pqr",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 25578,
+            "cached_input_tokens": 21376,
+            "output_tokens": 2991,
+            "total_tokens": 28569,
+            "created_at_unix": 1795527926,
+            "completed_at_unix": 1795527934,
+            "duration_seconds": 8,
+            "receipt_sha256": "129219fe8c01e315bb63d5ba4eb62b75a724b5f22974b7c67fa6e6bed0403299",
+            "response_sha256": "f0e8824460f61b45e8b029fcaec11e1254115164e577fd77228882be9b2a5f12"
+          },
+          {
+            "unit": "cfg",
+            "stage": "compatibility",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 34281,
+            "cached_input_tokens": 30208,
+            "output_tokens": 1407,
+            "total_tokens": 35688,
+            "created_at_unix": 1795527933,
+            "completed_at_unix": 1795527939,
+            "duration_seconds": 6,
+            "receipt_sha256": "3d628a9bd3241e3edcaeec843a514e8bb4d6e1fde6c9ee81405018a7fea6ebd2",
+            "response_sha256": "a6fadf9f087abe2e09e7a87cf5a147a005fba6fe054b92630aac8438b9ec3676"
+          },
+          {
+            "unit": "bp",
+            "stage": "compatibility",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 18953,
+            "cached_input_tokens": 16000,
+            "output_tokens": 1421,
+            "total_tokens": 20374,
+            "created_at_unix": 1795527934,
+            "completed_at_unix": 1795527940,
+            "duration_seconds": 6,
+            "receipt_sha256": "6a6fc40b3b267021b6b077cc2ba38f74939e8151145d3d1ac866d25ee6677745",
+            "response_sha256": "b8de3170dd04a4d1fe2fe3d6d48baef34fe4afacf7f50a58c73ff757d63c653c"
+          },
+          {
+            "unit": "pqr",
+            "stage": "compatibility",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 27170,
+            "cached_input_tokens": 22912,
+            "output_tokens": 2964,
+            "total_tokens": 30134,
+            "created_at_unix": 1795527936,
+            "completed_at_unix": 1795527949,
+            "duration_seconds": 13,
+            "receipt_sha256": "b98f15cc52a6b25814c468813a1564ceb6c620af6bd173fb16bbe9db4ea5056c",
+            "response_sha256": "56a42b00af13d8f3bbaccd844656e661b8e395ad4807ff4230f6724d68e655a8"
+          },
+          {
+            "unit": "line",
+            "stage": "compatibility",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 53388,
+            "cached_input_tokens": 47872,
+            "output_tokens": 2696,
+            "total_tokens": 56084,
+            "created_at_unix": 1795527939,
+            "completed_at_unix": 1795527951,
+            "duration_seconds": 12,
+            "receipt_sha256": "ea17db50daf5edd2eb5b0eca8e0247d8a30643d961330f81e66cdbc44eff4fe8",
+            "response_sha256": "450aba644c30969c34c5e2d96b29911044e1b0f319bf6fec09b6f502d83f19be"
+          },
+          {
+            "unit": "ich",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 28430,
+            "cached_input_tokens": 24704,
+            "output_tokens": 2681,
+            "total_tokens": 31111,
+            "created_at_unix": 1795527941,
+            "completed_at_unix": 1795527948,
+            "duration_seconds": 7,
+            "receipt_sha256": "827447fab2e86c4c37fc0afc8870562132af15ffd8ab532c0b676bdfafb68860",
+            "response_sha256": "33effc5b3799ab02d50ca3645bb883b9c9c454119085288e5b008c503ac0b48b"
+          },
+          {
+            "unit": "entropy",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 34728,
+            "cached_input_tokens": 29952,
+            "output_tokens": 3898,
+            "total_tokens": 38626,
+            "created_at_unix": 1795527942,
+            "completed_at_unix": 1795527958,
+            "duration_seconds": 16,
+            "receipt_sha256": "3ee6a8288e18c5e5e667cd53943be2f1721a528c5c4b7b52e7056159d91d3444",
+            "response_sha256": "53161e3fa383c717c996e09d92887851ed7726536ddc9014c96737ad3e189932"
+          },
+          {
+            "unit": "frame_output",
+            "stage": "compatibility",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 60734,
+            "cached_input_tokens": 56064,
+            "output_tokens": 3300,
+            "total_tokens": 64034,
+            "created_at_unix": 1795527943,
+            "completed_at_unix": 1795527958,
+            "duration_seconds": 15,
+            "receipt_sha256": "63308d8b66cea3eda1ade8942da601a5e75b21e6fbe57da3e5c6d8cf97698884",
+            "response_sha256": "ed98d05471c4e657f2fc253cb04f14ae4f41d33da4b0ebf8eeedc128220a1a5c"
+          },
+          {
+            "unit": "ich",
+            "stage": "compatibility",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 31271,
+            "cached_input_tokens": 26112,
+            "output_tokens": 2928,
+            "total_tokens": 34199,
+            "created_at_unix": 1795527950,
+            "completed_at_unix": 1795527958,
+            "duration_seconds": 8,
+            "receipt_sha256": "211eb3850d2b6b19682bdae90081c71b2a9c642043d841f9d212d28baefd4493",
+            "response_sha256": "9a9c14d5cdbbf00a14fb65c87efc1bce98dfa31ac77dc1bfd1bbc0c832e868df"
+          },
+          {
+            "unit": "mux",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 45640,
+            "cached_input_tokens": 42624,
+            "output_tokens": 2508,
+            "total_tokens": 48148,
+            "created_at_unix": 1795527952,
+            "completed_at_unix": 1795527963,
+            "duration_seconds": 11,
+            "receipt_sha256": "deba057a1011b41ceb409fff8962f83d94f317cc35da2c9a6d3ce89596c5d458",
+            "response_sha256": "2512939d9479447e7b79bd501c6d0eb98f3ad7ea25ad16efa2c25218420a3f29"
+          },
+          {
+            "unit": "output",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 20988,
+            "cached_input_tokens": 18176,
+            "output_tokens": 1731,
+            "total_tokens": 22719,
+            "created_at_unix": 1795527952,
+            "completed_at_unix": 1795527960,
+            "duration_seconds": 8,
+            "receipt_sha256": "5907b0cf5765872203a28afc0b7547540ac594f04c9a53f066a128754c9e6b02",
+            "response_sha256": "5ec101894dc976b87e6d02b42542cdbc6498fe6704201a32b864756fb573c49b"
+          },
+          {
+            "unit": "datapath",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 77407,
+            "cached_input_tokens": 74752,
+            "output_tokens": 2616,
+            "total_tokens": 80023,
+            "created_at_unix": 1795527960,
+            "completed_at_unix": 1795527968,
+            "duration_seconds": 8,
+            "receipt_sha256": "01f14a815961c8a9070ff6da3fa1487107208287b43af99ef9379b3683ad6813",
+            "response_sha256": "185aa8fd5ea79d959ffbd28095f571694b1296c84a1caccb6b838fac47edf1c7"
+          },
+          {
+            "unit": "slice_wiring",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 81663,
+            "cached_input_tokens": 75904,
+            "output_tokens": 7216,
+            "total_tokens": 88879,
+            "created_at_unix": 1795527960,
+            "completed_at_unix": 1795527991,
+            "duration_seconds": 31,
+            "receipt_sha256": "71f471d630b4652b69c4a8d8f4a685d57587934d3be23660bb9b517ed1dca62e",
+            "response_sha256": "ffeb5c189a39b110ffc5d82fc6658114464c46c190c41279d7cac46d41d1fbef"
+          },
+          {
+            "unit": "output",
+            "stage": "compatibility",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 22235,
+            "cached_input_tokens": 18304,
+            "output_tokens": 1892,
+            "total_tokens": 24127,
+            "created_at_unix": 1795527962,
+            "completed_at_unix": 1795527967,
+            "duration_seconds": 5,
+            "receipt_sha256": "3a94e27ad67c5df303f497ece0cc60811da543ac0de3799c9bb1b88e70df588d",
+            "response_sha256": "7db0937d0f61062e03783a581a8bd4784e4c1681b086d74a84c34b6d457781e9"
+          },
+          {
+            "unit": "mux",
+            "stage": "compatibility",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 48816,
+            "cached_input_tokens": 42624,
+            "output_tokens": 2628,
+            "total_tokens": 51444,
+            "created_at_unix": 1795527965,
+            "completed_at_unix": 1795527972,
+            "duration_seconds": 7,
+            "receipt_sha256": "35f5fcaef69e02e8585a6a19ecc95deb685da7e03a9ce63e3854c32c2177c030",
+            "response_sha256": "9b9643b8ab13489d7362721671a88d228299da8d5aaf60ee05f0bd2ea0eb6751"
+          },
+          {
+            "unit": "scheduler",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 51513,
+            "cached_input_tokens": 47488,
+            "output_tokens": 2253,
+            "total_tokens": 53766,
+            "created_at_unix": 1795527965,
+            "completed_at_unix": 1795527975,
+            "duration_seconds": 10,
+            "receipt_sha256": "7392673de78e955c15562d939ac9c14ecb4a6f7b54b52c6d8cd421f3daef82fc",
+            "response_sha256": "59c5ede2f8f529635adaba16e581d0671cb8d889653e688b2f33a881720b8025"
+          },
+          {
+            "unit": "mode",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 37492,
+            "cached_input_tokens": 0,
+            "output_tokens": 3464,
+            "total_tokens": 40956,
+            "created_at_unix": 1795527966,
+            "completed_at_unix": 1795527976,
+            "duration_seconds": 10,
+            "receipt_sha256": "2c8a5a79aee92d588fd0b136fc556051ada1e42aeb408fc11085bd890b5fea6e",
+            "response_sha256": "762e2b9602e542b5906eb2fad4dcd311a10fb059e741f0a254177109677c52d4"
+          },
+          {
+            "unit": "rate",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 24649,
+            "cached_input_tokens": 0,
+            "output_tokens": 3219,
+            "total_tokens": 27868,
+            "created_at_unix": 1795527966,
+            "completed_at_unix": 1795527979,
+            "duration_seconds": 13,
+            "receipt_sha256": "9b08dcb9529b2762c9d2a496f1cb671d6a5f2386e63d8a3a58a936c8e485b265",
+            "response_sha256": "f1b61d07a7630154b107ae9bf641ac0f2df7f77c28de8702d3b6d9b986be44ff"
+          },
+          {
+            "unit": "datapath",
+            "stage": "compatibility",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 79925,
+            "cached_input_tokens": 74752,
+            "output_tokens": 2210,
+            "total_tokens": 82135,
+            "created_at_unix": 1795527969,
+            "completed_at_unix": 1795527976,
+            "duration_seconds": 7,
+            "receipt_sha256": "9ff319bcd5d476dc04164fbc26a9fd44000b52eeb2d3e545f31e49cae5138aef",
+            "response_sha256": "f37ee94e51a47d6f3b2a148cc77d1c815188e3fa50160c92168eb6c4a7d1fdd1"
+          },
+          {
+            "unit": "frame_wiring",
+            "stage": "repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 57521,
+            "cached_input_tokens": 50176,
+            "output_tokens": 4691,
+            "total_tokens": 62212,
+            "created_at_unix": 1795527969,
+            "completed_at_unix": 1795527989,
+            "duration_seconds": 20,
+            "receipt_sha256": "07f48030a366810030fcb37f162ddc38e87e12f442831e74db2984f637f03573",
+            "response_sha256": "b43108aff9c821a3fcc38d68b6e4e2fe84c1148b015ac30e9d61910a9c8f6765"
+          },
+          {
+            "unit": "scheduler",
+            "stage": "compatibility",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 52450,
+            "cached_input_tokens": 47488,
+            "output_tokens": 2778,
+            "total_tokens": 55228,
+            "created_at_unix": 1795527976,
+            "completed_at_unix": 1795527985,
+            "duration_seconds": 9,
+            "receipt_sha256": "6f2ab36d05c5a859d3f06bf2da91d9932214935ee946de60916bd609b94d4093",
+            "response_sha256": "a6af64f488d2734a99a146dfdeb3d9d0c288d1b12df07801531793f6e672a376"
+          },
+          {
+            "unit": "frame_wiring",
+            "stage": "compatibility",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 58590,
+            "cached_input_tokens": 50176,
+            "output_tokens": 1885,
+            "total_tokens": 60475,
+            "created_at_unix": 1795527990,
+            "completed_at_unix": 1795527995,
+            "duration_seconds": 5,
+            "receipt_sha256": "3f5cf6d58b6744111b63ab5c69d94addccf4d8790c86bfbe61064ffade8fa254",
+            "response_sha256": "f61ba219c360169440b1dedd30c22efa7226700f92591dcf4e8a94f353ed9db1"
+          },
+          {
+            "unit": "slice_wiring",
+            "stage": "compatibility",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 87261,
+            "cached_input_tokens": 75904,
+            "output_tokens": 3478,
+            "total_tokens": 90739,
+            "created_at_unix": 1795527992,
+            "completed_at_unix": 1795528006,
+            "duration_seconds": 14,
+            "receipt_sha256": "560ec8915cd12e5fe42c512fe4e48259a7d9a127bac23c33b913aeb50bd9c17e",
+            "response_sha256": "4af6a7dd305842927b706a8d6dac4648fe85da54a92e180247e7834b4cf635ec"
+          },
+          {
+            "unit": "frame_output",
+            "stage": "focused",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 60799,
+            "cached_input_tokens": 54400,
+            "output_tokens": 3300,
+            "total_tokens": 64099,
+            "created_at_unix": 1795527999,
+            "completed_at_unix": 1795528008,
+            "duration_seconds": 9,
+            "receipt_sha256": "df19d8d7f93239889f93a6ae91f7d6e8a49932a149ff2d55f7a34b41153df65d",
+            "response_sha256": "9e929c7935ebd59357c583db148b338797c55cd0f57c252009339479562d9dc7"
+          },
+          {
+            "unit": "line",
+            "stage": "focused",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 52269,
+            "cached_input_tokens": 47872,
+            "output_tokens": 2385,
+            "total_tokens": 54654,
+            "created_at_unix": 1795527999,
+            "completed_at_unix": 1795528006,
+            "duration_seconds": 7,
+            "receipt_sha256": "72d4762c4bea1ee20bccc8ca08779120deb21bb4f567c10d373df8fdaea8662e",
+            "response_sha256": "16d46dff0d99dd43c92ca0441f72f13260998bf8f8bd8a7077f9675e22342a94"
+          },
+          {
+            "unit": "output",
+            "stage": "focused",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 22467,
+            "cached_input_tokens": 19328,
+            "output_tokens": 1928,
+            "total_tokens": 24395,
+            "created_at_unix": 1795527999,
+            "completed_at_unix": 1795528007,
+            "duration_seconds": 8,
+            "receipt_sha256": "e0b1fb3b638f84bbd7396be897127932fea1f7d76e7c2e866b90942c606dcbbd",
+            "response_sha256": "f6f29404e73a546cca8d7bc5deff90c78bf9652e56899b7500e7c9c7db233a60"
+          },
+          {
+            "unit": "pqr",
+            "stage": "focused",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 27229,
+            "cached_input_tokens": 22656,
+            "output_tokens": 2990,
+            "total_tokens": 30219,
+            "created_at_unix": 1795527999,
+            "completed_at_unix": 1795528008,
+            "duration_seconds": 9,
+            "receipt_sha256": "0f8ce1cbbd1b33ae64f69d49c1ac81c9c1675b1a3c14eee803ffebdd6be335f4",
+            "response_sha256": "798911f7d32094f9a32c627ae950790718f26cc49a75179e8f0b15df8061ca4f"
+          },
+          {
+            "unit": "entropy",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 33643,
+            "cached_input_tokens": 0,
+            "output_tokens": 4197,
+            "total_tokens": 37840,
+            "created_at_unix": 1795528005,
+            "completed_at_unix": 1795528021,
+            "duration_seconds": 16,
+            "receipt_sha256": "6c22044138b6047d5fa4ef30ac43cc3d00781f845433cd6337f2caefb8a60e8c",
+            "response_sha256": "a8f5ad5285ebd674fe6a54f70f8d4ec1c37d33cd14c349ef8717a808ac879c4b"
+          },
+          {
+            "unit": "ich",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 27504,
+            "cached_input_tokens": 0,
+            "output_tokens": 3440,
+            "total_tokens": 30944,
+            "created_at_unix": 1795528005,
+            "completed_at_unix": 1795528014,
+            "duration_seconds": 9,
+            "receipt_sha256": "2f1c80c03851a543d1b07d5f3efc9cf7d7b98ba043d0178375448a635f85e057",
+            "response_sha256": "a9f3547df667b7a38afd751bf25448699a527cb3d37d76f7c9442641160a9ef1"
+          },
+          {
+            "unit": "scheduler",
+            "stage": "focused",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 51748,
+            "cached_input_tokens": 47488,
+            "output_tokens": 2321,
+            "total_tokens": 54069,
+            "created_at_unix": 1795528008,
+            "completed_at_unix": 1795528018,
+            "duration_seconds": 10,
+            "receipt_sha256": "1c6d83f6c45ab943814f9a0ddea64c68623991c7a6a1636bc6cad2e467494284",
+            "response_sha256": "daccad6fa718b6f89ecd6342720e5ba58353e30f0c96328bc5896d5558455601"
+          },
+          {
+            "unit": "output",
+            "stage": "diagnosed",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 22567,
+            "cached_input_tokens": 18816,
+            "output_tokens": 1944,
+            "total_tokens": 24511,
+            "created_at_unix": 1795528038,
+            "completed_at_unix": 1795528044,
+            "duration_seconds": 6,
+            "receipt_sha256": "9027ad4300acbca84877d7ebc0d352037b2c7cf4055ccef53e1db78b5459ef92",
+            "response_sha256": "548c3785e91abd84bd5dc18b6a1a5f3da1223fea638394fe6ba178b1ef922184"
+          },
+          {
+            "unit": "frame_output",
+            "stage": "diagnosed",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 60853,
+            "cached_input_tokens": 54400,
+            "output_tokens": 3306,
+            "total_tokens": 64159,
+            "created_at_unix": 1795528039,
+            "completed_at_unix": 1795528048,
+            "duration_seconds": 9,
+            "receipt_sha256": "81ca7edf22bf430ea8983e9973f1ce95fc06bd6b03f039e3c2dfcc281b8ae146",
+            "response_sha256": "fdb38c7ce9c918cbf9059dfe1d400a124ca922018b290f37b5819c673b93742d"
+          },
+          {
+            "unit": "pqr",
+            "stage": "diagnosed",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 27368,
+            "cached_input_tokens": 22656,
+            "output_tokens": 2380,
+            "total_tokens": 29748,
+            "created_at_unix": 1795528039,
+            "completed_at_unix": 1795528049,
+            "duration_seconds": 10,
+            "receipt_sha256": "783067a8a008f69576909a22e92ca0ee3829c67e98df5f844f501175a89fb4c8",
+            "response_sha256": "49536f22a8fe149f42daf07a6103dc90b64c94194fde1a9455370dc90d7f9b64"
+          },
+          {
+            "unit": "pixels",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 20690,
+            "cached_input_tokens": 0,
+            "output_tokens": 1164,
+            "total_tokens": 21854,
+            "created_at_unix": 1795528064,
+            "completed_at_unix": 1795528069,
+            "duration_seconds": 5,
+            "receipt_sha256": "4d855df106abcb613ff65e3193978872a8e8de684da2901a95eed5a9399a7a1b",
+            "response_sha256": "125a565ee5cbb27300ae05f471394972ae47fb83c24b781bd17c076c191cbea4"
+          },
+          {
+            "unit": "band",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 12561,
+            "cached_input_tokens": 0,
+            "output_tokens": 1102,
+            "total_tokens": 13663,
+            "created_at_unix": 1795528065,
+            "completed_at_unix": 1795528068,
+            "duration_seconds": 3,
+            "receipt_sha256": "715b2befc4428403ffed95db140b92dd127965c7db2966cff96981fac93be8e5",
+            "response_sha256": "5d9c077aa8ad5bce87b43eda692d8e81f915ce2190c4beb5c0abb9ebcf42c3cd"
+          },
+          {
+            "unit": "cfg",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 31905,
+            "cached_input_tokens": 0,
+            "output_tokens": 1880,
+            "total_tokens": 33785,
+            "created_at_unix": 1795528065,
+            "completed_at_unix": 1795528072,
+            "duration_seconds": 7,
+            "receipt_sha256": "49fab9b5da21584c05d5e0b47ddd1786ba7285f7c936416bc2502bec12d1e926",
+            "response_sha256": "c8d2c9688fee4415485ca8ae71ab04af664396506b00662b2e5eb48621e6865e"
+          },
+          {
+            "unit": "frame_output",
+            "stage": "read-edge",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 59826,
+            "cached_input_tokens": 54400,
+            "output_tokens": 3199,
+            "total_tokens": 63025,
+            "created_at_unix": 1795528082,
+            "completed_at_unix": 1795528090,
+            "duration_seconds": 8,
+            "receipt_sha256": "b862d478332f1a7a099146d8177b5ef5955486a5ec59aaa7522601adadf7d8e3",
+            "response_sha256": "60ca129fce5c9ee513b429bda2e4a3d146de784fd873019e5d782675873282d3"
+          },
+          {
+            "unit": "slice_wiring",
+            "stage": "ast-binding-refactor",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 82362,
+            "cached_input_tokens": 75904,
+            "output_tokens": 3543,
+            "total_tokens": 85905,
+            "created_at_unix": 1795528082,
+            "completed_at_unix": 1795528091,
+            "duration_seconds": 9,
+            "receipt_sha256": "38bd9c5acc34bb10905a6d39075615ef54ea3a672b13a7ef27c81119ba4cea7f",
+            "response_sha256": "f33e36e6f5f6ceedf9df454dff90fcf2e3b76bf4db80f1c37c3bf05039e6c82a"
+          },
+          {
+            "unit": "cfg",
+            "stage": "c11-repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 34074,
+            "cached_input_tokens": 31872,
+            "output_tokens": 1623,
+            "total_tokens": 35697,
+            "created_at_unix": 1795528094,
+            "completed_at_unix": 1795528101,
+            "duration_seconds": 7,
+            "receipt_sha256": "0e68090930382dfda463895bca5b4a691949921a23f07b279b4e9c3c0c0a9eb6",
+            "response_sha256": "ecde21784dfc9bbb687b64bf93ba4126a58d9309c2e69ff7b423c187cdafaa1c"
+          },
+          {
+            "unit": "bp",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 16209,
+            "cached_input_tokens": 0,
+            "output_tokens": 1652,
+            "total_tokens": 17861,
+            "created_at_unix": 1795528095,
+            "completed_at_unix": 1795528100,
+            "duration_seconds": 5,
+            "receipt_sha256": "18e69717f87beef5c9fb817c85ebf29dfd495235dbcfc0cb2ca7f7893b377ea2",
+            "response_sha256": "333ca536a47a7f7cbdd1ee8d1fff03f18ebd9641eea1ed1dae8da810b8bef547"
+          },
+          {
+            "unit": "line",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 50453,
+            "cached_input_tokens": 0,
+            "output_tokens": 3495,
+            "total_tokens": 53948,
+            "created_at_unix": 1795528120,
+            "completed_at_unix": 1795528137,
+            "duration_seconds": 17,
+            "receipt_sha256": "a1c4bb51f78ef9e8ef56555756af51fb082c3f723e85b0323603507692ee8bb9",
+            "response_sha256": "0d882e8895606aba7fbb127c1abc9936feaed036a81bc03822e672cc26031e06"
+          },
+          {
+            "unit": "output",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 20297,
+            "cached_input_tokens": 0,
+            "output_tokens": 2052,
+            "total_tokens": 22349,
+            "created_at_unix": 1795528120,
+            "completed_at_unix": 1795528126,
+            "duration_seconds": 6,
+            "receipt_sha256": "5a741543233b66732e20ca278787147e28fc1922e024a6aaad508a2689a02b49",
+            "response_sha256": "d6998f4d0a57d6d6834bb203079ef073b1119dc276952004e0ac42d11985d329"
+          },
+          {
+            "unit": "scheduler",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 49960,
+            "cached_input_tokens": 0,
+            "output_tokens": 2630,
+            "total_tokens": 52590,
+            "created_at_unix": 1795528121,
+            "completed_at_unix": 1795528128,
+            "duration_seconds": 7,
+            "receipt_sha256": "a4a12dfe335f0b2e08ddcb378002d4bc87157d83eb089c1866e13a98f5cc45a6",
+            "response_sha256": "1f68417bb09e7802ecfad5fb34bb8dda04f8d9c5c386e3825039668a411ad23a"
+          },
+          {
+            "unit": "line",
+            "stage": "c11-repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 53690,
+            "cached_input_tokens": 50432,
+            "output_tokens": 2700,
+            "total_tokens": 56390,
+            "created_at_unix": 1795528138,
+            "completed_at_unix": 1795528145,
+            "duration_seconds": 7,
+            "receipt_sha256": "53ad0639b8edeb53430cd236fb8584844f6fc685360cdabeea9f8cf3d89af582",
+            "response_sha256": "6280259103a8f758e988d8b233fa6b28bcd229cb97dc9feadb094a3da5160f8b"
+          },
+          {
+            "unit": "datapath",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 77104,
+            "cached_input_tokens": 0,
+            "output_tokens": 6464,
+            "total_tokens": 83568,
+            "created_at_unix": 1795528139,
+            "completed_at_unix": 1795528157,
+            "duration_seconds": 18,
+            "receipt_sha256": "7c387973989caceef98d9e83949dc1b0c96ed9e13d0b10551e590d591b8af7d4",
+            "response_sha256": "47b53c11b3606309b6044dc6f32cbdd8fa53fa7e58b4c79eeedef32e357c1f31"
+          },
+          {
+            "unit": "frame_output",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 57747,
+            "cached_input_tokens": 0,
+            "output_tokens": 3859,
+            "total_tokens": 61606,
+            "created_at_unix": 1795528139,
+            "completed_at_unix": 1795528149,
+            "duration_seconds": 10,
+            "receipt_sha256": "87257b02f8c7618d20bf12b0913f2363800bd605845bfedb56b98f413de765d8",
+            "response_sha256": "8738d1d9034ed073431bfbee20d3e5433d3527f66ea24086b6582831d1e0fc5e"
+          },
+          {
+            "unit": "mux",
+            "stage": "c11",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 45479,
+            "cached_input_tokens": 0,
+            "output_tokens": 3751,
+            "total_tokens": 49230,
+            "created_at_unix": 1795528139,
+            "completed_at_unix": 1795528149,
+            "duration_seconds": 10,
+            "receipt_sha256": "4668e57d216ef36630c81b8303b328f41643b4ab6c474ce48c622cdfd8d00a43",
+            "response_sha256": "a75fe5801228dbd97b4b0bf63db3bf00aa58657fcaa97dceb39c37182623e797"
+          },
+          {
+            "unit": "frame_output",
+            "stage": "c11-repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 61671,
+            "cached_input_tokens": 57728,
+            "output_tokens": 3830,
+            "total_tokens": 65501,
+            "created_at_unix": 1795528150,
+            "completed_at_unix": 1795528161,
+            "duration_seconds": 11,
+            "receipt_sha256": "3f6d16cbd7982ac3a095a266e150a69a8e8026723bc0f9a5a90b34c38aaf829a",
+            "response_sha256": "a9e734f382067feec2b6c567072f9128f82e3bffe6f705c1934567cb80ada9f4"
+          },
+          {
+            "unit": "mux",
+            "stage": "c11-repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 49999,
+            "cached_input_tokens": 45440,
+            "output_tokens": 3175,
+            "total_tokens": 53174,
+            "created_at_unix": 1795528150,
+            "completed_at_unix": 1795528162,
+            "duration_seconds": 12,
+            "receipt_sha256": "a1619905319c9a0b8d93a9ae8a0fb78cb11af1d45786c945af09760b3e13fc69",
+            "response_sha256": "003b1bcca50315fc2a46272434ebc73813549696eedd782f13db0944c205692d"
+          },
+          {
+            "unit": "datapath",
+            "stage": "c11-repair",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 84152,
+            "cached_input_tokens": 77056,
+            "output_tokens": 7242,
+            "total_tokens": 91394,
+            "created_at_unix": 1795528158,
+            "completed_at_unix": 1795528176,
+            "duration_seconds": 18,
+            "receipt_sha256": "fa0bb564cd5a556c14fa5ff3549a32e8a051f5e0206c1eb78575fb04ba7ed894",
+            "response_sha256": "0ec3049f8224de48202807e27b4755e73e1f0e60fbd0eed6d867991738d44b4d"
+          },
+          {
+            "unit": "datapath",
+            "stage": "c11-diagnosed",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 84263,
+            "cached_input_tokens": 0,
+            "output_tokens": 6154,
+            "total_tokens": 90417,
+            "created_at_unix": 1795528173,
+            "completed_at_unix": 1795528196,
+            "duration_seconds": 23,
+            "receipt_sha256": "5935c01ae4a7c9d64bf0d8466fcd5e6c74a8e0e17d7c71323265e09b00a45659",
+            "response_sha256": "8347007206df357ad8f10d4938dbc3d940b8a7ec85fa87b420f04cbe83c652f1"
+          },
+          {
+            "unit": "frame_output",
+            "stage": "c11-diagnosed",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 62457,
+            "cached_input_tokens": 0,
+            "output_tokens": 3931,
+            "total_tokens": 66388,
+            "created_at_unix": 1795528173,
+            "completed_at_unix": 1795528184,
+            "duration_seconds": 11,
+            "receipt_sha256": "9b9e3f59625606ccc71f48324ce05db9e074c19613a715eedef7ca7a1e617c20",
+            "response_sha256": "1136f64d3665dec9d0578519dac3b16ee48fc6f9dd1660ab54e32b72db7fb626"
+          },
+          {
+            "unit": "line",
+            "stage": "c11-diagnosed",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 53145,
+            "cached_input_tokens": 0,
+            "output_tokens": 2777,
+            "total_tokens": 55922,
+            "created_at_unix": 1795528173,
+            "completed_at_unix": 1795528184,
+            "duration_seconds": 11,
+            "receipt_sha256": "ae3d4e8a69ea2c29dc3b4c35f2b9a7aecbfa4dfc7ac28b592250cfe7992161b9",
+            "response_sha256": "ce1796106d0a0942661aa54669ec3cbc46c8914a7c81fd6ca30b062ec5c05738"
+          },
+          {
+            "unit": "output",
+            "stage": "c11-diagnosed",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 23795,
+            "cached_input_tokens": 0,
+            "output_tokens": 1891,
+            "total_tokens": 25686,
+            "created_at_unix": 1795528173,
+            "completed_at_unix": 1795528180,
+            "duration_seconds": 7,
+            "receipt_sha256": "2f4127ace2c43afc8d06953c8395057fbf42ae2cc0a6d8f5783131a17a4e84eb",
+            "response_sha256": "fd3494aba4d20235d50cb88584b127f7eb15290e891ef02e71cb0b21ee709ee6"
+          },
+          {
+            "unit": "pps",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 30392,
+            "cached_input_tokens": 0,
+            "output_tokens": 2360,
+            "total_tokens": 32752,
+            "created_at_unix": 1795528183,
+            "completed_at_unix": 1795528193,
+            "duration_seconds": 10,
+            "receipt_sha256": "20cde893c81bc98495a00885eaaad6707546f1e9cf4e798f8220f8827060aaf5",
+            "response_sha256": "bdd9e63ba3be6db7476c8fde4f942dfd0c5d19f557c835e5c61b087c04510171"
+          },
+          {
+            "unit": "datapath",
+            "stage": "c11-port",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 10638,
+            "cached_input_tokens": 0,
+            "output_tokens": 2344,
+            "total_tokens": 12982,
+            "created_at_unix": 1795528221,
+            "completed_at_unix": 1795528227,
+            "duration_seconds": 6,
+            "receipt_sha256": "98ad9f642e490391ee5c48eb5507bc403094ae5437a3410daae3523a44abe8ec",
+            "response_sha256": "b7a0cc42619e1419f35329f93566e472665dcc7990acf215338446f900adc329"
+          },
+          {
+            "unit": "line",
+            "stage": "c11-bounds",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 3260,
+            "cached_input_tokens": 0,
+            "output_tokens": 622,
+            "total_tokens": 3882,
+            "created_at_unix": 1795528318,
+            "completed_at_unix": 1795528320,
+            "duration_seconds": 2,
+            "receipt_sha256": "38d86db34d2e2842d9ce03d67b1aed2267e4cf769e3c94e25629689d477f979e",
+            "response_sha256": "c7f893b4643f43888d2e2319243543a3d5269598c19a14adf236ce733524f98c"
+          }
+        ]
+      },
+      "slice_controller": {
+        "calls": 1,
+        "input_tokens": 4609,
+        "cached_input_tokens": 0,
+        "output_tokens": 950,
+        "total_tokens": 5559,
+        "duration_sum_seconds": 2,
+        "duration_median_seconds": 2,
+        "duration_min_seconds": 2,
+        "duration_max_seconds": 2,
+        "first_created_at_cst": "2026-11-24T21:37:05+08:00",
+        "last_completed_at_cst": "2026-11-24T21:37:07+08:00",
+        "request_window_seconds": 2,
+        "records": [
+          {
+            "unit": "controller",
+            "stage": "generate",
+            "model": "deepseek-flash",
+            "http_status": 200,
+            "input_tokens": 4609,
+            "cached_input_tokens": 0,
+            "output_tokens": 950,
+            "total_tokens": 5559,
+            "created_at_unix": 1795527425,
+            "completed_at_unix": 1795527427,
+            "duration_seconds": 2,
+            "receipt_sha256": "8aaf76c507f2a2ac1b44cce2dc575687ea2cb2ada0d04132f1a8877b593de59a",
+            "response_sha256": "aea1716ce7b2869abc11172c638d50a9bac6b835da6589174b9696a76949f723"
+          }
+        ]
+      }
+    }
+  },
+  "functional_coverage": {
+    "base": {
+      "format_by_depth": {
+        "planned": 9,
+        "observed": 9
+      },
+      "format_by_sink": {
+        "planned": 15,
+        "observed": 15
+      },
+      "completed_backpressure_length": {
+        "planned": 9,
+        "observed": 9
+      },
+      "last_word_valid_bytes": {
+        "planned": 4,
+        "observed": 4
+      },
+      "output": {
+        "planned": 5,
+        "observed": 5
+      }
+    },
+    "extra_combinations": {
+      "cross_format_sink_wait": {
+        "planned": 45,
+        "observed": 45
+      },
+      "cross_format_tail": {
+        "planned": 20,
+        "observed": 20
+      }
+    }
+  },
+  "rtl_code_coverage": {
+    "line": {
+      "total": 238,
+      "frame_hit": 226,
+      "including_unit_hit": 226
+    },
+    "branch": {
+      "total": 588,
+      "frame_hit": 551,
+      "including_unit_hit": 554
+    },
+    "expr": {
+      "total": 879,
+      "frame_hit": 748,
+      "including_unit_hit": 757
+    },
+    "source_line": {
+      "total": 231,
+      "frame_hit": 219,
+      "including_unit_hit": 219
+    }
+  },
+  "pps_example": {
+    "stall_cycles": 40,
+    "pps_comparison": {
+      "compared": 128,
+      "differences": 0,
+      "first": null
+    },
+    "period": 17,
+    "blocked": 4
+  },
+  "parallel": {
+    "complete_cases": 12,
+    "complete_measurements": {
+      "1": {
+        "elapsed_s": [
+          75.083,
+          74.639,
+          73.905
+        ],
+        "median_s": 74.639,
+        "speedup_ratio": 1.0,
+        "median_simulator_cpu_s": 61.879,
+        "peak_RTL": [
+          1,
+          1,
+          1
+        ],
+        "peak_simulators": [
+          1,
+          1,
+          1
+        ]
+      },
+      "2": {
+        "elapsed_s": [
+          43.975,
+          43.531,
+          43.293
+        ],
+        "median_s": 43.531,
+        "speedup_ratio": 1.715,
+        "median_simulator_cpu_s": 63.09,
+        "peak_RTL": [
+          2,
+          2,
+          2
+        ],
+        "peak_simulators": [
+          2,
+          2,
+          2
+        ]
+      },
+      "4": {
+        "elapsed_s": [
+          30.384,
+          31.201,
+          30.753
+        ],
+        "median_s": 30.753,
+        "speedup_ratio": 2.427,
+        "median_simulator_cpu_s": 65.781,
+        "peak_RTL": [
+          4,
+          4,
+          4
+        ],
+        "peak_simulators": [
+          4,
+          4,
+          4
+        ]
+      },
+      "6": {
+        "elapsed_s": [
+          28.765,
+          28.921,
+          29.187
+        ],
+        "median_s": 28.921,
+        "speedup_ratio": 2.581,
+        "median_simulator_cpu_s": 73.23,
+        "peak_RTL": [
+          6,
+          6,
+          6
+        ],
+        "peak_simulators": [
+          6,
+          6,
+          6
+        ]
+      },
+      "8": {
+        "elapsed_s": [
+          27.872,
+          28.281,
+          28.134
+        ],
+        "median_s": 28.134,
+        "speedup_ratio": 2.653,
+        "median_simulator_cpu_s": 80.362,
+        "peak_RTL": [
+          8,
+          8,
+          8
+        ],
+        "peak_simulators": [
+          8,
+          8,
+          8
+        ]
+      },
+      "12": {
+        "elapsed_s": [
+          24.922,
+          24.87,
+          25.156
+        ],
+        "median_s": 24.922,
+        "speedup_ratio": 2.995,
+        "median_simulator_cpu_s": 84.994,
+        "peak_RTL": [
+          11,
+          12,
+          11
+        ],
+        "peak_simulators": [
+          12,
+          12,
+          12
+        ]
+      }
+    },
+    "rtl_only_cases": 8,
+    "rtl_only_seconds": {
+      "1": 23.2767,
+      "2": 12.2178,
+      "4": 7.5421
+    }
+  },
+  "source_sha256": {
+    "dsc-ck-campaign-20261206/ledger.csv": "462e2fd3e466c0f01cd17fe429f591897453ac36b26e16dcbfe4dcdf13d1dc44",
+    "dsc-ck-campaign-20261206/verification.json": "b7ef69c1f6fef212a374c3be3bde6ab10ea8134a8b311528de91ea263a750ace",
+    "dsc-dsh-rewrite-v2-20261206/holdout-v2-r2/registration.json": "ce7cf601662c4c89f15f746278b0d6e7cbca943a18270e39269580513a263bbb",
+    "dsc-dsh-rewrite-v2-20261206/holdout-v2-r2/summary.json": "c0508a0fa44584837632b84ad50477666c2e17d2bc5495443c898a4e279800af",
+    "dsc-dsh-rewrite-v2-20261206/verification.json": "aadf338c74a5415c9e75c6c63d97a2ca1458ee2519c4b956788b008d7c50457f"
+  }
+}

@@ -1,0 +1,2095 @@
+{
+  "module": "dsce_pixel_frontend",
+  "profile": "frontend_chronon_v1",
+  "interface": {
+    "module": "dsce_pixel_frontend",
+    "ports": [
+      {
+        "name": "cfg",
+        "direction": "input",
+        "width": 3392,
+        "type": "cfg_t"
+      },
+      {
+        "name": "pixels",
+        "direction": "input",
+        "width": 64,
+        "type": ""
+      },
+      {
+        "name": "samples",
+        "direction": "output",
+        "width": 128,
+        "type": ""
+      }
+    ],
+    "sources": [
+      {
+        "path": "<WORKSPACE>/inputs/dsc_full/rtl/dsce_types_pkg.sv",
+        "sha256": "063aeead7048f9fed2ee97442241de7be44e5a6d9d087f122e30aa15e6481ca1"
+      },
+      {
+        "path": "<WORKSPACE>/inputs/dsc_full/rtl/dsce_math_pkg.sv",
+        "sha256": "118958df78fceefbb88774fd81063b3e800fd949188a3f39c15a591ec4b042fa"
+      },
+      {
+        "path": "<WORKSPACE>/inputs/dsc_full/rtl/dsce_pixel_frontend.sv",
+        "sha256": "0873924d495c77f40f4456bfac850979ea5bfd453c13d0b907cca63f325f3e01"
+      }
+    ],
+    "method": "pinned Verilator 5.052 elaborated JSON AST; declaration names and packed widths",
+    "ast_sha256": "573005f80f70fe6792882d5e1cfc22da12d4abb8092fbc4a01348a293a1f3656"
+  },
+  "rules": [
+    {
+      "ck": "MAX-PIXEL",
+      "bin": "max_pixel",
+      "when": "cv == 0 and r == 65535 and g == 65535 and b == 65535 and p3 == 65535",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:ZERO-EXTEND:MAX-PIXEL"
+    },
+    {
+      "ck": "MIN-PIXEL",
+      "bin": "min_pixel",
+      "when": "cv == 0 and r+g+b+p3 == 0",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:ZERO-EXTEND:MIN-PIXEL"
+    },
+    {
+      "ck": "MIXED-PIXEL",
+      "bin": "mixed_pixel",
+      "when": "cv == 0 and r == 1 and g == 255 and b == 32768 and p3 == 43981",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:ZERO-EXTEND:MIXED-PIXEL"
+    },
+    {
+      "ck": "ONE-HOT-LANE",
+      "bin": "one_hot_lane0",
+      "when": "cv == 0 and r > 0 and g == 0 and b == 0 and p3 == 0",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE-ALIGNMENT:ONE-HOT-LANE"
+    },
+    {
+      "ck": "ONE-HOT-LANE",
+      "bin": "one_hot_lane1",
+      "when": "cv == 0 and r == 0 and g > 0 and b == 0 and p3 == 0",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE-ALIGNMENT:ONE-HOT-LANE"
+    },
+    {
+      "ck": "ONE-HOT-LANE",
+      "bin": "one_hot_lane2",
+      "when": "cv == 0 and r == 0 and g == 0 and b > 0 and p3 == 0",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE-ALIGNMENT:ONE-HOT-LANE"
+    },
+    {
+      "ck": "ONE-HOT-LANE",
+      "bin": "one_hot_lane3",
+      "when": "cv == 0 and r == 0 and g == 0 and b == 0 and p3 > 0",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE-ALIGNMENT:ONE-HOT-LANE"
+    },
+    {
+      "ck": "LANE-ORDER",
+      "bin": "lane_order",
+      "when": "cv == 0 and r < g and g < b and b < p3",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE-ALIGNMENT:LANE-ORDER"
+    },
+    {
+      "ck": "LANE3-CONVERT-ON",
+      "bin": "lane3_convert_on",
+      "when": "cv != 0 and p3 == 37",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE3-PASSTHROUGH:LANE3-CONVERT-ON"
+    },
+    {
+      "ck": "LANE3-BPC-SWEEP",
+      "bin": "lane3_bpc_8",
+      "when": "cv != 0 and p3 == 37 and bpc == 8",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE3-PASSTHROUGH:LANE3-BPC-SWEEP"
+    },
+    {
+      "ck": "LANE3-BPC-SWEEP",
+      "bin": "lane3_bpc_10",
+      "when": "cv != 0 and p3 == 37 and bpc == 10",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE3-PASSTHROUGH:LANE3-BPC-SWEEP"
+    },
+    {
+      "ck": "LANE3-BPC-SWEEP",
+      "bin": "lane3_bpc_12",
+      "when": "cv != 0 and p3 == 37 and bpc == 12",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE3-PASSTHROUGH:LANE3-BPC-SWEEP"
+    },
+    {
+      "ck": "LANE3-BPC-SWEEP",
+      "bin": "lane3_bpc_14",
+      "when": "cv != 0 and p3 == 37 and bpc == 14",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE3-PASSTHROUGH:LANE3-BPC-SWEEP"
+    },
+    {
+      "ck": "LANE3-BPC-SWEEP",
+      "bin": "lane3_bpc_16",
+      "when": "cv != 0 and p3 == 37 and bpc == 16",
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE3-PASSTHROUGH:LANE3-BPC-SWEEP"
+    },
+    {
+      "ck": "CO-POSITIVE",
+      "bin": "co_positive",
+      "when": "cv != 0 and co > 0",
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CO-DIFFERENCE:CO-POSITIVE"
+    },
+    {
+      "ck": "CO-NEGATIVE",
+      "bin": "co_negative",
+      "when": "cv != 0 and co < 0",
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CO-DIFFERENCE:CO-NEGATIVE"
+    },
+    {
+      "ck": "CO-ZERO",
+      "bin": "co_zero",
+      "when": "cv != 0 and co == 0",
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CO-DIFFERENCE:CO-ZERO"
+    },
+    {
+      "ck": "MIDPOINT-EVEN",
+      "bin": "midpoint_even",
+      "when": "cv != 0 and midpoint_even == 1",
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CG-DIFFERENCE:MIDPOINT-EVEN"
+    },
+    {
+      "ck": "MIDPOINT-ODD",
+      "bin": "midpoint_odd",
+      "when": "cv != 0 and midpoint_even == 0",
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CG-DIFFERENCE:MIDPOINT-ODD"
+    },
+    {
+      "ck": "CG-NEGATIVE",
+      "bin": "cg_negative",
+      "when": "cv != 0 and cg < 0",
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CG-DIFFERENCE:CG-NEGATIVE"
+    },
+    {
+      "ck": "LUMA-AVERAGE",
+      "bin": "luma_average",
+      "when": "cv != 0 and r == 100 and g == 200 and b == 50",
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-AVERAGE"
+    },
+    {
+      "ck": "LUMA-ROUND-DOWN",
+      "bin": "luma_round_down",
+      "when": "cv != 0 and cg > 0 and cg_odd == 1",
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-ROUND-DOWN"
+    },
+    {
+      "ck": "LUMA-EXTREMES",
+      "bin": "luma_zero",
+      "when": "cv != 0 and bpc == 16 and r+g+b == 0",
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-EXTREMES"
+    },
+    {
+      "ck": "LUMA-EXTREMES",
+      "bin": "luma_max",
+      "when": "cv != 0 and bpc == 16 and r == 65535 and g == 65535 and b == 65535",
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-EXTREMES"
+    },
+    {
+      "ck": "BPC16-UPPER-SAT",
+      "bin": "bpc16_upper_sat",
+      "when": "cv != 0 and bpc == 16 and r == 65535 and b == 0",
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC16-CHROMA:BPC16-UPPER-SAT"
+    },
+    {
+      "ck": "BPC16-LOWER-BOUND",
+      "bin": "bpc16_lower_bound",
+      "when": "cv != 0 and bpc == 16 and r == 0 and b == 65535",
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC16-CHROMA:BPC16-LOWER-BOUND"
+    },
+    {
+      "ck": "BPC16-ROUNDING",
+      "bin": "bpc16_rounding",
+      "when": "cv != 0 and bpc == 16 and co == -1",
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC16-CHROMA:BPC16-ROUNDING"
+    },
+    {
+      "ck": "BPC8-NOMINAL",
+      "bin": "bpc8_nominal",
+      "when": "cv != 0 and bpc == 8 and co == 50 and cg == 125",
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC-NON16-CHROMA:BPC8-NOMINAL"
+    },
+    {
+      "ck": "BPC8-NEGATIVE",
+      "bin": "bpc8_negative",
+      "when": "cv != 0 and bpc == 8 and co == -10 and cg == -5",
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC-NON16-CHROMA:BPC8-NEGATIVE"
+    },
+    {
+      "ck": "BIAS-16-EQUIV",
+      "bin": "bias_16_equiv",
+      "when": "cv != 0 and bpc == 16 and co != 0",
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-16-EQUIV"
+    },
+    {
+      "ck": "CONVERT-ZERO",
+      "bin": "convert_zero",
+      "when": "cv == 0",
+      "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:CONVERT-GATE:CONVERT-ZERO"
+    },
+    {
+      "ck": "CONVERT-ONE",
+      "bin": "convert_one",
+      "when": "cv == 1 and co != 0",
+      "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:CONVERT-GATE:CONVERT-ONE"
+    },
+    {
+      "ck": "CONVERT-NONONE",
+      "bin": "convert_nonone",
+      "when": "cv == 2 and co != 0",
+      "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:CONVERT-GATE:CONVERT-NONONE"
+    },
+    {
+      "ck": "BPC16-SELECT",
+      "bin": "bpc16_select",
+      "when": "cv != 0 and bpc == 16",
+      "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:BPC-SELECT:BPC16-SELECT"
+    },
+    {
+      "ck": "SHIFT-NEG-ODD",
+      "bin": "shift_neg_odd",
+      "when": "cv != 0 and co < 0 and co_odd == 1",
+      "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:ARITH-SHIFT:SHIFT-NEG-ODD"
+    },
+    {
+      "ck": "SHIFT-NEG-EVEN",
+      "bin": "shift_neg_even",
+      "when": "cv != 0 and co < 0 and co_odd == 0",
+      "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:ARITH-SHIFT:SHIFT-NEG-EVEN"
+    },
+    {
+      "ck": "SHIFT-POS-ODD",
+      "bin": "shift_pos_odd",
+      "when": "cv != 0 and co > 0 and co_odd == 1",
+      "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:ARITH-SHIFT:SHIFT-POS-ODD"
+    },
+    {
+      "ck": "POS-UNCHANGED",
+      "bin": "pos_unchanged",
+      "when": "cv != 0 and bpc != 16 and u > 0 and u < 65536",
+      "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:TWOS-COMPLEMENT:POS-UNCHANGED"
+    },
+    {
+      "ck": "LANE0-UNSIGNED-RANGE",
+      "bin": "lane0_unsigned_range",
+      "when": "cv != 0 and y >= 0 and y <= 65535",
+      "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:TWOS-COMPLEMENT:LANE0-UNSIGNED-RANGE"
+    },
+    {
+      "ck": "BPC-NON16-NO-SAT",
+      "bin": "bpc_non16_no_sat",
+      "when": "cv != 0 and bpc == 8 and co > 65279 and u == co+256",
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC-NON16-CHROMA:BPC-NON16-NO-SAT"
+    },
+    {
+      "ck": "BIAS-DOUBLE",
+      "bin": "bias_double_bpc8",
+      "when": "cv == 1 and bpc == 8 and r == 101 and g == 200 and b == 50 and p3 == 37",
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-DOUBLE"
+    },
+    {
+      "ck": "BIAS-DOUBLE",
+      "bin": "bias_double_bpc9",
+      "when": "cv == 1 and bpc == 9 and r == 101 and g == 200 and b == 50 and p3 == 37",
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-DOUBLE"
+    },
+    {
+      "ck": "BIAS-BOUNDARY",
+      "bin": "bias_boundary",
+      "when": "cv != 0 and bpc == 15 and co == 0 and u == 32768",
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-BOUNDARY"
+    },
+    {
+      "ck": "BPC15-SELECT",
+      "bin": "bpc15_select",
+      "when": "cv != 0 and bpc == 15 and co > 0 and u == co+32768",
+      "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:BPC-SELECT:BPC15-SELECT"
+    },
+    {
+      "ck": "NEG-CODED",
+      "bin": "neg_coded",
+      "when": "cv != 0 and bpc == 8 and co < -256 and u == co+256",
+      "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:TWOS-COMPLEMENT:NEG-CODED"
+    }
+  ],
+  "checkpoints": [
+    {
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:ZERO-EXTEND:MAX-PIXEL",
+      "module": "dsce_pixel_frontend",
+      "fg": "PASSTHROUGH",
+      "fc": "ZERO-EXTEND",
+      "ck": "MAX-PIXEL",
+      "source_tags": [
+        "FG-PASSTHROUGH",
+        "FC-ZERO-EXTEND",
+        "CK-MAX-PIXEL"
+      ],
+      "line": 61,
+      "statement": "Drive all four pixel lanes with 16'hFFFF and `cfg.convert_rgb = 0`; expect every sample lane to be 32'h0000FFFF with bits 31:16 equal to zero.",
+      "statement_sha256": "74720f5a653bf25b54b2ceb59dd8cb6b5882febb71560bba75d0f09242da51c5",
+      "function_point_context": "Each output lane `c` in the default path equals `{16'd0, pixels[c]}`, so the numeric value of `samples[c]` equals the unsigned value of `pixels[c]` and bits 31:16 are zero.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:ZERO-EXTEND:MIN-PIXEL",
+      "module": "dsce_pixel_frontend",
+      "fg": "PASSTHROUGH",
+      "fc": "ZERO-EXTEND",
+      "ck": "MIN-PIXEL",
+      "source_tags": [
+        "FG-PASSTHROUGH",
+        "FC-ZERO-EXTEND",
+        "CK-MIN-PIXEL"
+      ],
+      "line": 62,
+      "statement": "Drive all four pixel lanes with 16'h0000 and `cfg.convert_rgb = 0`; expect every sample lane to be 32'h00000000.",
+      "statement_sha256": "c74e5b87273f6b727c16cb532fdd447c505c18f87dc7ade40c84e847b59dbb41",
+      "function_point_context": "Each output lane `c` in the default path equals `{16'd0, pixels[c]}`, so the numeric value of `samples[c]` equals the unsigned value of `pixels[c]` and bits 31:16 are zero.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:ZERO-EXTEND:MIXED-PIXEL",
+      "module": "dsce_pixel_frontend",
+      "fg": "PASSTHROUGH",
+      "fc": "ZERO-EXTEND",
+      "ck": "MIXED-PIXEL",
+      "source_tags": [
+        "FG-PASSTHROUGH",
+        "FC-ZERO-EXTEND",
+        "CK-MIXED-PIXEL"
+      ],
+      "line": 63,
+      "statement": "Drive pixels 16'h0001, 16'h00FF, 16'h8000, 16'hABCD with `cfg.convert_rgb = 0`; expect samples 32'h00000001, 32'h000000FF, 32'h00008000, 32'h0000ABCD respectively.",
+      "statement_sha256": "30287dc72408bc8a1ac35f8f6bc985bf4e0846ec447bd2e02c56bf4371b81b00",
+      "function_point_context": "Each output lane `c` in the default path equals `{16'd0, pixels[c]}`, so the numeric value of `samples[c]` equals the unsigned value of `pixels[c]` and bits 31:16 are zero.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE-ALIGNMENT:ONE-HOT-LANE",
+      "module": "dsce_pixel_frontend",
+      "fg": "PASSTHROUGH",
+      "fc": "LANE-ALIGNMENT",
+      "ck": "ONE-HOT-LANE",
+      "source_tags": [
+        "FG-PASSTHROUGH",
+        "FC-LANE-ALIGNMENT",
+        "CK-ONE-HOT-LANE"
+      ],
+      "line": 72,
+      "statement": "Set exactly one pixel lane to a distinctive nonzero value and the others to zero with `cfg.convert_rgb = 0`; expect only the same-index sample lane to carry that value.",
+      "statement_sha256": "b5a9c18c4a584c90cd43bdc740ab0beff1483e50b0590bbabc68ea74bf4ca0ab",
+      "function_point_context": "Output lane index `c` is derived from input pixel lane index `c` in the default path, and transformed lanes 1 and 2 are derived from pixel lanes 0, 1, and 2; no lane rotation, packing, or serialization occurs.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE-ALIGNMENT:LANE-ORDER",
+      "module": "dsce_pixel_frontend",
+      "fg": "PASSTHROUGH",
+      "fc": "LANE-ALIGNMENT",
+      "ck": "LANE-ORDER",
+      "source_tags": [
+        "FG-PASSTHROUGH",
+        "FC-LANE-ALIGNMENT",
+        "CK-LANE-ORDER"
+      ],
+      "line": 73,
+      "statement": "Apply an ascending ramp across pixel lanes 0 through 3 with `cfg.convert_rgb = 0`; expect the same ascending order on sample lanes 0 through 3, confirming no reordering.",
+      "statement_sha256": "12b2b0d9ca873e0acbda6841b3c44a20703a4373a32cbc888c4bb9b839e36e48",
+      "function_point_context": "Output lane index `c` is derived from input pixel lane index `c` in the default path, and transformed lanes 1 and 2 are derived from pixel lanes 0, 1, and 2; no lane rotation, packing, or serialization occurs.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE3-PASSTHROUGH:LANE3-CONVERT-ON",
+      "module": "dsce_pixel_frontend",
+      "fg": "PASSTHROUGH",
+      "fc": "LANE3-PASSTHROUGH",
+      "ck": "LANE3-CONVERT-ON",
+      "source_tags": [
+        "FG-PASSTHROUGH",
+        "FC-LANE3-PASSTHROUGH",
+        "CK-LANE3-CONVERT-ON"
+      ],
+      "line": 82,
+      "statement": "With `cfg.convert_rgb` nonzero and a distinctive `pixels[3]`, expect `samples[3]` to equal the zero-extended `pixels[3]` while lanes 0 through 2 carry transform results.",
+      "statement_sha256": "f73bce049ee02ce1cb5fde0315e56b7e2d654885af6e9091b0b78559fe53a26e",
+      "function_point_context": "Lane 3 is never transformed: for every value of `cfg.convert_rgb` and `cfg.bits_per_component`, `samples[3]` equals `{16'd0, pixels[3]}`.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE3-PASSTHROUGH:LANE3-BPC-SWEEP",
+      "module": "dsce_pixel_frontend",
+      "fg": "PASSTHROUGH",
+      "fc": "LANE3-PASSTHROUGH",
+      "ck": "LANE3-BPC-SWEEP",
+      "source_tags": [
+        "FG-PASSTHROUGH",
+        "FC-LANE3-PASSTHROUGH",
+        "CK-LANE3-BPC-SWEEP"
+      ],
+      "line": 83,
+      "statement": "Sweep `cfg.bits_per_component` across supported values with `cfg.convert_rgb` nonzero and a fixed `pixels[3]`; expect `samples[3]` to remain the zero-extended pixel value for every depth.",
+      "statement_sha256": "9284448afa5e3c376621be2babdeb1633a7bcc918531b1b7f367c0977ec168a0",
+      "function_point_context": "Lane 3 is never transformed: for every value of `cfg.convert_rgb` and `cfg.bits_per_component`, `samples[3]` equals `{16'd0, pixels[3]}`.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CO-DIFFERENCE:CO-POSITIVE",
+      "module": "dsce_pixel_frontend",
+      "fg": "RGB-TRANSFORM",
+      "fc": "CO-DIFFERENCE",
+      "ck": "CO-POSITIVE",
+      "source_tags": [
+        "FG-RGB-TRANSFORM",
+        "FC-CO-DIFFERENCE",
+        "CK-CO-POSITIVE"
+      ],
+      "line": 101,
+      "statement": "With `pixels[0]` greater than `pixels[2]`, expect the lane 1 result to reflect a positive `co` difference in accordance with the selected chroma scaling path.",
+      "statement_sha256": "df0e6cb2bfaee326c866cd65d87a81bc99075e3c8003792e731dc963f9a2ff58",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero, `co` is the signed 32-bit difference `P0 - P2`, with `P0` and `P2` zero-extended from unsigned pixel lanes 0 and 2.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CO-DIFFERENCE:CO-NEGATIVE",
+      "module": "dsce_pixel_frontend",
+      "fg": "RGB-TRANSFORM",
+      "fc": "CO-DIFFERENCE",
+      "ck": "CO-NEGATIVE",
+      "source_tags": [
+        "FG-RGB-TRANSFORM",
+        "FC-CO-DIFFERENCE",
+        "CK-CO-NEGATIVE"
+      ],
+      "line": 102,
+      "statement": "With `pixels[0]` less than `pixels[2]`, expect the lane 1 result to reflect a negative `co` difference, including arithmetic-right-shift rounding toward negative infinity where applicable.",
+      "statement_sha256": "a72c7c1d601ca30c440d22cbd7d7fe7fbb776ccbb20d08d5da4aca22d39f6947",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero, `co` is the signed 32-bit difference `P0 - P2`, with `P0` and `P2` zero-extended from unsigned pixel lanes 0 and 2.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CO-DIFFERENCE:CO-ZERO",
+      "module": "dsce_pixel_frontend",
+      "fg": "RGB-TRANSFORM",
+      "fc": "CO-DIFFERENCE",
+      "ck": "CO-ZERO",
+      "source_tags": [
+        "FG-RGB-TRANSFORM",
+        "FC-CO-DIFFERENCE",
+        "CK-CO-ZERO"
+      ],
+      "line": 103,
+      "statement": "With `pixels[0]` equal to `pixels[2]`, expect `co` to be zero and lane 1 to equal the selected chroma bias term.",
+      "statement_sha256": "b179ac05286d96a098231b850b1df3e3aeae80178fd2cee10bda3bd2d8fd0f06",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero, `co` is the signed 32-bit difference `P0 - P2`, with `P0` and `P2` zero-extended from unsigned pixel lanes 0 and 2.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CG-DIFFERENCE:MIDPOINT-EVEN",
+      "module": "dsce_pixel_frontend",
+      "fg": "RGB-TRANSFORM",
+      "fc": "CG-DIFFERENCE",
+      "ck": "MIDPOINT-EVEN",
+      "source_tags": [
+        "FG-RGB-TRANSFORM",
+        "FC-CG-DIFFERENCE",
+        "CK-MIDPOINT-EVEN"
+      ],
+      "line": 112,
+      "statement": "Choose `P0` and `P2` whose sum is even; expect the midpoint to equal their exact average and `cg` to equal `P1` minus that average.",
+      "statement_sha256": "6a229b95488aa5edd381aa09e9e6eb084b4f1e8b3f74785fde23a1178563e487",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero, the midpoint is `P2 + (co >>> 1)` and `cg` is `P1 - midpoint`; these are signed 32-bit values.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CG-DIFFERENCE:MIDPOINT-ODD",
+      "module": "dsce_pixel_frontend",
+      "fg": "RGB-TRANSFORM",
+      "fc": "CG-DIFFERENCE",
+      "ck": "MIDPOINT-ODD",
+      "source_tags": [
+        "FG-RGB-TRANSFORM",
+        "FC-CG-DIFFERENCE",
+        "CK-MIDPOINT-ODD"
+      ],
+      "line": 113,
+      "statement": "Choose `P0` and `P2` whose sum is odd; expect the midpoint to equal the floor of their average and `cg` to reflect that floored midpoint.",
+      "statement_sha256": "d45b411782249a165cfb86c37ae9ba4c0220f17375eacd9b7160a06789b8acdb",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero, the midpoint is `P2 + (co >>> 1)` and `cg` is `P1 - midpoint`; these are signed 32-bit values.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CG-DIFFERENCE:CG-NEGATIVE",
+      "module": "dsce_pixel_frontend",
+      "fg": "RGB-TRANSFORM",
+      "fc": "CG-DIFFERENCE",
+      "ck": "CG-NEGATIVE",
+      "source_tags": [
+        "FG-RGB-TRANSFORM",
+        "FC-CG-DIFFERENCE",
+        "CK-CG-NEGATIVE"
+      ],
+      "line": 114,
+      "statement": "Choose `P1` smaller than the midpoint; expect a negative `cg` that propagates into lane 2 with the selected chroma bias.",
+      "statement_sha256": "8c5de5deb29bab48a70c5ac54ba8a80d61be348183987fe96628ec270ddd4dc9",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero, the midpoint is `P2 + (co >>> 1)` and `cg` is `P1 - midpoint`; these are signed 32-bit values.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-AVERAGE",
+      "module": "dsce_pixel_frontend",
+      "fg": "RGB-TRANSFORM",
+      "fc": "LUMA",
+      "ck": "LUMA-AVERAGE",
+      "source_tags": [
+        "FG-RGB-TRANSFORM",
+        "FC-LUMA",
+        "CK-LUMA-AVERAGE"
+      ],
+      "line": 123,
+      "statement": "With `P1 = 200`, `P0 = 100`, and `P2 = 50`, expect midpoint 75, `cg` 125, and `samples[0] = 137` (75 plus 62).",
+      "statement_sha256": "c5aca8a69c56753548ce41ff0f5449c8ae4e540867a75afaf639604ededde773",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero, `samples[0] = midpoint + (cg >>> 1)`, which equals the floor of `(P1 + midpoint) / 2` for the signed 32-bit values involved.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-ROUND-DOWN",
+      "module": "dsce_pixel_frontend",
+      "fg": "RGB-TRANSFORM",
+      "fc": "LUMA",
+      "ck": "LUMA-ROUND-DOWN",
+      "source_tags": [
+        "FG-RGB-TRANSFORM",
+        "FC-LUMA",
+        "CK-LUMA-ROUND-DOWN"
+      ],
+      "line": 124,
+      "statement": "Choose values where `cg` is an odd positive number; expect the `cg >>> 1` term to be the floor of half the difference, not a rounded-up value.",
+      "statement_sha256": "e190bdc579e4d6cb8f7bfb9aebeb67149a0b18ffee9ed104809933d2bddd931b",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero, `samples[0] = midpoint + (cg >>> 1)`, which equals the floor of `(P1 + midpoint) / 2` for the signed 32-bit values involved.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-EXTREMES",
+      "module": "dsce_pixel_frontend",
+      "fg": "RGB-TRANSFORM",
+      "fc": "LUMA",
+      "ck": "LUMA-EXTREMES",
+      "source_tags": [
+        "FG-RGB-TRANSFORM",
+        "FC-LUMA",
+        "CK-LUMA-EXTREMES"
+      ],
+      "line": 125,
+      "statement": "Drive `P0 = P1 = P2 = 0` and separately `P0 = P1 = P2 = 65535` with conversion enabled; expect `samples[0]` to be 0 and 65535 respectively, with no saturation artefact.",
+      "statement_sha256": "9d0500a972552d449e44d79b593eac173e35b8f93914bb7bdc1ab0f92d534082",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero, `samples[0] = midpoint + (cg >>> 1)`, which equals the floor of `(P1 + midpoint) / 2` for the signed 32-bit values involved.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC16-CHROMA:BPC16-UPPER-SAT",
+      "module": "dsce_pixel_frontend",
+      "fg": "CHROMA-SCALING",
+      "fc": "BPC16-CHROMA",
+      "ck": "BPC16-UPPER-SAT",
+      "source_tags": [
+        "FG-CHROMA-SCALING",
+        "FC-BPC16-CHROMA",
+        "CK-BPC16-UPPER-SAT"
+      ],
+      "line": 143,
+      "statement": "With `P0 = 65535` and `P2 = 0`, expect lane 1 to be limited to 65535 even though the unbiased rounded half-difference plus 32768 would reach 65536.",
+      "statement_sha256": "4db39a6166d96d03496edd632687583b0bb797ebf5cca71203827558dc71034a",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component == 16`, lane 1 is `imin(65535, ((co + 1) >>> 1) + 32768)` and lane 2 is `imin(65535, ((cg + 1) >>> 1) + 32768)`.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC16-CHROMA:BPC16-LOWER-BOUND",
+      "module": "dsce_pixel_frontend",
+      "fg": "CHROMA-SCALING",
+      "fc": "BPC16-CHROMA",
+      "ck": "BPC16-LOWER-BOUND",
+      "source_tags": [
+        "FG-CHROMA-SCALING",
+        "FC-BPC16-CHROMA",
+        "CK-BPC16-LOWER-BOUND"
+      ],
+      "line": 144,
+      "statement": "With `P0 = 0` and `P2 = 65535`, expect lane 1 to be 1, the natural lower result for 16-bit inputs, with no explicit lower clamp applied.",
+      "statement_sha256": "418f95d6580624271e08ace57568e14e9447641b84eb2f887ff9149f40fa0e06",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component == 16`, lane 1 is `imin(65535, ((co + 1) >>> 1) + 32768)` and lane 2 is `imin(65535, ((cg + 1) >>> 1) + 32768)`.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC16-CHROMA:BPC16-ROUNDING",
+      "module": "dsce_pixel_frontend",
+      "fg": "CHROMA-SCALING",
+      "fc": "BPC16-CHROMA",
+      "ck": "BPC16-ROUNDING",
+      "source_tags": [
+        "FG-CHROMA-SCALING",
+        "FC-BPC16-CHROMA",
+        "CK-BPC16-ROUNDING"
+      ],
+      "line": 145,
+      "statement": "Choose `co = -1`; expect `((co + 1) >>> 1)` to be zero, so lane 1 equals 32768, distinguishing the rounded form from a truncating half-difference.",
+      "statement_sha256": "7843ea944a0ed4fd35b5b60895be1abdf275c9ebeb47a947d1e1ef5d76127b1b",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component == 16`, lane 1 is `imin(65535, ((co + 1) >>> 1) + 32768)` and lane 2 is `imin(65535, ((cg + 1) >>> 1) + 32768)`.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC-NON16-CHROMA:BPC8-NOMINAL",
+      "module": "dsce_pixel_frontend",
+      "fg": "CHROMA-SCALING",
+      "fc": "BPC-NON16-CHROMA",
+      "ck": "BPC8-NOMINAL",
+      "source_tags": [
+        "FG-CHROMA-SCALING",
+        "FC-BPC-NON16-CHROMA",
+        "CK-BPC8-NOMINAL"
+      ],
+      "line": 154,
+      "statement": "With `cfg.bits_per_component = 8`, `co = 50`, and `cg = 125`, expect lane 1 to be 306 and lane 2 to be 381 (bias 256 added to each difference).",
+      "statement_sha256": "e03dc47222bf12dd5b02acd169e79e1555d094f551a6c27e3630fac48491394f",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component` is not 16, lane 1 is `co + (1 << cfg.bits_per_component)` and lane 2 is `cg + (1 << cfg.bits_per_component)`, computed in signed 32-bit arithmetic with no saturation.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC-NON16-CHROMA:BPC8-NEGATIVE",
+      "module": "dsce_pixel_frontend",
+      "fg": "CHROMA-SCALING",
+      "fc": "BPC-NON16-CHROMA",
+      "ck": "BPC8-NEGATIVE",
+      "source_tags": [
+        "FG-CHROMA-SCALING",
+        "FC-BPC-NON16-CHROMA",
+        "CK-BPC8-NEGATIVE"
+      ],
+      "line": 155,
+      "statement": "With `cfg.bits_per_component = 8`, `co = -10`, and `cg = -5`, expect lane 1 to be 246 and lane 2 to be 251.",
+      "statement_sha256": "b7cdf5d3f3078ee19d0b191a34aec00b3ea57eba7f86a25a4230f4e09f53e727",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component` is not 16, lane 1 is `co + (1 << cfg.bits_per_component)` and lane 2 is `cg + (1 << cfg.bits_per_component)`, computed in signed 32-bit arithmetic with no saturation.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC-NON16-CHROMA:BPC-NON16-NO-SAT",
+      "module": "dsce_pixel_frontend",
+      "fg": "CHROMA-SCALING",
+      "fc": "BPC-NON16-CHROMA",
+      "ck": "BPC-NON16-NO-SAT",
+      "source_tags": [
+        "FG-CHROMA-SCALING",
+        "FC-BPC-NON16-CHROMA",
+        "CK-BPC-NON16-NO-SAT"
+      ],
+      "line": 156,
+      "statement": "With `cfg.bits_per_component = 8` and 16-bit pixel inputs that produce a difference above 65535 minus the bias, expect lane 1 to carry the unsaturated signed result as a 32-bit two's-complement value rather than the 16-bit maximum.",
+      "statement_sha256": "cfc8573a7bc08fe728eb47944f1aed3f2ada1b006cf79c9859776973002bc684",
+      "function_point_context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component` is not 16, lane 1 is `co + (1 << cfg.bits_per_component)` and lane 2 is `cg + (1 << cfg.bits_per_component)`, computed in signed 32-bit arithmetic with no saturation.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-DOUBLE",
+      "module": "dsce_pixel_frontend",
+      "fg": "CHROMA-SCALING",
+      "fc": "BIAS-MAGNITUDE",
+      "ck": "BIAS-DOUBLE",
+      "source_tags": [
+        "FG-CHROMA-SCALING",
+        "FC-BIAS-MAGNITUDE",
+        "CK-BIAS-DOUBLE"
+      ],
+      "line": 165,
+      "statement": "Compare lane 1 for the same `co` at two adjacent non-16 depths; expect the added bias to double between them.",
+      "statement_sha256": "0a535e3f6bdc4e5ae55f281b1bba8b48ee693a12bd0f24718e68209feff2658d",
+      "function_point_context": "The chroma bias magnitude is `half = 1 << (cfg.bits_per_component - 1)` for the 16-bpc path and `2 * half = 1 << cfg.bits_per_component` for the non-16-bpc path, so increasing the configured component depth doubles the non-16-bpc bias.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-BOUNDARY",
+      "module": "dsce_pixel_frontend",
+      "fg": "CHROMA-SCALING",
+      "fc": "BIAS-MAGNITUDE",
+      "ck": "BIAS-BOUNDARY",
+      "source_tags": [
+        "FG-CHROMA-SCALING",
+        "FC-BIAS-MAGNITUDE",
+        "CK-BIAS-BOUNDARY"
+      ],
+      "line": 166,
+      "statement": "At `cfg.bits_per_component = 15`, expect the non-16 bias to be 32768, the largest pre-16 value.",
+      "statement_sha256": "a6a4ea60d02b3d5d7974dfeab4e64004aa16230ee71766d7a148baba11974076",
+      "function_point_context": "The chroma bias magnitude is `half = 1 << (cfg.bits_per_component - 1)` for the 16-bpc path and `2 * half = 1 << cfg.bits_per_component` for the non-16-bpc path, so increasing the configured component depth doubles the non-16-bpc bias.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-16-EQUIV",
+      "module": "dsce_pixel_frontend",
+      "fg": "CHROMA-SCALING",
+      "fc": "BIAS-MAGNITUDE",
+      "ck": "BIAS-16-EQUIV",
+      "source_tags": [
+        "FG-CHROMA-SCALING",
+        "FC-BIAS-MAGNITUDE",
+        "CK-BIAS-16-EQUIV"
+      ],
+      "line": 167,
+      "statement": "Compare the 16-bpc bias of 32768 added to the rounded half-difference against the non-16 formula evaluated at the same depth, and expect the 16-bpc path to use rounding and upper saturation instead of the unrounded full difference.",
+      "statement_sha256": "c190efd71128194dc0c5c592889b03c3f3a8304b71ca9db233b255d1a09ecd88",
+      "function_point_context": "The chroma bias magnitude is `half = 1 << (cfg.bits_per_component - 1)` for the 16-bpc path and `2 * half = 1 << cfg.bits_per_component` for the non-16-bpc path, so increasing the configured component depth doubles the non-16-bpc bias.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:CONVERT-GATE:CONVERT-ZERO",
+      "module": "dsce_pixel_frontend",
+      "fg": "CONFIG-GATING",
+      "fc": "CONVERT-GATE",
+      "ck": "CONVERT-ZERO",
+      "source_tags": [
+        "FG-CONFIG-GATING",
+        "FC-CONVERT-GATE",
+        "CK-CONVERT-ZERO"
+      ],
+      "line": 185,
+      "statement": "With `cfg.convert_rgb = 0`, expect all four sample lanes to equal the zero-extended pixel values regardless of `cfg.bits_per_component`.",
+      "statement_sha256": "90013634d0489f1227ff77485777e7718a1f546344afb1ce717d11b98190b4a7",
+      "function_point_context": "`cfg.convert_rgb == 0` selects passthrough for all four lanes, while `cfg.convert_rgb != 0` selects the transform for lanes 0 through 2 and leaves lane 3 as passthrough.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:CONVERT-GATE:CONVERT-ONE",
+      "module": "dsce_pixel_frontend",
+      "fg": "CONFIG-GATING",
+      "fc": "CONVERT-GATE",
+      "ck": "CONVERT-ONE",
+      "source_tags": [
+        "FG-CONFIG-GATING",
+        "FC-CONVERT-GATE",
+        "CK-CONVERT-ONE"
+      ],
+      "line": 186,
+      "statement": "With `cfg.convert_rgb = 1` and pixel lanes that make the transform differ from passthrough, expect lanes 0 through 2 to carry transform results and lane 3 to remain passthrough.",
+      "statement_sha256": "81d16a97f6ed55ab7e7f99a6ecff6df1fabbc8c7e26044bc5acdb6afda6bb7a3",
+      "function_point_context": "`cfg.convert_rgb == 0` selects passthrough for all four lanes, while `cfg.convert_rgb != 0` selects the transform for lanes 0 through 2 and leaves lane 3 as passthrough.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:CONVERT-GATE:CONVERT-NONONE",
+      "module": "dsce_pixel_frontend",
+      "fg": "CONFIG-GATING",
+      "fc": "CONVERT-GATE",
+      "ck": "CONVERT-NONONE",
+      "source_tags": [
+        "FG-CONFIG-GATING",
+        "FC-CONVERT-GATE",
+        "CK-CONVERT-NONONE"
+      ],
+      "line": 187,
+      "statement": "With `cfg.convert_rgb` set to a nonzero value other than 1, expect the same transform behavior as for 1, confirming the gate is a nonzero test.",
+      "statement_sha256": "aa0f4c77bb90ecbbc12b1a2e647283ea43ddcc32eb548190a1c1c9295ba8fb4f",
+      "function_point_context": "`cfg.convert_rgb == 0` selects passthrough for all four lanes, while `cfg.convert_rgb != 0` selects the transform for lanes 0 through 2 and leaves lane 3 as passthrough.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:BPC-SELECT:BPC16-SELECT",
+      "module": "dsce_pixel_frontend",
+      "fg": "CONFIG-GATING",
+      "fc": "BPC-SELECT",
+      "ck": "BPC16-SELECT",
+      "source_tags": [
+        "FG-CONFIG-GATING",
+        "FC-BPC-SELECT",
+        "CK-BPC16-SELECT"
+      ],
+      "line": 196,
+      "statement": "With conversion enabled and `cfg.bits_per_component = 16`, expect the 16-bpc expression including `imin(65535, ...)` to govern both chroma lanes.",
+      "statement_sha256": "b7e17c2c4cd27db78aae5242cfb489ed7efab8c21ac8a0cd82a5d14408f1320d",
+      "function_point_context": "`cfg.bits_per_component == 16` selects the rounded, upper-saturated chroma expressions; every other supported depth selects the unrounded biased-difference expressions with bias `1 << cfg.bits_per_component`.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:BPC-SELECT:BPC15-SELECT",
+      "module": "dsce_pixel_frontend",
+      "fg": "CONFIG-GATING",
+      "fc": "BPC-SELECT",
+      "ck": "BPC15-SELECT",
+      "source_tags": [
+        "FG-CONFIG-GATING",
+        "FC-BPC-SELECT",
+        "CK-BPC15-SELECT"
+      ],
+      "line": 197,
+      "statement": "With conversion enabled and `cfg.bits_per_component = 15`, expect the non-16 expression with bias 32768 and no upper saturation.",
+      "statement_sha256": "8f8d8bc28b662c16046f5cba5e0322b0ad63e72a17f250406d0ad4bbfb3213ac",
+      "function_point_context": "`cfg.bits_per_component == 16` selects the rounded, upper-saturated chroma expressions; every other supported depth selects the unrounded biased-difference expressions with bias `1 << cfg.bits_per_component`.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:BPC-SELECT:BPC-UNUSED-FIELDS",
+      "module": "dsce_pixel_frontend",
+      "fg": "CONFIG-GATING",
+      "fc": "BPC-SELECT",
+      "ck": "BPC-UNUSED-FIELDS",
+      "source_tags": [
+        "FG-CONFIG-GATING",
+        "FC-BPC-SELECT",
+        "CK-BPC-UNUSED-FIELDS"
+      ],
+      "line": 198,
+      "statement": "Vary `cfg` members other than `convert_rgb` and `bits_per_component` while holding those two fixed; expect all sample lanes to remain unchanged.",
+      "statement_sha256": "e5b8ea41068789b341e82b132cac8b68c18b2638938ea5f65da6e89b13c75b33",
+      "function_point_context": "`cfg.bits_per_component == 16` selects the rounded, upper-saturated chroma expressions; every other supported depth selects the unrounded biased-difference expressions with bias `1 << cfg.bits_per_component`.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:ARITH-SHIFT:SHIFT-NEG-ODD",
+      "module": "dsce_pixel_frontend",
+      "fg": "ARITHMETIC-ENCODING",
+      "fc": "ARITH-SHIFT",
+      "ck": "SHIFT-NEG-ODD",
+      "source_tags": [
+        "FG-ARITHMETIC-ENCODING",
+        "FC-ARITH-SHIFT",
+        "CK-SHIFT-NEG-ODD"
+      ],
+      "line": 216,
+      "statement": "Apply a negative odd difference; expect the shifted value to be the next lower integer, e.g. `-5 >>> 1` equals `-3`.",
+      "statement_sha256": "428137e45a3ab83e9c3d077520f78055357fe96f4038b4aaebdc8861156843b8",
+      "function_point_context": "Every `>>> 1` operation on a signed value computes floor division by two, so a negative odd value rounds toward negative infinity rather than toward zero.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:ARITH-SHIFT:SHIFT-NEG-EVEN",
+      "module": "dsce_pixel_frontend",
+      "fg": "ARITHMETIC-ENCODING",
+      "fc": "ARITH-SHIFT",
+      "ck": "SHIFT-NEG-EVEN",
+      "source_tags": [
+        "FG-ARITHMETIC-ENCODING",
+        "FC-ARITH-SHIFT",
+        "CK-SHIFT-NEG-EVEN"
+      ],
+      "line": 217,
+      "statement": "Apply a negative even difference; expect the shifted value to be the exact half, e.g. `-4 >>> 1` equals `-2`.",
+      "statement_sha256": "add25866e1aba1e7128a550eb2930b68d6bfb2fe7497959907519fa3a08b023e",
+      "function_point_context": "Every `>>> 1` operation on a signed value computes floor division by two, so a negative odd value rounds toward negative infinity rather than toward zero.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:ARITH-SHIFT:SHIFT-POS-ODD",
+      "module": "dsce_pixel_frontend",
+      "fg": "ARITHMETIC-ENCODING",
+      "fc": "ARITH-SHIFT",
+      "ck": "SHIFT-POS-ODD",
+      "source_tags": [
+        "FG-ARITHMETIC-ENCODING",
+        "FC-ARITH-SHIFT",
+        "CK-SHIFT-POS-ODD"
+      ],
+      "line": 218,
+      "statement": "Apply a positive odd difference; expect the shifted value to be the floor, e.g. `5 >>> 1` equals `2`.",
+      "statement_sha256": "99dde3af1c8f9a783f6e2fe989a22816046c833ab6ad1dd749b1fe566288948b",
+      "function_point_context": "Every `>>> 1` operation on a signed value computes floor division by two, so a negative odd value rounds toward negative infinity rather than toward zero.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:TWOS-COMPLEMENT:NEG-CODED",
+      "module": "dsce_pixel_frontend",
+      "fg": "ARITHMETIC-ENCODING",
+      "fc": "TWOS-COMPLEMENT",
+      "ck": "NEG-CODED",
+      "source_tags": [
+        "FG-ARITHMETIC-ENCODING",
+        "FC-TWOS-COMPLEMENT",
+        "CK-NEG-CODED"
+      ],
+      "line": 227,
+      "statement": "With the non-16-bpc path configured and a difference that makes the biased chroma result negative, expect the sample lane to equal the 32-bit two's-complement encoding of that negative value.",
+      "statement_sha256": "0764d5f7bf9bfc50aee2251a1e4067aed368fce2042b2465f56c5e97e56c4190",
+      "function_point_context": "A negative signed transform result assigned to an output lane appears as its 32-bit two's-complement pattern, with bits 31:16 set to ones for small negative values rather than clamped to zero.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:TWOS-COMPLEMENT:POS-UNCHANGED",
+      "module": "dsce_pixel_frontend",
+      "fg": "ARITHMETIC-ENCODING",
+      "fc": "TWOS-COMPLEMENT",
+      "ck": "POS-UNCHANGED",
+      "source_tags": [
+        "FG-ARITHMETIC-ENCODING",
+        "FC-TWOS-COMPLEMENT",
+        "CK-POS-UNCHANGED"
+      ],
+      "line": 228,
+      "statement": "With a positive non-16-bpc chroma result below 65536, expect bits 31:16 to be zero and the numeric lane value to equal the arithmetic result.",
+      "statement_sha256": "9f0644b9263d304849e6b1bfb71846a2bb8db9466ea0b06653e69200a479c51a",
+      "function_point_context": "A negative signed transform result assigned to an output lane appears as its 32-bit two's-complement pattern, with bits 31:16 set to ones for small negative values rather than clamped to zero.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:TWOS-COMPLEMENT:LANE0-UNSIGNED-RANGE",
+      "module": "dsce_pixel_frontend",
+      "fg": "ARITHMETIC-ENCODING",
+      "fc": "TWOS-COMPLEMENT",
+      "ck": "LANE0-UNSIGNED-RANGE",
+      "source_tags": [
+        "FG-ARITHMETIC-ENCODING",
+        "FC-TWOS-COMPLEMENT",
+        "CK-LANE0-UNSIGNED-RANGE"
+      ],
+      "line": 229,
+      "statement": "With legal 16-bit pixel inputs and conversion enabled, expect lane 0 to lie in 0 to 65535 with no wrapped or sign-extended pattern.",
+      "statement_sha256": "f9f8cd38ac025beee0b8a683cfaaca1bef0ac5cec5a749857ac42fd56cf9e116",
+      "function_point_context": "A negative signed transform result assigned to an output lane appears as its 32-bit two's-complement pattern, with bits 31:16 set to ones for small negative values rather than clamped to zero.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:API:API-DRIVE:API-CFG-DRIVE",
+      "module": "dsce_pixel_frontend",
+      "fg": "API",
+      "fc": "API-DRIVE",
+      "ck": "API-CFG-DRIVE",
+      "source_tags": [
+        "FG-API",
+        "FC-API-DRIVE",
+        "CK-API-CFG-DRIVE"
+      ],
+      "line": 247,
+      "statement": "Drive a specified `cfg_t` with chosen `convert_rgb` and `bits_per_component` values and confirm the DUT outputs respond as specified for those fields.",
+      "statement_sha256": "45a0d03c797f9a999cd760cc2393d99cd327153581a8fe3d101775ef5b168f45",
+      "function_point_context": "The driver applies a complete `cfg_t` value and a four-lane 16-bit pixel word, holds them stable until the outputs are sampled, and supports independent variation of `cfg.convert_rgb`, `cfg.bits_per_component`, and each pixel lane.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:API:API-DRIVE:API-PIXEL-DRIVE",
+      "module": "dsce_pixel_frontend",
+      "fg": "API",
+      "fc": "API-DRIVE",
+      "ck": "API-PIXEL-DRIVE",
+      "source_tags": [
+        "FG-API",
+        "FC-API-DRIVE",
+        "CK-API-PIXEL-DRIVE"
+      ],
+      "line": 248,
+      "statement": "Drive each pixel lane independently across its 16-bit range and confirm each lane's contribution is observable on the expected output lane.",
+      "statement_sha256": "056d02affb8b64a2b097625c5ca5fd1fb71b54f9cb0a59cd56e0ca7db5006453",
+      "function_point_context": "The driver applies a complete `cfg_t` value and a four-lane 16-bit pixel word, holds them stable until the outputs are sampled, and supports independent variation of `cfg.convert_rgb`, `cfg.bits_per_component`, and each pixel lane.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:API:API-REFMODEL:API-MODEL-PASS",
+      "module": "dsce_pixel_frontend",
+      "fg": "API",
+      "fc": "API-REFMODEL",
+      "ck": "API-MODEL-PASS",
+      "source_tags": [
+        "FG-API",
+        "FC-API-REFMODEL",
+        "CK-API-MODEL-PASS"
+      ],
+      "line": 257,
+      "statement": "Compare the reference model against the DUT with `cfg.convert_rgb = 0` over randomized pixel words; expect exact equality on all four lanes.",
+      "statement_sha256": "4b48c11851d7cc8dc4dfb6b8d89e73e5f426b76d92d33483560ee7a7b63baec2",
+      "function_point_context": "The reference model computes expected `samples` solely from the current `cfg` and `pixels`, implementing the passthrough, luma, mid, `cg`, and both chroma-depth equations with signed 32-bit arithmetic.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:API:API-REFMODEL:API-MODEL-CONVERT",
+      "module": "dsce_pixel_frontend",
+      "fg": "API",
+      "fc": "API-REFMODEL",
+      "ck": "API-MODEL-CONVERT",
+      "source_tags": [
+        "FG-API",
+        "FC-API-REFMODEL",
+        "CK-API-MODEL-CONVERT"
+      ],
+      "line": 258,
+      "statement": "Compare the reference model against the DUT with `cfg.convert_rgb != 0` for both the 16-bpc and non-16-bpc branches over randomized pixel words; expect exact 32-bit equality.",
+      "statement_sha256": "c14ddb1f66a64439c2791eba37346663a17cda078f15ed309e4bbff175e46caf",
+      "function_point_context": "The reference model computes expected `samples` solely from the current `cfg` and `pixels`, implementing the passthrough, luma, mid, `cg`, and both chroma-depth equations with signed 32-bit arithmetic.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:API:API-MONITOR:API-MONITOR-LANES",
+      "module": "dsce_pixel_frontend",
+      "fg": "API",
+      "fc": "API-MONITOR",
+      "ck": "API-MONITOR-LANES",
+      "source_tags": [
+        "FG-API",
+        "FC-API-MONITOR",
+        "CK-API-MONITOR-LANES"
+      ],
+      "line": 267,
+      "statement": "Confirm the monitor captures all four lanes without lane reordering or truncation.",
+      "statement_sha256": "34eb85ac624144433872d95bd370c223e5c776cd25962eabc1ca92cb2a9a87bf",
+      "function_point_context": "The monitor samples all four 32-bit output lanes after combinational settling and records them together with the applied `cfg.convert_rgb`, `cfg.bits_per_component`, and pixel word.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:API:API-MONITOR:API-MONITOR-ATTR",
+      "module": "dsce_pixel_frontend",
+      "fg": "API",
+      "fc": "API-MONITOR",
+      "ck": "API-MONITOR-ATTR",
+      "source_tags": [
+        "FG-API",
+        "FC-API-MONITOR",
+        "CK-API-MONITOR-ATTR"
+      ],
+      "line": 268,
+      "statement": "Confirm each captured output word is associated with the exact input stimulus that produced it.",
+      "statement_sha256": "99bfeb2a68e79c3ea3e170dfd078aab378b6e115d9f2e48fde8017ccb1d688c8",
+      "function_point_context": "The monitor samples all four 32-bit output lanes after combinational settling and records them together with the applied `cfg.convert_rgb`, `cfg.bits_per_component`, and pixel word.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:API:API-STABILITY:API-STABLE",
+      "module": "dsce_pixel_frontend",
+      "fg": "API",
+      "fc": "API-STABILITY",
+      "ck": "API-STABLE",
+      "source_tags": [
+        "FG-API",
+        "FC-API-STABILITY",
+        "CK-API-STABLE"
+      ],
+      "line": 277,
+      "statement": "Hold `cfg` and `pixels` constant across multiple samples; expect all four output lanes to remain unchanged.",
+      "statement_sha256": "c8f8a0947892b1af26bd612311030ad090df10cae7124809543c6a18438b891b",
+      "function_point_context": "With inputs held constant, repeated sampling of `samples` returns identical values; when an input changes, the outputs are re-evaluated without any clocked enable.\n\n**Check points:**"
+    },
+    {
+      "checkpoint_id": "dsce_pixel_frontend:API:API-STABILITY:API-RECOMPUTE",
+      "module": "dsce_pixel_frontend",
+      "fg": "API",
+      "fc": "API-STABILITY",
+      "ck": "API-RECOMPUTE",
+      "source_tags": [
+        "FG-API",
+        "FC-API-STABILITY",
+        "CK-API-RECOMPUTE"
+      ],
+      "line": 278,
+      "statement": "Change one input after a stable sample; expect at least the dependent output lane to update without any clock edge.",
+      "statement_sha256": "0d143dd7350a7b42e57b54d22e03402399f302b58f931c44e2cf37a40b4782f2",
+      "function_point_context": "With inputs held constant, repeated sampling of `samples` returns identical values; when an input changes, the outputs are re-evaluated without any clocked enable.\n\n**Check points:**"
+    }
+  ],
+  "not_selected": [],
+  "legal_domain": {
+    "bpc": [
+      8,
+      10,
+      12,
+      14,
+      16
+    ],
+    "convert": [
+      0,
+      1,
+      2
+    ],
+    "pixel_range": "0..(1<<bpc)-1"
+  },
+  "source_model": "<WORKSPACE>/cycle_model/models/frontend/module.c",
+  "source_model_sha256": "af6f307ac3266872ebcd39f7a23ee7b4ccc091231076445af5562190f5eabcd2",
+  "model_function": "dsce_pixel_frontend_subc",
+  "native_provenance": {
+    "native_summary": "<WORKSPACE>/runs/frontend_native_20261208_01/summary.json",
+    "native_summary_sha256": "0597b44c989432a275ca2e425c7e33eec92308f61d7195c9b0b286b3b083b7a0",
+    "mode": "reuse_verified_native_generation",
+    "artifacts": [
+      {
+        "path": "<WORKSPACE>/runs/frontend_chronon_20261209_01/profile/raw/dsce_pixel_frontend_spec.md",
+        "sha256": "e7973d901f56cfcd3dca2fd60329d01afd9b30cb4bc038ed534139543566ea76",
+        "role": "spec"
+      },
+      {
+        "path": "<WORKSPACE>/runs/frontend_chronon_20261209_01/profile/raw/dsce_pixel_frontend_info.md",
+        "sha256": "c6d909d4650e9406a3393943c385110fe9d42d478ebd3195dc2ee81ababb23d0",
+        "role": "info"
+      },
+      {
+        "path": "<WORKSPACE>/runs/frontend_chronon_20261209_01/profile/raw/dsce_pixel_frontend.sv",
+        "sha256": "21aa9d5295dc7c0dca4f4bb88b181e42f65b5bcede060485894bf62ff25db6d1",
+        "role": "rtl"
+      }
+    ],
+    "catalog": {
+      "module": "dsce_pixel_frontend",
+      "groups": [
+        {
+          "id": "PASSTHROUGH",
+          "tag": "<FG-PASSTHROUGH>",
+          "line": 47,
+          "points": [
+            {
+              "id": "ZERO-EXTEND",
+              "tag": "<FC-ZERO-EXTEND>",
+              "line": 56,
+              "context": "Each output lane `c` in the default path equals `{16'd0, pixels[c]}`, so the numeric value of `samples[c]` equals the unsigned value of `pixels[c]` and bits 31:16 are zero.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:PASSTHROUGH:ZERO-EXTEND:MAX-PIXEL",
+                "dsce_pixel_frontend:PASSTHROUGH:ZERO-EXTEND:MIN-PIXEL",
+                "dsce_pixel_frontend:PASSTHROUGH:ZERO-EXTEND:MIXED-PIXEL"
+              ]
+            },
+            {
+              "id": "LANE-ALIGNMENT",
+              "tag": "<FC-LANE-ALIGNMENT>",
+              "line": 67,
+              "context": "Output lane index `c` is derived from input pixel lane index `c` in the default path, and transformed lanes 1 and 2 are derived from pixel lanes 0, 1, and 2; no lane rotation, packing, or serialization occurs.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:PASSTHROUGH:LANE-ALIGNMENT:ONE-HOT-LANE",
+                "dsce_pixel_frontend:PASSTHROUGH:LANE-ALIGNMENT:LANE-ORDER"
+              ]
+            },
+            {
+              "id": "LANE3-PASSTHROUGH",
+              "tag": "<FC-LANE3-PASSTHROUGH>",
+              "line": 77,
+              "context": "Lane 3 is never transformed: for every value of `cfg.convert_rgb` and `cfg.bits_per_component`, `samples[3]` equals `{16'd0, pixels[3]}`.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:PASSTHROUGH:LANE3-PASSTHROUGH:LANE3-CONVERT-ON",
+                "dsce_pixel_frontend:PASSTHROUGH:LANE3-PASSTHROUGH:LANE3-BPC-SWEEP"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RGB-TRANSFORM",
+          "tag": "<FG-RGB-TRANSFORM>",
+          "line": 87,
+          "points": [
+            {
+              "id": "CO-DIFFERENCE",
+              "tag": "<FC-CO-DIFFERENCE>",
+              "line": 96,
+              "context": "When `cfg.convert_rgb` is nonzero, `co` is the signed 32-bit difference `P0 - P2`, with `P0` and `P2` zero-extended from unsigned pixel lanes 0 and 2.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:RGB-TRANSFORM:CO-DIFFERENCE:CO-POSITIVE",
+                "dsce_pixel_frontend:RGB-TRANSFORM:CO-DIFFERENCE:CO-NEGATIVE",
+                "dsce_pixel_frontend:RGB-TRANSFORM:CO-DIFFERENCE:CO-ZERO"
+              ]
+            },
+            {
+              "id": "CG-DIFFERENCE",
+              "tag": "<FC-CG-DIFFERENCE>",
+              "line": 107,
+              "context": "When `cfg.convert_rgb` is nonzero, the midpoint is `P2 + (co >>> 1)` and `cg` is `P1 - midpoint`; these are signed 32-bit values.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:RGB-TRANSFORM:CG-DIFFERENCE:MIDPOINT-EVEN",
+                "dsce_pixel_frontend:RGB-TRANSFORM:CG-DIFFERENCE:MIDPOINT-ODD",
+                "dsce_pixel_frontend:RGB-TRANSFORM:CG-DIFFERENCE:CG-NEGATIVE"
+              ]
+            },
+            {
+              "id": "LUMA",
+              "tag": "<FC-LUMA>",
+              "line": 118,
+              "context": "When `cfg.convert_rgb` is nonzero, `samples[0] = midpoint + (cg >>> 1)`, which equals the floor of `(P1 + midpoint) / 2` for the signed 32-bit values involved.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-AVERAGE",
+                "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-ROUND-DOWN",
+                "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-EXTREMES"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CHROMA-SCALING",
+          "tag": "<FG-CHROMA-SCALING>",
+          "line": 129,
+          "points": [
+            {
+              "id": "BPC16-CHROMA",
+              "tag": "<FC-BPC16-CHROMA>",
+              "line": 138,
+              "context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component == 16`, lane 1 is `imin(65535, ((co + 1) >>> 1) + 32768)` and lane 2 is `imin(65535, ((cg + 1) >>> 1) + 32768)`.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:CHROMA-SCALING:BPC16-CHROMA:BPC16-UPPER-SAT",
+                "dsce_pixel_frontend:CHROMA-SCALING:BPC16-CHROMA:BPC16-LOWER-BOUND",
+                "dsce_pixel_frontend:CHROMA-SCALING:BPC16-CHROMA:BPC16-ROUNDING"
+              ]
+            },
+            {
+              "id": "BPC-NON16-CHROMA",
+              "tag": "<FC-BPC-NON16-CHROMA>",
+              "line": 149,
+              "context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component` is not 16, lane 1 is `co + (1 << cfg.bits_per_component)` and lane 2 is `cg + (1 << cfg.bits_per_component)`, computed in signed 32-bit arithmetic with no saturation.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:CHROMA-SCALING:BPC-NON16-CHROMA:BPC8-NOMINAL",
+                "dsce_pixel_frontend:CHROMA-SCALING:BPC-NON16-CHROMA:BPC8-NEGATIVE",
+                "dsce_pixel_frontend:CHROMA-SCALING:BPC-NON16-CHROMA:BPC-NON16-NO-SAT"
+              ]
+            },
+            {
+              "id": "BIAS-MAGNITUDE",
+              "tag": "<FC-BIAS-MAGNITUDE>",
+              "line": 160,
+              "context": "The chroma bias magnitude is `half = 1 << (cfg.bits_per_component - 1)` for the 16-bpc path and `2 * half = 1 << cfg.bits_per_component` for the non-16-bpc path, so increasing the configured component depth doubles the non-16-bpc bias.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-DOUBLE",
+                "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-BOUNDARY",
+                "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-16-EQUIV"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "CONFIG-GATING",
+          "tag": "<FG-CONFIG-GATING>",
+          "line": 171,
+          "points": [
+            {
+              "id": "CONVERT-GATE",
+              "tag": "<FC-CONVERT-GATE>",
+              "line": 180,
+              "context": "`cfg.convert_rgb == 0` selects passthrough for all four lanes, while `cfg.convert_rgb != 0` selects the transform for lanes 0 through 2 and leaves lane 3 as passthrough.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:CONFIG-GATING:CONVERT-GATE:CONVERT-ZERO",
+                "dsce_pixel_frontend:CONFIG-GATING:CONVERT-GATE:CONVERT-ONE",
+                "dsce_pixel_frontend:CONFIG-GATING:CONVERT-GATE:CONVERT-NONONE"
+              ]
+            },
+            {
+              "id": "BPC-SELECT",
+              "tag": "<FC-BPC-SELECT>",
+              "line": 191,
+              "context": "`cfg.bits_per_component == 16` selects the rounded, upper-saturated chroma expressions; every other supported depth selects the unrounded biased-difference expressions with bias `1 << cfg.bits_per_component`.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:CONFIG-GATING:BPC-SELECT:BPC16-SELECT",
+                "dsce_pixel_frontend:CONFIG-GATING:BPC-SELECT:BPC15-SELECT",
+                "dsce_pixel_frontend:CONFIG-GATING:BPC-SELECT:BPC-UNUSED-FIELDS"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ARITHMETIC-ENCODING",
+          "tag": "<FG-ARITHMETIC-ENCODING>",
+          "line": 202,
+          "points": [
+            {
+              "id": "ARITH-SHIFT",
+              "tag": "<FC-ARITH-SHIFT>",
+              "line": 211,
+              "context": "Every `>>> 1` operation on a signed value computes floor division by two, so a negative odd value rounds toward negative infinity rather than toward zero.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:ARITHMETIC-ENCODING:ARITH-SHIFT:SHIFT-NEG-ODD",
+                "dsce_pixel_frontend:ARITHMETIC-ENCODING:ARITH-SHIFT:SHIFT-NEG-EVEN",
+                "dsce_pixel_frontend:ARITHMETIC-ENCODING:ARITH-SHIFT:SHIFT-POS-ODD"
+              ]
+            },
+            {
+              "id": "TWOS-COMPLEMENT",
+              "tag": "<FC-TWOS-COMPLEMENT>",
+              "line": 222,
+              "context": "A negative signed transform result assigned to an output lane appears as its 32-bit two's-complement pattern, with bits 31:16 set to ones for small negative values rather than clamped to zero.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:ARITHMETIC-ENCODING:TWOS-COMPLEMENT:NEG-CODED",
+                "dsce_pixel_frontend:ARITHMETIC-ENCODING:TWOS-COMPLEMENT:POS-UNCHANGED",
+                "dsce_pixel_frontend:ARITHMETIC-ENCODING:TWOS-COMPLEMENT:LANE0-UNSIGNED-RANGE"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "API",
+          "tag": "<FG-API>",
+          "line": 233,
+          "points": [
+            {
+              "id": "API-DRIVE",
+              "tag": "<FC-API-DRIVE>",
+              "line": 242,
+              "context": "The driver applies a complete `cfg_t` value and a four-lane 16-bit pixel word, holds them stable until the outputs are sampled, and supports independent variation of `cfg.convert_rgb`, `cfg.bits_per_component`, and each pixel lane.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:API:API-DRIVE:API-CFG-DRIVE",
+                "dsce_pixel_frontend:API:API-DRIVE:API-PIXEL-DRIVE"
+              ]
+            },
+            {
+              "id": "API-REFMODEL",
+              "tag": "<FC-API-REFMODEL>",
+              "line": 252,
+              "context": "The reference model computes expected `samples` solely from the current `cfg` and `pixels`, implementing the passthrough, luma, mid, `cg`, and both chroma-depth equations with signed 32-bit arithmetic.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:API:API-REFMODEL:API-MODEL-PASS",
+                "dsce_pixel_frontend:API:API-REFMODEL:API-MODEL-CONVERT"
+              ]
+            },
+            {
+              "id": "API-MONITOR",
+              "tag": "<FC-API-MONITOR>",
+              "line": 262,
+              "context": "The monitor samples all four 32-bit output lanes after combinational settling and records them together with the applied `cfg.convert_rgb`, `cfg.bits_per_component`, and pixel word.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:API:API-MONITOR:API-MONITOR-LANES",
+                "dsce_pixel_frontend:API:API-MONITOR:API-MONITOR-ATTR"
+              ]
+            },
+            {
+              "id": "API-STABILITY",
+              "tag": "<FC-API-STABILITY>",
+              "line": 272,
+              "context": "With inputs held constant, repeated sampling of `samples` returns identical values; when an input changes, the outputs are re-evaluated without any clocked enable.\n\n**Check points:**",
+              "checks": [
+                "dsce_pixel_frontend:API:API-STABILITY:API-STABLE",
+                "dsce_pixel_frontend:API:API-STABILITY:API-RECOMPUTE"
+              ]
+            }
+          ]
+        }
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:ZERO-EXTEND:MAX-PIXEL",
+          "module": "dsce_pixel_frontend",
+          "fg": "PASSTHROUGH",
+          "fc": "ZERO-EXTEND",
+          "ck": "MAX-PIXEL",
+          "source_tags": [
+            "FG-PASSTHROUGH",
+            "FC-ZERO-EXTEND",
+            "CK-MAX-PIXEL"
+          ],
+          "line": 61,
+          "statement": "Drive all four pixel lanes with 16'hFFFF and `cfg.convert_rgb = 0`; expect every sample lane to be 32'h0000FFFF with bits 31:16 equal to zero.",
+          "statement_sha256": "74720f5a653bf25b54b2ceb59dd8cb6b5882febb71560bba75d0f09242da51c5",
+          "function_point_context": "Each output lane `c` in the default path equals `{16'd0, pixels[c]}`, so the numeric value of `samples[c]` equals the unsigned value of `pixels[c]` and bits 31:16 are zero.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:ZERO-EXTEND:MIN-PIXEL",
+          "module": "dsce_pixel_frontend",
+          "fg": "PASSTHROUGH",
+          "fc": "ZERO-EXTEND",
+          "ck": "MIN-PIXEL",
+          "source_tags": [
+            "FG-PASSTHROUGH",
+            "FC-ZERO-EXTEND",
+            "CK-MIN-PIXEL"
+          ],
+          "line": 62,
+          "statement": "Drive all four pixel lanes with 16'h0000 and `cfg.convert_rgb = 0`; expect every sample lane to be 32'h00000000.",
+          "statement_sha256": "c74e5b87273f6b727c16cb532fdd447c505c18f87dc7ade40c84e847b59dbb41",
+          "function_point_context": "Each output lane `c` in the default path equals `{16'd0, pixels[c]}`, so the numeric value of `samples[c]` equals the unsigned value of `pixels[c]` and bits 31:16 are zero.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:ZERO-EXTEND:MIXED-PIXEL",
+          "module": "dsce_pixel_frontend",
+          "fg": "PASSTHROUGH",
+          "fc": "ZERO-EXTEND",
+          "ck": "MIXED-PIXEL",
+          "source_tags": [
+            "FG-PASSTHROUGH",
+            "FC-ZERO-EXTEND",
+            "CK-MIXED-PIXEL"
+          ],
+          "line": 63,
+          "statement": "Drive pixels 16'h0001, 16'h00FF, 16'h8000, 16'hABCD with `cfg.convert_rgb = 0`; expect samples 32'h00000001, 32'h000000FF, 32'h00008000, 32'h0000ABCD respectively.",
+          "statement_sha256": "30287dc72408bc8a1ac35f8f6bc985bf4e0846ec447bd2e02c56bf4371b81b00",
+          "function_point_context": "Each output lane `c` in the default path equals `{16'd0, pixels[c]}`, so the numeric value of `samples[c]` equals the unsigned value of `pixels[c]` and bits 31:16 are zero.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE-ALIGNMENT:ONE-HOT-LANE",
+          "module": "dsce_pixel_frontend",
+          "fg": "PASSTHROUGH",
+          "fc": "LANE-ALIGNMENT",
+          "ck": "ONE-HOT-LANE",
+          "source_tags": [
+            "FG-PASSTHROUGH",
+            "FC-LANE-ALIGNMENT",
+            "CK-ONE-HOT-LANE"
+          ],
+          "line": 72,
+          "statement": "Set exactly one pixel lane to a distinctive nonzero value and the others to zero with `cfg.convert_rgb = 0`; expect only the same-index sample lane to carry that value.",
+          "statement_sha256": "b5a9c18c4a584c90cd43bdc740ab0beff1483e50b0590bbabc68ea74bf4ca0ab",
+          "function_point_context": "Output lane index `c` is derived from input pixel lane index `c` in the default path, and transformed lanes 1 and 2 are derived from pixel lanes 0, 1, and 2; no lane rotation, packing, or serialization occurs.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE-ALIGNMENT:LANE-ORDER",
+          "module": "dsce_pixel_frontend",
+          "fg": "PASSTHROUGH",
+          "fc": "LANE-ALIGNMENT",
+          "ck": "LANE-ORDER",
+          "source_tags": [
+            "FG-PASSTHROUGH",
+            "FC-LANE-ALIGNMENT",
+            "CK-LANE-ORDER"
+          ],
+          "line": 73,
+          "statement": "Apply an ascending ramp across pixel lanes 0 through 3 with `cfg.convert_rgb = 0`; expect the same ascending order on sample lanes 0 through 3, confirming no reordering.",
+          "statement_sha256": "12b2b0d9ca873e0acbda6841b3c44a20703a4373a32cbc888c4bb9b839e36e48",
+          "function_point_context": "Output lane index `c` is derived from input pixel lane index `c` in the default path, and transformed lanes 1 and 2 are derived from pixel lanes 0, 1, and 2; no lane rotation, packing, or serialization occurs.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE3-PASSTHROUGH:LANE3-CONVERT-ON",
+          "module": "dsce_pixel_frontend",
+          "fg": "PASSTHROUGH",
+          "fc": "LANE3-PASSTHROUGH",
+          "ck": "LANE3-CONVERT-ON",
+          "source_tags": [
+            "FG-PASSTHROUGH",
+            "FC-LANE3-PASSTHROUGH",
+            "CK-LANE3-CONVERT-ON"
+          ],
+          "line": 82,
+          "statement": "With `cfg.convert_rgb` nonzero and a distinctive `pixels[3]`, expect `samples[3]` to equal the zero-extended `pixels[3]` while lanes 0 through 2 carry transform results.",
+          "statement_sha256": "f73bce049ee02ce1cb5fde0315e56b7e2d654885af6e9091b0b78559fe53a26e",
+          "function_point_context": "Lane 3 is never transformed: for every value of `cfg.convert_rgb` and `cfg.bits_per_component`, `samples[3]` equals `{16'd0, pixels[3]}`.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:PASSTHROUGH:LANE3-PASSTHROUGH:LANE3-BPC-SWEEP",
+          "module": "dsce_pixel_frontend",
+          "fg": "PASSTHROUGH",
+          "fc": "LANE3-PASSTHROUGH",
+          "ck": "LANE3-BPC-SWEEP",
+          "source_tags": [
+            "FG-PASSTHROUGH",
+            "FC-LANE3-PASSTHROUGH",
+            "CK-LANE3-BPC-SWEEP"
+          ],
+          "line": 83,
+          "statement": "Sweep `cfg.bits_per_component` across supported values with `cfg.convert_rgb` nonzero and a fixed `pixels[3]`; expect `samples[3]` to remain the zero-extended pixel value for every depth.",
+          "statement_sha256": "9284448afa5e3c376621be2babdeb1633a7bcc918531b1b7f367c0977ec168a0",
+          "function_point_context": "Lane 3 is never transformed: for every value of `cfg.convert_rgb` and `cfg.bits_per_component`, `samples[3]` equals `{16'd0, pixels[3]}`.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CO-DIFFERENCE:CO-POSITIVE",
+          "module": "dsce_pixel_frontend",
+          "fg": "RGB-TRANSFORM",
+          "fc": "CO-DIFFERENCE",
+          "ck": "CO-POSITIVE",
+          "source_tags": [
+            "FG-RGB-TRANSFORM",
+            "FC-CO-DIFFERENCE",
+            "CK-CO-POSITIVE"
+          ],
+          "line": 101,
+          "statement": "With `pixels[0]` greater than `pixels[2]`, expect the lane 1 result to reflect a positive `co` difference in accordance with the selected chroma scaling path.",
+          "statement_sha256": "df0e6cb2bfaee326c866cd65d87a81bc99075e3c8003792e731dc963f9a2ff58",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero, `co` is the signed 32-bit difference `P0 - P2`, with `P0` and `P2` zero-extended from unsigned pixel lanes 0 and 2.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CO-DIFFERENCE:CO-NEGATIVE",
+          "module": "dsce_pixel_frontend",
+          "fg": "RGB-TRANSFORM",
+          "fc": "CO-DIFFERENCE",
+          "ck": "CO-NEGATIVE",
+          "source_tags": [
+            "FG-RGB-TRANSFORM",
+            "FC-CO-DIFFERENCE",
+            "CK-CO-NEGATIVE"
+          ],
+          "line": 102,
+          "statement": "With `pixels[0]` less than `pixels[2]`, expect the lane 1 result to reflect a negative `co` difference, including arithmetic-right-shift rounding toward negative infinity where applicable.",
+          "statement_sha256": "a72c7c1d601ca30c440d22cbd7d7fe7fbb776ccbb20d08d5da4aca22d39f6947",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero, `co` is the signed 32-bit difference `P0 - P2`, with `P0` and `P2` zero-extended from unsigned pixel lanes 0 and 2.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CO-DIFFERENCE:CO-ZERO",
+          "module": "dsce_pixel_frontend",
+          "fg": "RGB-TRANSFORM",
+          "fc": "CO-DIFFERENCE",
+          "ck": "CO-ZERO",
+          "source_tags": [
+            "FG-RGB-TRANSFORM",
+            "FC-CO-DIFFERENCE",
+            "CK-CO-ZERO"
+          ],
+          "line": 103,
+          "statement": "With `pixels[0]` equal to `pixels[2]`, expect `co` to be zero and lane 1 to equal the selected chroma bias term.",
+          "statement_sha256": "b179ac05286d96a098231b850b1df3e3aeae80178fd2cee10bda3bd2d8fd0f06",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero, `co` is the signed 32-bit difference `P0 - P2`, with `P0` and `P2` zero-extended from unsigned pixel lanes 0 and 2.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CG-DIFFERENCE:MIDPOINT-EVEN",
+          "module": "dsce_pixel_frontend",
+          "fg": "RGB-TRANSFORM",
+          "fc": "CG-DIFFERENCE",
+          "ck": "MIDPOINT-EVEN",
+          "source_tags": [
+            "FG-RGB-TRANSFORM",
+            "FC-CG-DIFFERENCE",
+            "CK-MIDPOINT-EVEN"
+          ],
+          "line": 112,
+          "statement": "Choose `P0` and `P2` whose sum is even; expect the midpoint to equal their exact average and `cg` to equal `P1` minus that average.",
+          "statement_sha256": "6a229b95488aa5edd381aa09e9e6eb084b4f1e8b3f74785fde23a1178563e487",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero, the midpoint is `P2 + (co >>> 1)` and `cg` is `P1 - midpoint`; these are signed 32-bit values.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CG-DIFFERENCE:MIDPOINT-ODD",
+          "module": "dsce_pixel_frontend",
+          "fg": "RGB-TRANSFORM",
+          "fc": "CG-DIFFERENCE",
+          "ck": "MIDPOINT-ODD",
+          "source_tags": [
+            "FG-RGB-TRANSFORM",
+            "FC-CG-DIFFERENCE",
+            "CK-MIDPOINT-ODD"
+          ],
+          "line": 113,
+          "statement": "Choose `P0` and `P2` whose sum is odd; expect the midpoint to equal the floor of their average and `cg` to reflect that floored midpoint.",
+          "statement_sha256": "d45b411782249a165cfb86c37ae9ba4c0220f17375eacd9b7160a06789b8acdb",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero, the midpoint is `P2 + (co >>> 1)` and `cg` is `P1 - midpoint`; these are signed 32-bit values.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:CG-DIFFERENCE:CG-NEGATIVE",
+          "module": "dsce_pixel_frontend",
+          "fg": "RGB-TRANSFORM",
+          "fc": "CG-DIFFERENCE",
+          "ck": "CG-NEGATIVE",
+          "source_tags": [
+            "FG-RGB-TRANSFORM",
+            "FC-CG-DIFFERENCE",
+            "CK-CG-NEGATIVE"
+          ],
+          "line": 114,
+          "statement": "Choose `P1` smaller than the midpoint; expect a negative `cg` that propagates into lane 2 with the selected chroma bias.",
+          "statement_sha256": "8c5de5deb29bab48a70c5ac54ba8a80d61be348183987fe96628ec270ddd4dc9",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero, the midpoint is `P2 + (co >>> 1)` and `cg` is `P1 - midpoint`; these are signed 32-bit values.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-AVERAGE",
+          "module": "dsce_pixel_frontend",
+          "fg": "RGB-TRANSFORM",
+          "fc": "LUMA",
+          "ck": "LUMA-AVERAGE",
+          "source_tags": [
+            "FG-RGB-TRANSFORM",
+            "FC-LUMA",
+            "CK-LUMA-AVERAGE"
+          ],
+          "line": 123,
+          "statement": "With `P1 = 200`, `P0 = 100`, and `P2 = 50`, expect midpoint 75, `cg` 125, and `samples[0] = 137` (75 plus 62).",
+          "statement_sha256": "c5aca8a69c56753548ce41ff0f5449c8ae4e540867a75afaf639604ededde773",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero, `samples[0] = midpoint + (cg >>> 1)`, which equals the floor of `(P1 + midpoint) / 2` for the signed 32-bit values involved.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-ROUND-DOWN",
+          "module": "dsce_pixel_frontend",
+          "fg": "RGB-TRANSFORM",
+          "fc": "LUMA",
+          "ck": "LUMA-ROUND-DOWN",
+          "source_tags": [
+            "FG-RGB-TRANSFORM",
+            "FC-LUMA",
+            "CK-LUMA-ROUND-DOWN"
+          ],
+          "line": 124,
+          "statement": "Choose values where `cg` is an odd positive number; expect the `cg >>> 1` term to be the floor of half the difference, not a rounded-up value.",
+          "statement_sha256": "e190bdc579e4d6cb8f7bfb9aebeb67149a0b18ffee9ed104809933d2bddd931b",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero, `samples[0] = midpoint + (cg >>> 1)`, which equals the floor of `(P1 + midpoint) / 2` for the signed 32-bit values involved.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:RGB-TRANSFORM:LUMA:LUMA-EXTREMES",
+          "module": "dsce_pixel_frontend",
+          "fg": "RGB-TRANSFORM",
+          "fc": "LUMA",
+          "ck": "LUMA-EXTREMES",
+          "source_tags": [
+            "FG-RGB-TRANSFORM",
+            "FC-LUMA",
+            "CK-LUMA-EXTREMES"
+          ],
+          "line": 125,
+          "statement": "Drive `P0 = P1 = P2 = 0` and separately `P0 = P1 = P2 = 65535` with conversion enabled; expect `samples[0]` to be 0 and 65535 respectively, with no saturation artefact.",
+          "statement_sha256": "9d0500a972552d449e44d79b593eac173e35b8f93914bb7bdc1ab0f92d534082",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero, `samples[0] = midpoint + (cg >>> 1)`, which equals the floor of `(P1 + midpoint) / 2` for the signed 32-bit values involved.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC16-CHROMA:BPC16-UPPER-SAT",
+          "module": "dsce_pixel_frontend",
+          "fg": "CHROMA-SCALING",
+          "fc": "BPC16-CHROMA",
+          "ck": "BPC16-UPPER-SAT",
+          "source_tags": [
+            "FG-CHROMA-SCALING",
+            "FC-BPC16-CHROMA",
+            "CK-BPC16-UPPER-SAT"
+          ],
+          "line": 143,
+          "statement": "With `P0 = 65535` and `P2 = 0`, expect lane 1 to be limited to 65535 even though the unbiased rounded half-difference plus 32768 would reach 65536.",
+          "statement_sha256": "4db39a6166d96d03496edd632687583b0bb797ebf5cca71203827558dc71034a",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component == 16`, lane 1 is `imin(65535, ((co + 1) >>> 1) + 32768)` and lane 2 is `imin(65535, ((cg + 1) >>> 1) + 32768)`.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC16-CHROMA:BPC16-LOWER-BOUND",
+          "module": "dsce_pixel_frontend",
+          "fg": "CHROMA-SCALING",
+          "fc": "BPC16-CHROMA",
+          "ck": "BPC16-LOWER-BOUND",
+          "source_tags": [
+            "FG-CHROMA-SCALING",
+            "FC-BPC16-CHROMA",
+            "CK-BPC16-LOWER-BOUND"
+          ],
+          "line": 144,
+          "statement": "With `P0 = 0` and `P2 = 65535`, expect lane 1 to be 1, the natural lower result for 16-bit inputs, with no explicit lower clamp applied.",
+          "statement_sha256": "418f95d6580624271e08ace57568e14e9447641b84eb2f887ff9149f40fa0e06",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component == 16`, lane 1 is `imin(65535, ((co + 1) >>> 1) + 32768)` and lane 2 is `imin(65535, ((cg + 1) >>> 1) + 32768)`.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC16-CHROMA:BPC16-ROUNDING",
+          "module": "dsce_pixel_frontend",
+          "fg": "CHROMA-SCALING",
+          "fc": "BPC16-CHROMA",
+          "ck": "BPC16-ROUNDING",
+          "source_tags": [
+            "FG-CHROMA-SCALING",
+            "FC-BPC16-CHROMA",
+            "CK-BPC16-ROUNDING"
+          ],
+          "line": 145,
+          "statement": "Choose `co = -1`; expect `((co + 1) >>> 1)` to be zero, so lane 1 equals 32768, distinguishing the rounded form from a truncating half-difference.",
+          "statement_sha256": "7843ea944a0ed4fd35b5b60895be1abdf275c9ebeb47a947d1e1ef5d76127b1b",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component == 16`, lane 1 is `imin(65535, ((co + 1) >>> 1) + 32768)` and lane 2 is `imin(65535, ((cg + 1) >>> 1) + 32768)`.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC-NON16-CHROMA:BPC8-NOMINAL",
+          "module": "dsce_pixel_frontend",
+          "fg": "CHROMA-SCALING",
+          "fc": "BPC-NON16-CHROMA",
+          "ck": "BPC8-NOMINAL",
+          "source_tags": [
+            "FG-CHROMA-SCALING",
+            "FC-BPC-NON16-CHROMA",
+            "CK-BPC8-NOMINAL"
+          ],
+          "line": 154,
+          "statement": "With `cfg.bits_per_component = 8`, `co = 50`, and `cg = 125`, expect lane 1 to be 306 and lane 2 to be 381 (bias 256 added to each difference).",
+          "statement_sha256": "e03dc47222bf12dd5b02acd169e79e1555d094f551a6c27e3630fac48491394f",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component` is not 16, lane 1 is `co + (1 << cfg.bits_per_component)` and lane 2 is `cg + (1 << cfg.bits_per_component)`, computed in signed 32-bit arithmetic with no saturation.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC-NON16-CHROMA:BPC8-NEGATIVE",
+          "module": "dsce_pixel_frontend",
+          "fg": "CHROMA-SCALING",
+          "fc": "BPC-NON16-CHROMA",
+          "ck": "BPC8-NEGATIVE",
+          "source_tags": [
+            "FG-CHROMA-SCALING",
+            "FC-BPC-NON16-CHROMA",
+            "CK-BPC8-NEGATIVE"
+          ],
+          "line": 155,
+          "statement": "With `cfg.bits_per_component = 8`, `co = -10`, and `cg = -5`, expect lane 1 to be 246 and lane 2 to be 251.",
+          "statement_sha256": "b7cdf5d3f3078ee19d0b191a34aec00b3ea57eba7f86a25a4230f4e09f53e727",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component` is not 16, lane 1 is `co + (1 << cfg.bits_per_component)` and lane 2 is `cg + (1 << cfg.bits_per_component)`, computed in signed 32-bit arithmetic with no saturation.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BPC-NON16-CHROMA:BPC-NON16-NO-SAT",
+          "module": "dsce_pixel_frontend",
+          "fg": "CHROMA-SCALING",
+          "fc": "BPC-NON16-CHROMA",
+          "ck": "BPC-NON16-NO-SAT",
+          "source_tags": [
+            "FG-CHROMA-SCALING",
+            "FC-BPC-NON16-CHROMA",
+            "CK-BPC-NON16-NO-SAT"
+          ],
+          "line": 156,
+          "statement": "With `cfg.bits_per_component = 8` and 16-bit pixel inputs that produce a difference above 65535 minus the bias, expect lane 1 to carry the unsaturated signed result as a 32-bit two's-complement value rather than the 16-bit maximum.",
+          "statement_sha256": "cfc8573a7bc08fe728eb47944f1aed3f2ada1b006cf79c9859776973002bc684",
+          "function_point_context": "When `cfg.convert_rgb` is nonzero and `cfg.bits_per_component` is not 16, lane 1 is `co + (1 << cfg.bits_per_component)` and lane 2 is `cg + (1 << cfg.bits_per_component)`, computed in signed 32-bit arithmetic with no saturation.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-DOUBLE",
+          "module": "dsce_pixel_frontend",
+          "fg": "CHROMA-SCALING",
+          "fc": "BIAS-MAGNITUDE",
+          "ck": "BIAS-DOUBLE",
+          "source_tags": [
+            "FG-CHROMA-SCALING",
+            "FC-BIAS-MAGNITUDE",
+            "CK-BIAS-DOUBLE"
+          ],
+          "line": 165,
+          "statement": "Compare lane 1 for the same `co` at two adjacent non-16 depths; expect the added bias to double between them.",
+          "statement_sha256": "0a535e3f6bdc4e5ae55f281b1bba8b48ee693a12bd0f24718e68209feff2658d",
+          "function_point_context": "The chroma bias magnitude is `half = 1 << (cfg.bits_per_component - 1)` for the 16-bpc path and `2 * half = 1 << cfg.bits_per_component` for the non-16-bpc path, so increasing the configured component depth doubles the non-16-bpc bias.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-BOUNDARY",
+          "module": "dsce_pixel_frontend",
+          "fg": "CHROMA-SCALING",
+          "fc": "BIAS-MAGNITUDE",
+          "ck": "BIAS-BOUNDARY",
+          "source_tags": [
+            "FG-CHROMA-SCALING",
+            "FC-BIAS-MAGNITUDE",
+            "CK-BIAS-BOUNDARY"
+          ],
+          "line": 166,
+          "statement": "At `cfg.bits_per_component = 15`, expect the non-16 bias to be 32768, the largest pre-16 value.",
+          "statement_sha256": "a6a4ea60d02b3d5d7974dfeab4e64004aa16230ee71766d7a148baba11974076",
+          "function_point_context": "The chroma bias magnitude is `half = 1 << (cfg.bits_per_component - 1)` for the 16-bpc path and `2 * half = 1 << cfg.bits_per_component` for the non-16-bpc path, so increasing the configured component depth doubles the non-16-bpc bias.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CHROMA-SCALING:BIAS-MAGNITUDE:BIAS-16-EQUIV",
+          "module": "dsce_pixel_frontend",
+          "fg": "CHROMA-SCALING",
+          "fc": "BIAS-MAGNITUDE",
+          "ck": "BIAS-16-EQUIV",
+          "source_tags": [
+            "FG-CHROMA-SCALING",
+            "FC-BIAS-MAGNITUDE",
+            "CK-BIAS-16-EQUIV"
+          ],
+          "line": 167,
+          "statement": "Compare the 16-bpc bias of 32768 added to the rounded half-difference against the non-16 formula evaluated at the same depth, and expect the 16-bpc path to use rounding and upper saturation instead of the unrounded full difference.",
+          "statement_sha256": "c190efd71128194dc0c5c592889b03c3f3a8304b71ca9db233b255d1a09ecd88",
+          "function_point_context": "The chroma bias magnitude is `half = 1 << (cfg.bits_per_component - 1)` for the 16-bpc path and `2 * half = 1 << cfg.bits_per_component` for the non-16-bpc path, so increasing the configured component depth doubles the non-16-bpc bias.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:CONVERT-GATE:CONVERT-ZERO",
+          "module": "dsce_pixel_frontend",
+          "fg": "CONFIG-GATING",
+          "fc": "CONVERT-GATE",
+          "ck": "CONVERT-ZERO",
+          "source_tags": [
+            "FG-CONFIG-GATING",
+            "FC-CONVERT-GATE",
+            "CK-CONVERT-ZERO"
+          ],
+          "line": 185,
+          "statement": "With `cfg.convert_rgb = 0`, expect all four sample lanes to equal the zero-extended pixel values regardless of `cfg.bits_per_component`.",
+          "statement_sha256": "90013634d0489f1227ff77485777e7718a1f546344afb1ce717d11b98190b4a7",
+          "function_point_context": "`cfg.convert_rgb == 0` selects passthrough for all four lanes, while `cfg.convert_rgb != 0` selects the transform for lanes 0 through 2 and leaves lane 3 as passthrough.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:CONVERT-GATE:CONVERT-ONE",
+          "module": "dsce_pixel_frontend",
+          "fg": "CONFIG-GATING",
+          "fc": "CONVERT-GATE",
+          "ck": "CONVERT-ONE",
+          "source_tags": [
+            "FG-CONFIG-GATING",
+            "FC-CONVERT-GATE",
+            "CK-CONVERT-ONE"
+          ],
+          "line": 186,
+          "statement": "With `cfg.convert_rgb = 1` and pixel lanes that make the transform differ from passthrough, expect lanes 0 through 2 to carry transform results and lane 3 to remain passthrough.",
+          "statement_sha256": "81d16a97f6ed55ab7e7f99a6ecff6df1fabbc8c7e26044bc5acdb6afda6bb7a3",
+          "function_point_context": "`cfg.convert_rgb == 0` selects passthrough for all four lanes, while `cfg.convert_rgb != 0` selects the transform for lanes 0 through 2 and leaves lane 3 as passthrough.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:CONVERT-GATE:CONVERT-NONONE",
+          "module": "dsce_pixel_frontend",
+          "fg": "CONFIG-GATING",
+          "fc": "CONVERT-GATE",
+          "ck": "CONVERT-NONONE",
+          "source_tags": [
+            "FG-CONFIG-GATING",
+            "FC-CONVERT-GATE",
+            "CK-CONVERT-NONONE"
+          ],
+          "line": 187,
+          "statement": "With `cfg.convert_rgb` set to a nonzero value other than 1, expect the same transform behavior as for 1, confirming the gate is a nonzero test.",
+          "statement_sha256": "aa0f4c77bb90ecbbc12b1a2e647283ea43ddcc32eb548190a1c1c9295ba8fb4f",
+          "function_point_context": "`cfg.convert_rgb == 0` selects passthrough for all four lanes, while `cfg.convert_rgb != 0` selects the transform for lanes 0 through 2 and leaves lane 3 as passthrough.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:BPC-SELECT:BPC16-SELECT",
+          "module": "dsce_pixel_frontend",
+          "fg": "CONFIG-GATING",
+          "fc": "BPC-SELECT",
+          "ck": "BPC16-SELECT",
+          "source_tags": [
+            "FG-CONFIG-GATING",
+            "FC-BPC-SELECT",
+            "CK-BPC16-SELECT"
+          ],
+          "line": 196,
+          "statement": "With conversion enabled and `cfg.bits_per_component = 16`, expect the 16-bpc expression including `imin(65535, ...)` to govern both chroma lanes.",
+          "statement_sha256": "b7e17c2c4cd27db78aae5242cfb489ed7efab8c21ac8a0cd82a5d14408f1320d",
+          "function_point_context": "`cfg.bits_per_component == 16` selects the rounded, upper-saturated chroma expressions; every other supported depth selects the unrounded biased-difference expressions with bias `1 << cfg.bits_per_component`.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:BPC-SELECT:BPC15-SELECT",
+          "module": "dsce_pixel_frontend",
+          "fg": "CONFIG-GATING",
+          "fc": "BPC-SELECT",
+          "ck": "BPC15-SELECT",
+          "source_tags": [
+            "FG-CONFIG-GATING",
+            "FC-BPC-SELECT",
+            "CK-BPC15-SELECT"
+          ],
+          "line": 197,
+          "statement": "With conversion enabled and `cfg.bits_per_component = 15`, expect the non-16 expression with bias 32768 and no upper saturation.",
+          "statement_sha256": "8f8d8bc28b662c16046f5cba5e0322b0ad63e72a17f250406d0ad4bbfb3213ac",
+          "function_point_context": "`cfg.bits_per_component == 16` selects the rounded, upper-saturated chroma expressions; every other supported depth selects the unrounded biased-difference expressions with bias `1 << cfg.bits_per_component`.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:CONFIG-GATING:BPC-SELECT:BPC-UNUSED-FIELDS",
+          "module": "dsce_pixel_frontend",
+          "fg": "CONFIG-GATING",
+          "fc": "BPC-SELECT",
+          "ck": "BPC-UNUSED-FIELDS",
+          "source_tags": [
+            "FG-CONFIG-GATING",
+            "FC-BPC-SELECT",
+            "CK-BPC-UNUSED-FIELDS"
+          ],
+          "line": 198,
+          "statement": "Vary `cfg` members other than `convert_rgb` and `bits_per_component` while holding those two fixed; expect all sample lanes to remain unchanged.",
+          "statement_sha256": "e5b8ea41068789b341e82b132cac8b68c18b2638938ea5f65da6e89b13c75b33",
+          "function_point_context": "`cfg.bits_per_component == 16` selects the rounded, upper-saturated chroma expressions; every other supported depth selects the unrounded biased-difference expressions with bias `1 << cfg.bits_per_component`.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:ARITH-SHIFT:SHIFT-NEG-ODD",
+          "module": "dsce_pixel_frontend",
+          "fg": "ARITHMETIC-ENCODING",
+          "fc": "ARITH-SHIFT",
+          "ck": "SHIFT-NEG-ODD",
+          "source_tags": [
+            "FG-ARITHMETIC-ENCODING",
+            "FC-ARITH-SHIFT",
+            "CK-SHIFT-NEG-ODD"
+          ],
+          "line": 216,
+          "statement": "Apply a negative odd difference; expect the shifted value to be the next lower integer, e.g. `-5 >>> 1` equals `-3`.",
+          "statement_sha256": "428137e45a3ab83e9c3d077520f78055357fe96f4038b4aaebdc8861156843b8",
+          "function_point_context": "Every `>>> 1` operation on a signed value computes floor division by two, so a negative odd value rounds toward negative infinity rather than toward zero.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:ARITH-SHIFT:SHIFT-NEG-EVEN",
+          "module": "dsce_pixel_frontend",
+          "fg": "ARITHMETIC-ENCODING",
+          "fc": "ARITH-SHIFT",
+          "ck": "SHIFT-NEG-EVEN",
+          "source_tags": [
+            "FG-ARITHMETIC-ENCODING",
+            "FC-ARITH-SHIFT",
+            "CK-SHIFT-NEG-EVEN"
+          ],
+          "line": 217,
+          "statement": "Apply a negative even difference; expect the shifted value to be the exact half, e.g. `-4 >>> 1` equals `-2`.",
+          "statement_sha256": "add25866e1aba1e7128a550eb2930b68d6bfb2fe7497959907519fa3a08b023e",
+          "function_point_context": "Every `>>> 1` operation on a signed value computes floor division by two, so a negative odd value rounds toward negative infinity rather than toward zero.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:ARITH-SHIFT:SHIFT-POS-ODD",
+          "module": "dsce_pixel_frontend",
+          "fg": "ARITHMETIC-ENCODING",
+          "fc": "ARITH-SHIFT",
+          "ck": "SHIFT-POS-ODD",
+          "source_tags": [
+            "FG-ARITHMETIC-ENCODING",
+            "FC-ARITH-SHIFT",
+            "CK-SHIFT-POS-ODD"
+          ],
+          "line": 218,
+          "statement": "Apply a positive odd difference; expect the shifted value to be the floor, e.g. `5 >>> 1` equals `2`.",
+          "statement_sha256": "99dde3af1c8f9a783f6e2fe989a22816046c833ab6ad1dd749b1fe566288948b",
+          "function_point_context": "Every `>>> 1` operation on a signed value computes floor division by two, so a negative odd value rounds toward negative infinity rather than toward zero.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:TWOS-COMPLEMENT:NEG-CODED",
+          "module": "dsce_pixel_frontend",
+          "fg": "ARITHMETIC-ENCODING",
+          "fc": "TWOS-COMPLEMENT",
+          "ck": "NEG-CODED",
+          "source_tags": [
+            "FG-ARITHMETIC-ENCODING",
+            "FC-TWOS-COMPLEMENT",
+            "CK-NEG-CODED"
+          ],
+          "line": 227,
+          "statement": "With the non-16-bpc path configured and a difference that makes the biased chroma result negative, expect the sample lane to equal the 32-bit two's-complement encoding of that negative value.",
+          "statement_sha256": "0764d5f7bf9bfc50aee2251a1e4067aed368fce2042b2465f56c5e97e56c4190",
+          "function_point_context": "A negative signed transform result assigned to an output lane appears as its 32-bit two's-complement pattern, with bits 31:16 set to ones for small negative values rather than clamped to zero.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:TWOS-COMPLEMENT:POS-UNCHANGED",
+          "module": "dsce_pixel_frontend",
+          "fg": "ARITHMETIC-ENCODING",
+          "fc": "TWOS-COMPLEMENT",
+          "ck": "POS-UNCHANGED",
+          "source_tags": [
+            "FG-ARITHMETIC-ENCODING",
+            "FC-TWOS-COMPLEMENT",
+            "CK-POS-UNCHANGED"
+          ],
+          "line": 228,
+          "statement": "With a positive non-16-bpc chroma result below 65536, expect bits 31:16 to be zero and the numeric lane value to equal the arithmetic result.",
+          "statement_sha256": "9f0644b9263d304849e6b1bfb71846a2bb8db9466ea0b06653e69200a479c51a",
+          "function_point_context": "A negative signed transform result assigned to an output lane appears as its 32-bit two's-complement pattern, with bits 31:16 set to ones for small negative values rather than clamped to zero.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:ARITHMETIC-ENCODING:TWOS-COMPLEMENT:LANE0-UNSIGNED-RANGE",
+          "module": "dsce_pixel_frontend",
+          "fg": "ARITHMETIC-ENCODING",
+          "fc": "TWOS-COMPLEMENT",
+          "ck": "LANE0-UNSIGNED-RANGE",
+          "source_tags": [
+            "FG-ARITHMETIC-ENCODING",
+            "FC-TWOS-COMPLEMENT",
+            "CK-LANE0-UNSIGNED-RANGE"
+          ],
+          "line": 229,
+          "statement": "With legal 16-bit pixel inputs and conversion enabled, expect lane 0 to lie in 0 to 65535 with no wrapped or sign-extended pattern.",
+          "statement_sha256": "f9f8cd38ac025beee0b8a683cfaaca1bef0ac5cec5a749857ac42fd56cf9e116",
+          "function_point_context": "A negative signed transform result assigned to an output lane appears as its 32-bit two's-complement pattern, with bits 31:16 set to ones for small negative values rather than clamped to zero.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:API:API-DRIVE:API-CFG-DRIVE",
+          "module": "dsce_pixel_frontend",
+          "fg": "API",
+          "fc": "API-DRIVE",
+          "ck": "API-CFG-DRIVE",
+          "source_tags": [
+            "FG-API",
+            "FC-API-DRIVE",
+            "CK-API-CFG-DRIVE"
+          ],
+          "line": 247,
+          "statement": "Drive a specified `cfg_t` with chosen `convert_rgb` and `bits_per_component` values and confirm the DUT outputs respond as specified for those fields.",
+          "statement_sha256": "45a0d03c797f9a999cd760cc2393d99cd327153581a8fe3d101775ef5b168f45",
+          "function_point_context": "The driver applies a complete `cfg_t` value and a four-lane 16-bit pixel word, holds them stable until the outputs are sampled, and supports independent variation of `cfg.convert_rgb`, `cfg.bits_per_component`, and each pixel lane.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:API:API-DRIVE:API-PIXEL-DRIVE",
+          "module": "dsce_pixel_frontend",
+          "fg": "API",
+          "fc": "API-DRIVE",
+          "ck": "API-PIXEL-DRIVE",
+          "source_tags": [
+            "FG-API",
+            "FC-API-DRIVE",
+            "CK-API-PIXEL-DRIVE"
+          ],
+          "line": 248,
+          "statement": "Drive each pixel lane independently across its 16-bit range and confirm each lane's contribution is observable on the expected output lane.",
+          "statement_sha256": "056d02affb8b64a2b097625c5ca5fd1fb71b54f9cb0a59cd56e0ca7db5006453",
+          "function_point_context": "The driver applies a complete `cfg_t` value and a four-lane 16-bit pixel word, holds them stable until the outputs are sampled, and supports independent variation of `cfg.convert_rgb`, `cfg.bits_per_component`, and each pixel lane.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:API:API-REFMODEL:API-MODEL-PASS",
+          "module": "dsce_pixel_frontend",
+          "fg": "API",
+          "fc": "API-REFMODEL",
+          "ck": "API-MODEL-PASS",
+          "source_tags": [
+            "FG-API",
+            "FC-API-REFMODEL",
+            "CK-API-MODEL-PASS"
+          ],
+          "line": 257,
+          "statement": "Compare the reference model against the DUT with `cfg.convert_rgb = 0` over randomized pixel words; expect exact equality on all four lanes.",
+          "statement_sha256": "4b48c11851d7cc8dc4dfb6b8d89e73e5f426b76d92d33483560ee7a7b63baec2",
+          "function_point_context": "The reference model computes expected `samples` solely from the current `cfg` and `pixels`, implementing the passthrough, luma, mid, `cg`, and both chroma-depth equations with signed 32-bit arithmetic.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:API:API-REFMODEL:API-MODEL-CONVERT",
+          "module": "dsce_pixel_frontend",
+          "fg": "API",
+          "fc": "API-REFMODEL",
+          "ck": "API-MODEL-CONVERT",
+          "source_tags": [
+            "FG-API",
+            "FC-API-REFMODEL",
+            "CK-API-MODEL-CONVERT"
+          ],
+          "line": 258,
+          "statement": "Compare the reference model against the DUT with `cfg.convert_rgb != 0` for both the 16-bpc and non-16-bpc branches over randomized pixel words; expect exact 32-bit equality.",
+          "statement_sha256": "c14ddb1f66a64439c2791eba37346663a17cda078f15ed309e4bbff175e46caf",
+          "function_point_context": "The reference model computes expected `samples` solely from the current `cfg` and `pixels`, implementing the passthrough, luma, mid, `cg`, and both chroma-depth equations with signed 32-bit arithmetic.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:API:API-MONITOR:API-MONITOR-LANES",
+          "module": "dsce_pixel_frontend",
+          "fg": "API",
+          "fc": "API-MONITOR",
+          "ck": "API-MONITOR-LANES",
+          "source_tags": [
+            "FG-API",
+            "FC-API-MONITOR",
+            "CK-API-MONITOR-LANES"
+          ],
+          "line": 267,
+          "statement": "Confirm the monitor captures all four lanes without lane reordering or truncation.",
+          "statement_sha256": "34eb85ac624144433872d95bd370c223e5c776cd25962eabc1ca92cb2a9a87bf",
+          "function_point_context": "The monitor samples all four 32-bit output lanes after combinational settling and records them together with the applied `cfg.convert_rgb`, `cfg.bits_per_component`, and pixel word.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:API:API-MONITOR:API-MONITOR-ATTR",
+          "module": "dsce_pixel_frontend",
+          "fg": "API",
+          "fc": "API-MONITOR",
+          "ck": "API-MONITOR-ATTR",
+          "source_tags": [
+            "FG-API",
+            "FC-API-MONITOR",
+            "CK-API-MONITOR-ATTR"
+          ],
+          "line": 268,
+          "statement": "Confirm each captured output word is associated with the exact input stimulus that produced it.",
+          "statement_sha256": "99bfeb2a68e79c3ea3e170dfd078aab378b6e115d9f2e48fde8017ccb1d688c8",
+          "function_point_context": "The monitor samples all four 32-bit output lanes after combinational settling and records them together with the applied `cfg.convert_rgb`, `cfg.bits_per_component`, and pixel word.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:API:API-STABILITY:API-STABLE",
+          "module": "dsce_pixel_frontend",
+          "fg": "API",
+          "fc": "API-STABILITY",
+          "ck": "API-STABLE",
+          "source_tags": [
+            "FG-API",
+            "FC-API-STABILITY",
+            "CK-API-STABLE"
+          ],
+          "line": 277,
+          "statement": "Hold `cfg` and `pixels` constant across multiple samples; expect all four output lanes to remain unchanged.",
+          "statement_sha256": "c8f8a0947892b1af26bd612311030ad090df10cae7124809543c6a18438b891b",
+          "function_point_context": "With inputs held constant, repeated sampling of `samples` returns identical values; when an input changes, the outputs are re-evaluated without any clocked enable.\n\n**Check points:**"
+        },
+        {
+          "checkpoint_id": "dsce_pixel_frontend:API:API-STABILITY:API-RECOMPUTE",
+          "module": "dsce_pixel_frontend",
+          "fg": "API",
+          "fc": "API-STABILITY",
+          "ck": "API-RECOMPUTE",
+          "source_tags": [
+            "FG-API",
+            "FC-API-STABILITY",
+            "CK-API-RECOMPUTE"
+          ],
+          "line": 278,
+          "statement": "Change one input after a stable sample; expect at least the dependent output lane to update without any clock edge.",
+          "statement_sha256": "0d143dd7350a7b42e57b54d22e03402399f302b58f931c44e2cf37a40b4782f2",
+          "function_point_context": "With inputs held constant, repeated sampling of `samples` returns identical values; when an input changes, the outputs are re-evaluated without any clocked enable.\n\n**Check points:**"
+        }
+      ]
+    }
+  },
+  "authority": "reviewed semantic binding, native spec IDs preserved; not automatically synthesized checks",
+  "raw_port_probes": {
+    "scenario": "raw_port_boundaries",
+    "purpose": "Leaf port arithmetic only; not an encoder configuration qualification.",
+    "bpc": [
+      8,
+      9,
+      15
+    ],
+    "pixel_range": "0..65535"
+  },
+  "targets": [
+    "frontend.behavior.max_pixel",
+    "frontend.behavior.min_pixel",
+    "frontend.behavior.mixed_pixel",
+    "frontend.behavior.one_hot_lane0",
+    "frontend.behavior.one_hot_lane1",
+    "frontend.behavior.one_hot_lane2",
+    "frontend.behavior.one_hot_lane3",
+    "frontend.behavior.lane_order",
+    "frontend.behavior.lane3_convert_on",
+    "frontend.behavior.lane3_bpc_8",
+    "frontend.behavior.lane3_bpc_10",
+    "frontend.behavior.lane3_bpc_12",
+    "frontend.behavior.lane3_bpc_14",
+    "frontend.behavior.lane3_bpc_16",
+    "frontend.behavior.co_positive",
+    "frontend.behavior.co_negative",
+    "frontend.behavior.co_zero",
+    "frontend.behavior.midpoint_even",
+    "frontend.behavior.midpoint_odd",
+    "frontend.behavior.cg_negative",
+    "frontend.behavior.luma_average",
+    "frontend.behavior.luma_round_down",
+    "frontend.behavior.luma_zero",
+    "frontend.behavior.luma_max",
+    "frontend.behavior.bpc16_upper_sat",
+    "frontend.behavior.bpc16_lower_bound",
+    "frontend.behavior.bpc16_rounding",
+    "frontend.behavior.bpc8_nominal",
+    "frontend.behavior.bpc8_negative",
+    "frontend.behavior.bias_16_equiv",
+    "frontend.behavior.convert_zero",
+    "frontend.behavior.convert_one",
+    "frontend.behavior.convert_nonone",
+    "frontend.behavior.bpc16_select",
+    "frontend.behavior.shift_neg_odd",
+    "frontend.behavior.shift_neg_even",
+    "frontend.behavior.shift_pos_odd",
+    "frontend.behavior.pos_unchanged",
+    "frontend.behavior.lane0_unsigned_range",
+    "frontend.behavior.bpc_non16_no_sat",
+    "frontend.behavior.bias_double_bpc8",
+    "frontend.behavior.bias_double_bpc9",
+    "frontend.behavior.bias_boundary",
+    "frontend.behavior.bpc15_select",
+    "frontend.behavior.neg_coded",
+    "frontend.api.API-CFG-DRIVE",
+    "frontend.api.API-PIXEL-DRIVE",
+    "frontend.api.API-MODEL-PASS",
+    "frontend.api.API-MODEL-CONVERT",
+    "frontend.api.API-MONITOR-LANES",
+    "frontend.api.API-MONITOR-ATTR",
+    "frontend.api.API-STABLE",
+    "frontend.probe.BPC-UNUSED-FIELDS",
+    "frontend.probe.API-RECOMPUTE"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "revision": "ed696616e62c885e3df1f42d1885cfb9f033bf37",
+  "modules": {
+    "dsce_slice_ctrl": {
+      "samples": 2290,
+      "different": 0,
+      "ck": 47,
+      "passed": 45,
+      "targets": 48,
+      "behavior_ck": 37,
+      "behavior_targets": 40
+    },
+    "dsce_pixel_frontend": {
+      "samples": 687,
+      "different": 0,
+      "ck": 45,
+      "passed": 45,
+      "targets": 54,
+      "behavior_ck": 36,
+      "behavior_targets": 45
+    }
+  }
+}

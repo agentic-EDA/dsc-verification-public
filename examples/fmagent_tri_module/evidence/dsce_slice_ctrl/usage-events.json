@@ -1,0 +1,97 @@
+[
+  {
+    "role": "rtl_cov",
+    "call": 1,
+    "events": [
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 1,
+        "usage": {
+          "inputTokens": 41078,
+          "outputTokens": 12020,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 58730
+        }
+      }
+    ]
+  },
+  {
+    "role": "rtl_cov",
+    "call": 2,
+    "events": [
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 1,
+        "usage": {
+          "inputTokens": 1633,
+          "outputTokens": 1253,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 8518
+        }
+      }
+    ]
+  },
+  {
+    "role": "module_stimulus_writer",
+    "call": 3,
+    "events": [
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 1,
+        "usage": {
+          "inputTokens": 45065,
+          "outputTokens": 13018,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 63715
+        }
+      }
+    ]
+  },
+  {
+    "role": "rtl_cov",
+    "call": 4,
+    "events": [
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 1,
+        "usage": {
+          "inputTokens": 517,
+          "outputTokens": 421,
+          "cacheReadTokens": 6528,
+          "cacheWriteTokens": 0,
+          "totalTokens": 7466
+        }
+      }
+    ]
+  },
+  {
+    "role": "module_stimulus_writer",
+    "call": 5,
+    "events": [
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 1,
+        "usage": {
+          "inputTokens": 44813,
+          "outputTokens": 3879,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 54324
+        }
+      }
+    ]
+  }
+]

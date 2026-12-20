@@ -1,0 +1,157 @@
+{
+  "strategy": "选择 CBR、VBR 和不同 slice height 的整帧配置，覆盖码率控制与图像质量相关路径；先由各整帧用例完成 Chronon 与项目 C 参考输出对比，再在原 RTL 中复用相同像素和 ready 激励。对 PPS、payload 和 chunk 分别施加不同相位的间歇背压，检查六个模块的禁用旁路、历史查询、熵编码、模式判决、速率控制活动，以及复用器和输出缓冲在真实握手下的打包计数与元数据一致性。存在性行为使用 some，所有触发必须成立的安全与旁路性质使用 all；这些 CK 是定向覆盖而非穷尽验证。",
+  "cases": [
+    {
+      "id": "cbr-staggered-stall",
+      "suite": "cbr97",
+      "frame": 0,
+      "ready": {
+        "pps": { "period": 7, "start": 1, "blocked": 2 },
+        "payload": { "period": 11, "start": 2, "blocked": 4 },
+        "chunk": { "period": 13, "start": 3, "blocked": 4 }
+      }
+    },
+    {
+      "id": "vbr-long-stall",
+      "suite": "vbr97",
+      "frame": 1,
+      "ready": {
+        "pps": { "period": 9, "start": 4, "blocked": 2 },
+        "payload": { "period": 17, "start": 4, "blocked": 6 },
+        "chunk": { "period": 19, "start": 5, "blocked": 5 }
+      }
+    },
+    {
+      "id": "h12-dense-stall",
+      "suite": "h12c99",
+      "frame": 2,
+      "ready": {
+        "pps": { "period": 5, "start": 2, "blocked": 1 },
+        "payload": { "period": 23, "start": 7, "blocked": 8 },
+        "chunk": { "period": 15, "start": 6, "blocked": 5 }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "CK-ICH-BYPASS",
+      "module": "dsce_ich",
+      "statement": "当历史模块未使能时，打包工作请求必须同拍原样旁路到结果端口。",
+      "cases": ["cbr-staggered-stall", "vbr-long-stall", "h12-dense-stall"],
+      "when": [["enable", "eq", 0]],
+      "expect": [["result", "eq", "request"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-ICH-LOOKUP",
+      "module": "dsce_ich",
+      "statement": "在 PREDICT 查询模式下处理非零工作请求时，至少观察一次历史查询或更新使结果不同于输入请求。",
+      "cases": ["cbr-staggered-stall", "vbr-long-stall", "h12-dense-stall"],
+      "when": [["enable", "eq", 1], ["query_mode", "eq", 1], ["request", "ne", 0]],
+      "expect": [["result", "ne", "request"]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-ENT-BYPASS",
+      "module": "dsce_entropy",
+      "statement": "熵编码模块未使能时，工作请求必须同拍原样传递到结果端口。",
+      "cases": ["cbr-staggered-stall", "vbr-long-stall", "h12-dense-stall"],
+      "when": [["enable", "eq", 0]],
+      "expect": [["result", "eq", "request"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-ENT-CODE",
+      "module": "dsce_entropy",
+      "statement": "熵编码使能且不是组初始化时，对非零工作请求至少观察一次同拍产生非零码字。",
+      "cases": ["cbr-staggered-stall", "vbr-long-stall", "h12-dense-stall"],
+      "when": [["enable", "eq", 1], ["initialize_group", "eq", 0], ["request", "ne", 0]],
+      "expect": [["code", "ne", 0]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-MODE-BYPASS",
+      "module": "dsce_mode_select",
+      "statement": "模式选择的提交使能固定关闭时，无论判决阶段如何，工作请求均应同拍原样旁路。",
+      "cases": ["cbr-staggered-stall", "vbr-long-stall", "h12-dense-stall"],
+      "when": [["enable", "eq", 0]],
+      "expect": [["result", "eq", "request"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-MODE-DECIDE",
+      "module": "dsce_mode_select",
+      "statement": "判决使能有效且处理非零请求时，至少观察一次模式选择给出 ICH 优先判决。",
+      "cases": ["cbr-staggered-stall", "vbr-long-stall", "h12-dense-stall"],
+      "when": [["enable", "eq", 0], ["decide_enable", "eq", 1], ["request", "ne", 0]],
+      "expect": [["ich_preferred", "eq", 1]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-RC-BYPASS",
+      "module": "dsce_rate_control",
+      "statement": "速率控制操作未使能时，打包工作请求必须同拍无修改地到达结果端口。",
+      "cases": ["cbr-staggered-stall", "vbr-long-stall", "h12-dense-stall"],
+      "when": [["enable", "eq", 0]],
+      "expect": [["result", "eq", "request"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-RC-UPDATE",
+      "module": "dsce_rate_control",
+      "statement": "速率控制使能并处理非零请求时，至少观察一次偏移、组状态或 VBR drain 操作改变工作结果。",
+      "cases": ["cbr-staggered-stall", "vbr-long-stall", "h12-dense-stall"],
+      "when": [["enable", "eq", 1], ["request", "ne", 0]],
+      "expect": [["result", "ne", "request"]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-MUX-NO-FAULT",
+      "module": "dsce_substream_mux",
+      "statement": "清除无效后的合法整帧编码和背压传输过程中，子流复用器不得报告故障。",
+      "cases": ["cbr-staggered-stall", "vbr-long-stall", "h12-dense-stall"],
+      "when": [["clear", "eq", 0]],
+      "expect": [["fault", "eq", 0]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-MUX-PACKED-BYTES",
+      "module": "dsce_substream_mux",
+      "statement": "复用器的打包输出在实际握手时必须携带一到八个有效字节，不允许有效传输带有零字节或超过 64 位输出宽度的计数。",
+      "cases": ["cbr-staggered-stall", "vbr-long-stall", "h12-dense-stall"],
+      "when": [["out_valid", "eq", 1], ["out_ready", "eq", 1]],
+      "expect": [["out_bytes", "gt", 0], ["out_bytes", "le", 8]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-OUT-PAYLOAD-COUNT",
+      "module": "dsce_output_buffer",
+      "statement": "输出缓冲只有在其已写入压缩数据后才可转发有效 payload；实际 payload 握手时写入字节计数必须非零。",
+      "cases": ["cbr-staggered-stall", "vbr-long-stall", "h12-dense-stall"],
+      "when": [["out_valid", "eq", 1], ["out_ready", "eq", 1]],
+      "expect": [["written_bytes", "gt", 0]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-OUT-CHUNK-BOUND",
+      "module": "dsce_output_buffer",
+      "statement": "输出缓冲的 chunk 元数据在实际握手时，其块长度不得超过已累计写入的压缩字节总数；VBR 的零长度元数据也受此一致性上界约束。",
+      "cases": ["cbr-staggered-stall", "vbr-long-stall", "h12-dense-stall"],
+      "when": [["chunk_valid", "eq", 1], ["chunk_ready", "eq", 1]],
+      "expect": [["chunk_data", "le", "written_bytes"]],
+      "mode": "all",
+      "after": 0
+    }
+  ]
+}

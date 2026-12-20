@@ -1,0 +1,12 @@
+{
+  "BPC-UNUSED-FIELDS": {
+    "ck": "BPC-UNUSED-FIELDS",
+    "passed": true,
+    "checks": 4
+  },
+  "API-RECOMPUTE": {
+    "ck": "API-RECOMPUTE",
+    "passed": true,
+    "checks": 1
+  }
+}

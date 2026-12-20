@@ -1,0 +1,73 @@
+{
+  "gen_tb": {
+    "url": "https://github.com/gokeshenzhen/gen-tb-skill",
+    "commit": "0cba0a657ae28f590a0aed4623675982294eafb2",
+    "path": "external/gen-tb"
+  },
+  "haven": {
+    "url": "https://github.com/mcc311/haven",
+    "commit": "b2beffbdeb940cbc84637f3425eee4b0e2fbe142",
+    "path": "external/haven"
+  },
+  "rtl_coverage_agents": {
+    "url": "https://github.com/Henil-08/rtl-coverage-agents",
+    "commit": "92e5d57396e2890fa481925d1a166e57a34483aa",
+    "path": "external/rtl-coverage-agents"
+  },
+  "fm_agent": {
+    "url": "https://github.com/fmagent-project/FM-Agent",
+    "commit": "f56a4332b7aff1b3cc97bf3d40cf38b0fee6a566",
+    "path": "external/FM-Agent"
+  },
+  "target_repository": {
+    "source_root": "../..",
+    "commit": "c5e40e09b28d40d83413c2b7df8396d4121d6041"
+  },
+  "design_cohorts": {
+    "controller": {
+      "source_root": "../..",
+      "commit": "ed696616e62c885e3df1f42d1885cfb9f033bf37",
+      "path": "inputs/dsc"
+    },
+    "frontend": {
+      "source_root": "../..",
+      "commit": "ed696616e62c885e3df1f42d1885cfb9f033bf37",
+      "path": "inputs/dsc_full"
+    },
+    "models": {
+      "source_root": "../dsc_chronon_frame",
+      "commit": "0eea2656cbe20d3448ce3725f095c7077153fe35",
+      "path": "../dsc_chronon_frame/models",
+      "generated": {
+        "source_release": "dsc-c-model-decomposition-v1",
+        "generator": "../dsc_chronon_frame/tools/extract_framework.py",
+        "frame_ast_sha256": "eb46fc814aae2506325f368525842788c78b45abc5d55c1bfbdf241e6aa385c2",
+        "bindings.hpp": "3e4738a0653a939ea3136781e28bdaffd23441147aaff716ac97ed4413be2457",
+        "dsce_ctrl_abi.h": "e2542bf0fa053f31980fe5fd747634d2dd13c4fa46e6cd92ce5532b058ccb4c2",
+        "frame.chronon.yaml": "6215cf53b6d64c0fc9589071e588e7a73b82367deafc3c57586959abacf93560",
+        "ast-bindings.json": "5e6b83e9c0e23efe32a4b122b0345d0a0fbf7d8fa96eb70cf628fd0fae7f7d49"
+      },
+      "fixtures": {
+        "source_release": "dsc-chronon-frame-v1",
+        "archive": "../dsc_chronon_frame/evidence/frame-vectors.tar.gz",
+        "functional_reference_commit": "ed696616e62c885e3df1f42d1885cfb9f033bf37",
+        "manifest": "cases.json"
+      }
+    }
+  },
+  "uvm": {
+    "url": "https://www.accellera.org/images/downloads/standards/uvm/1800.2-2020.3.2%20Release.gz",
+    "sha256": "4664ac015f23c72106dd785906aa874d70932ea63f74b85de1e32fa5339c15eb",
+    "path": "external/1800.2-2020.3.2"
+  },
+  "verilator": {
+    "url": "https://github.com/verilator/verilator",
+    "tag": "v5.052",
+    "commit": "ea338be98e1e838d3518809ce8899f85a009963c"
+  },
+  "dsh": {
+    "package": "@deepseek-ai/dsh",
+    "version": "0.2.2-rc.5",
+    "node": "24.11.1"
+  }
+}

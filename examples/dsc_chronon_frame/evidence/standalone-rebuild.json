@@ -1,0 +1,96 @@
+{
+  "source_revision": "ed696616e62c885e3df1f42d1885cfb9f033bf37",
+  "chronon_revision": "772c2996de96b776cd181fdb590624223f8766c5",
+  "band_module_sha256": "7fb9bce5f2464d07245855c5ea403c378ab1a3449de50bc441de8d99b1093b2c",
+  "vectors_archive_sha256": "aa019189e2eeb46e41b94fbfe5dc05a1f921177a5a663821ba132a949b0d9098",
+  "rebuilt_from_sources": [
+    "Slang AST",
+    "Chronon C++ model",
+    "Verilator simulator"
+  ],
+  "rebuilt_artifacts": {
+    "binary_sha256": "988ae31ccefe35a183c254100a7638317957f6c49b583b1a45c6ebf53b7c92c4",
+    "yaml_sha256": "6215cf53b6d64c0fc9589071e588e7a73b82367deafc3c57586959abacf93560",
+    "rtl_sha256": "836cdc669f4057537d3a2f850f89f6a62cc9c09763a79fcd7feb6bba375928b1"
+  },
+  "calibration_then_qualification": {
+    "calibration_cases_passed": 3,
+    "separate_validation_cases_passed": 2,
+    "rtl_cycles_compared": 84649,
+    "checks_passed": 12
+  },
+  "full_vector_suite": {
+    "functional_passed": 12,
+    "rtl_passed": 12,
+    "rtl_cycles_compared": 594097,
+    "top_signal_values_compared": 14035036,
+    "slice_signal_values_compared": 27622390
+  },
+  "bank_release_recount": {
+    "checkpoint": "dsce_band_input:READ:RELEASE:RELEASE-WRITABLE",
+    "cases": 6,
+    "cycles_per_engine": 3148,
+    "checks": [
+      {
+        "check": "release_clears_selected_full_flag",
+        "engine": "chronon",
+        "hits": 36,
+        "failures": 0
+      },
+      {
+        "check": "release_clears_selected_full_flag",
+        "engine": "rtl",
+        "hits": 36,
+        "failures": 0
+      },
+      {
+        "check": "concurrent_release_write_bank0",
+        "engine": "chronon",
+        "hits": 12,
+        "failures": 0
+      },
+      {
+        "check": "concurrent_release_write_bank0",
+        "engine": "rtl",
+        "hits": 12,
+        "failures": 0
+      },
+      {
+        "check": "concurrent_release_write_bank1",
+        "engine": "chronon",
+        "hits": 12,
+        "failures": 0
+      },
+      {
+        "check": "concurrent_release_write_bank1",
+        "engine": "rtl",
+        "hits": 12,
+        "failures": 0
+      },
+      {
+        "check": "deferred_released_bank0_ready",
+        "engine": "chronon",
+        "hits": 587,
+        "failures": 0
+      },
+      {
+        "check": "deferred_released_bank0_ready",
+        "engine": "rtl",
+        "hits": 587,
+        "failures": 0
+      },
+      {
+        "check": "deferred_released_bank1_ready",
+        "engine": "chronon",
+        "hits": 593,
+        "failures": 0
+      },
+      {
+        "check": "deferred_released_bank1_ready",
+        "engine": "rtl",
+        "hits": 593,
+        "failures": 0
+      }
+    ]
+  }
+}

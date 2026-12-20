@@ -1,0 +1,44 @@
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13178, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13211, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13244, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13277, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13310, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13343, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13376, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14772, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14805, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14838, timing group from output port.
+ time 1ps
+ capacitance 1fF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1pW
+ distance 1um
+LINK_COMPLETE
+Clock                   Period          Waveform
+----------------------------------------------------
+core_clk               4000.00        0.00   2000.00
+CONSTRAINT_CHECK 1
+QUERY mid_error
+Startpoint                           Endpoint                                 Slack
+----------------------------------------------------------------------------------
+_3149756_/Q (DFFHQx4_ASAP7_75t_R)    _3169110_/D (DFFHQx4_ASAP7_75t_R)    -13321.1064
+_3149756_/Q (DFFHQx4_ASAP7_75t_R)    _3169111_/D (DFFHQx4_ASAP7_75t_R)    -13321.1064
+_3149756_/Q (DFFHQx4_ASAP7_75t_R)    _3169112_/D (DFFHQx4_ASAP7_75t_R)    -13321.1064
+
+QUERY residual
+Startpoint                           Endpoint                                 Slack
+----------------------------------------------------------------------------------
+_3162130_/Q (DFFHQx4_ASAP7_75t_R)    _3167907_/D (DFFHQx4_ASAP7_75t_R)    -11573.0078
+_3162130_/Q (DFFHQx4_ASAP7_75t_R)    _3167939_/D (DFFHQx4_ASAP7_75t_R)    -11573.0078
+_3162130_/Q (DFFHQx4_ASAP7_75t_R)    _3167971_/D (DFFHQx4_ASAP7_75t_R)    -11573.0078
+
+QUERY bp_low
+Startpoint                           Endpoint                                 Slack
+----------------------------------------------------------------------------------
+_3157143_/Q (DFFHQx4_ASAP7_75t_R)    _3176138_/D (DFFHQx4_ASAP7_75t_R)    -17814.6992
+_3157143_/Q (DFFHQx4_ASAP7_75t_R)    _3176135_/D (DFFHQx4_ASAP7_75t_R)    -17775.9238
+_3157143_/Q (DFFHQx4_ASAP7_75t_R)    _3176136_/D (DFFHQx4_ASAP7_75t_R)    -17775.9238
+
+TARGETS_COMPLETE

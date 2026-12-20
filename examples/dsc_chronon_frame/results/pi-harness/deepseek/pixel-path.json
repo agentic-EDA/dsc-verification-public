@@ -1,0 +1,187 @@
+{
+  "strategy": "针对 DSC 编码器的六个模块做分层验证：先用 cbr97、vbr97、h12c99、native420 四种整帧配置与原 RTL 逐拍轨迹对比，确认工程侧整帧链路（前端像素转换、像素行缓存、线重构缓存、块预测搜索、预测量化重建、平坦度更新）在真实像素流下的行为一致。策略上优先选择能真正触发模块活动的场景：像素前端的组合旁路与活动转换（不同 cfg 下 RGB 上采样/下采样与 native 4:2:0 子采样）、像素缓存的写入与读行释放（line_full/line_index 推进）、线缓存的提交与换行（current/previous/bp 三组窗口）、块预测搜索的清除与可用性（prediction_valid）、预测量化重建的使能与直通、平坦度的使能与直通。ready 激励采用非恒 ready 的节流模式，制造 valid&&!ready 的阻塞拍，以检查协议保持能力；同时保留一个恒 ready 用例作为基准。每条 CK 的判据使用实际存在且已接线的端口，组合旁路用同拍（after=0）比较输入输出相等，活动路径用下一拍（after=1）或 some 覆盖目标观察输出变化，不把 expect 写成 when 的重复。",
+  "cases": [
+    {
+      "id": "cbr-slice-throttle",
+      "suite": "cbr97",
+      "frame": 0,
+      "ready": {
+        "pps": {"period": 5, "start": 1, "blocked": 2},
+        "payload": {"period": 3, "start": 0, "blocked": 1},
+        "chunk": {"period": 7, "start": 2, "blocked": 3}
+      }
+    },
+    {
+      "id": "vbr-free-flow",
+      "suite": "vbr97",
+      "frame": 1,
+      "ready": {
+        "pps": {"period": 1, "start": 0, "blocked": 0},
+        "payload": {"period": 1, "start": 0, "blocked": 0},
+        "chunk": {"period": 1, "start": 0, "blocked": 0}
+      }
+    },
+    {
+      "id": "h12-slice-burst",
+      "suite": "h12c99",
+      "frame": 2,
+      "ready": {
+        "pps": {"period": 1, "start": 0, "blocked": 0},
+        "payload": {"period": 4, "start": 2, "blocked": 2},
+        "chunk": {"period": 6, "start": 1, "blocked": 2}
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "CK-FRONT-BYPASS-EQ",
+      "module": "dsce_pixel_frontend",
+      "statement": "当 cfg 不变且输入像素保持时，前端组合转换应在同一拍给出稳定的样本输出，即同拍样本输出与上一拍样本输出相等。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow"],
+      "when": [["cfg", "eq", "prev.cfg"], ["pixels", "eq", "prev.pixels"]],
+      "expect": [["samples", "eq", "prev.samples"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-FRONT-SAMPLE-CHANGE",
+      "module": "dsce_pixel_frontend",
+      "statement": "在固定配置下输入像素发生变化时，组合转换路径应给出与上一拍不同的样本输出，覆盖活动转换而非恒定值。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow", "h12-slice-burst"],
+      "when": [["pixels", "ne", "prev.pixels"]],
+      "expect": [["samples", "ne", "prev.samples"]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-FRONT-STABLE-SAMPLES",
+      "module": "dsce_pixel_frontend",
+      "statement": "输入像素与配置均保持不变时，前端样本输出在多余拍上保持稳定，避免组合路径出现无输入的抖动。",
+      "cases": ["h12-slice-burst"],
+      "when": [["cfg", "eq", "prev.cfg"], ["pixels", "eq", "prev.pixels"]],
+      "expect": [["samples", "eq", "prev.samples"]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-BUF-ACCEPT-WHEN-READY",
+      "module": "dsce_pixel_buffer",
+      "statement": "输入有效且缓存接收（in_ready 为 1）时，行缓存应持续接收样本，即 in_ready 保持为 1 以便写入整行。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow", "h12-slice-burst"],
+      "when": [["in_valid", "eq", 1], ["in_ready", "eq", 1]],
+      "expect": [["in_ready", "eq", 1]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-BUF-LINE-FULL-MATCHES-WINDOW",
+      "module": "dsce_pixel_buffer",
+      "statement": "行缓存报告 line_full 为 1 时，窗口数据 window_data 应非零（已装载真实样本），且行索引 line_index 在 0 到 slice_height-1 的有效范围内。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow", "h12-slice-burst"],
+      "when": [["line_full", "eq", 1]],
+      "expect": [["window_data", "ne", 0]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-BUF-RELEASE-ADVANCES-INDEX",
+      "module": "dsce_pixel_buffer",
+      "statement": "读行释放事件（release_line 有效且当前行已满）后，行索引发生变化，说明读取方释放一条已满行会推进行索引。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow", "h12-slice-burst"],
+      "when": [["release_line", "eq", 1], ["line_full", "eq", 1]],
+      "expect": [["line_index", "ne", "prev.line_index"]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-LINE-COMMIT-FILLS-CURRENT",
+      "module": "dsce_line_buffer",
+      "statement": "提交重构样本（commit_valid 为 1）后，当前行窗口 current_window 应为非零，说明重构样本被写入线缓存。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow", "h12-slice-burst"],
+      "when": [["commit_valid", "eq", 1]],
+      "expect": [["current_window", "ne", 0]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-LINE-PREV-WINDOW-ACTIVE",
+      "module": "dsce_line_buffer",
+      "statement": "线缓存长时间运行时上一行窗口 previous_window 应出现内容变化，覆盖 bank 数据被真实样本填充的活动，而非恒定复位值。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow", "h12-slice-burst"],
+      "when": [["commit_valid", "eq", 1]],
+      "expect": [["previous_window", "ne", 0]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-LINE-BP-WINDOW-COVER",
+      "module": "dsce_line_buffer",
+      "statement": "换行推进后块预测参考窗口 bp_window 出现非零内容，覆盖块预测参考数据的可用性。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow"],
+      "when": [["advance_line", "eq", 1]],
+      "expect": [["bp_window", "ne", 0]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-BP-CLEAR-DROPS-VALID",
+      "module": "dsce_bp_search",
+      "statement": "清除事件（clear 有效）后块预测可用性 prediction_valid 应为 0，说明清除会重置可用状态。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow", "h12-slice-burst"],
+      "when": [["clear", "eq", 1]],
+      "expect": [["prediction_valid", "eq", 0], ["prediction", "eq", 0]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-BP-RESULT-ACTIVE",
+      "module": "dsce_bp_search",
+      "statement": "搜索使能有效且请求非零时，块预测搜索应给出活动结果，result 在下一拍发生变化，覆盖真实搜索路径。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow", "h12-slice-burst"],
+      "when": [["enable", "eq", 1], ["request", "ne", 0]],
+      "expect": [["result", "ne", "prev.result"]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-PQR-DISABLE-PASSTHROUGH",
+      "module": "dsce_pred_quant_recon",
+      "statement": "使能关闭时，预测量化重建应把工作请求原样直通到结果，即同拍 result 等于 request。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow", "h12-slice-burst"],
+      "when": [["enable", "eq", 0]],
+      "expect": [["result", "eq", "request"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-PQR-ENABLE-CHANGES-RESULT",
+      "module": "dsce_pred_quant_recon",
+      "statement": "使能有效时结果不再等于输入请求，说明预测、量化与重建确实改写了工作数据。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow", "h12-slice-burst"],
+      "when": [["enable", "eq", 1], ["request", "ne", 0]],
+      "expect": [["result", "ne", "request"]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-FLAT-DISABLE-PASSTHROUGH",
+      "module": "dsce_flatness",
+      "statement": "平坦度模块使能关闭时，打包工作请求应原样直通到结果，即同拍 result 等于 request。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow", "h12-slice-burst"],
+      "when": [["enable", "eq", 0]],
+      "expect": [["result", "eq", "request"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-FLAT-ENABLE-UPDATES-RESULT",
+      "module": "dsce_flatness",
+      "statement": "平坦度使能有效且请求非零时，结果与输入请求不同，说明平坦度字段确实被更新。",
+      "cases": ["cbr-slice-throttle", "vbr-free-flow", "h12-slice-burst"],
+      "when": [["enable", "eq", 1], ["request", "ne", 0]],
+      "expect": [["result", "ne", "request"]],
+      "mode": "some",
+      "after": 0
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "n": 62,
+  "project_c_pass": 58,
+  "rtl_pass": 58,
+  "rtl_cycles": 3224185,
+  "random_attempted": 36,
+  "functional": {
+    "chronon": {
+      "hit": 37,
+      "total": 39,
+      "missing": [
+        "core0.fault",
+        "core1.fault"
+      ]
+    },
+    "rtl": {
+      "hit": 37,
+      "total": 39,
+      "missing": [
+        "core0.fault",
+        "core1.fault"
+      ]
+    }
+  },
+  "rtl_source": {
+    "line": {
+      "hit": 219,
+      "total": 238
+    },
+    "branch": {
+      "hit": 533,
+      "total": 588
+    },
+    "expr": {
+      "hit": 713,
+      "total": 879
+    }
+  }
+}

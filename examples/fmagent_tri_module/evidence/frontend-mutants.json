@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "mutants": {
+    "lane_order": {
+      "killed": true,
+      "target_ck": "ONE-HOT-LANE",
+      "samples": 675,
+      "mismatches": 672,
+      "targeted_mismatches": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "rtl_sha256": "0e16bed417dbf5bb16f02fbe399a2f72b2801d09fd2c876a7dc87de9bddd7fbc",
+      "binary_sha256": "f9217cd506d4dfa5c46eccfa1da8c6938efdb32d72b7ff3a9b25fa692d4b4f13",
+      "trace_sha256": "a7601b055dbd639e522954c27a59acb583a50feef980ca9d1bf126682dd9aad3"
+    },
+    "upper_saturation": {
+      "killed": true,
+      "target_ck": "BPC16-UPPER-SAT",
+      "samples": 675,
+      "mismatches": 1,
+      "targeted_mismatches": [
+        12
+      ],
+      "rtl_sha256": "c61f13c114038caf73beb12248164c02ec5967d5d69672a8cbc1876f9282cf84",
+      "binary_sha256": "969ec338b9026d756309262baf29008620d30b1c0c865f66c2923f83b7b83de2",
+      "trace_sha256": "d34a5c8e34f99018913dabb08f65c50cd10debc939f171610f678362b9ee5a13"
+    }
+  },
+  "profile": "<WORKSPACE>/runs/frontend_chronon_20261209_01/profile"
+}

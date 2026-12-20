@@ -1,0 +1,394 @@
+{
+  "pyslang": "11.0.0",
+  "rtl_files_sha256": {
+    "rtl/dsce_band_input.sv": "61baa15d55de212d55b99d1c2dcd69679e0ef7d15193278650d4c135785eba62",
+    "rtl/dsce_bp_search.sv": "9d43dffb99abaf0e51564ad24d6e6fef5985fc4703d9a27345da566b5034c96e",
+    "rtl/dsce_cfg_pps.sv": "8ecdb60abab9529c0a9d2052064d36c3dfdcbcf68192560c342e75e62ec612f3",
+    "rtl/dsce_entropy.sv": "ff2ab26a217e4eb41b811f405a98d15fd6901ffc6d72961338d4313e3903ecd2",
+    "rtl/dsce_flatness.sv": "1ed4b14a540487638cdb8a97a13a4a797dbe28295688cc7b88c6ee55b109ac1b",
+    "rtl/dsce_frame_output.sv": "fa4278be9551ade1c594b89d494cbd701651673738ecdc6987cc9b65cf601fad",
+    "rtl/dsce_frame_top.sv": "90228e7c24db4d8a2c97c9b033579782e345b7b11f011287fe3a61e1800d6970",
+    "rtl/dsce_ich.sv": "1f6a0904e3e9a2e6913c86ec0164d5164afaeedb88107d4ae7d2b248a23a4727",
+    "rtl/dsce_line_buffer.sv": "7129e1b3d4c236d2bde12aa0a7b62433b1ead4999352632f5a3101e6c3581c26",
+    "rtl/dsce_math_pkg.sv": "2558a96b7251271304576e6ae5a17b7c4d5369d501acea9be2e9b0918c951552",
+    "rtl/dsce_mode_select.sv": "ae5f8805dcdc007db261c05432d46a3e630b92639c2d005c0d41dfbc98a5bba3",
+    "rtl/dsce_output_buffer.sv": "2c287c784cfc062abf37e0632684b1d20a512a1a08b2cac591e515b7e15bb5fd",
+    "rtl/dsce_pixel_buffer.sv": "d6f2954c6505c13ed9bff740f39a29c5e7c4c6a99c7f5372026c1f3d1ae2fa9b",
+    "rtl/dsce_pixel_frontend.sv": "1624ba89802ac74b40be0aa9c58da6ceef641516eef3a5c8f38dd327534c29e2",
+    "rtl/dsce_pps_fields.svh": "5cc845d4f41c9b2208cdcdda820c0ea9c70897f780daf32bcc676c790b2e0fd4",
+    "rtl/dsce_pred_quant_recon.sv": "6805ddcef6796bdec2945e3e119eb2302bc5db41260746c7915b7cab031ccb26",
+    "rtl/dsce_rate_control.sv": "3d728f3defc39530b6924a2f0ced209c9da6c5ddb7890ea9a54858ee3848a820",
+    "rtl/dsce_slice_ctrl.sv": "8e4202471e9cd027bb385dddf6820c413987604a0c8990fa26bd3cefa09a052a",
+    "rtl/dsce_substream_mux.sv": "19db3267659d502eae8a9c9e9df5a8c05645b6151193a3309a0f5236b982bc4a",
+    "rtl/dsce_top.sv": "53028dc02fba0841a7ae7317d6efac4e1f518ac0257bd418157099bea2273a61",
+    "rtl/dsce_types_pkg.sv": "6c58552662daad6c2fdae956ae542445c06f7d49536e66aa8b6f51c9a2869023",
+    "rtl/files.f": "5e534969d8135b3dfbf730c6399920270aa022f91083cec12fb011a6a91ff82a"
+  },
+  "arrays": {
+    "u_input.input_banks[0].memory": [
+      64,
+      46080
+    ],
+    "u_input.input_banks[1].memory": [
+      64,
+      46080
+    ],
+    "u_output.output_banks[0].slice_banks[0].memory": [
+      32,
+      6144
+    ],
+    "u_output.output_banks[0].slice_banks[1].memory": [
+      32,
+      6144
+    ],
+    "u_output.output_banks[0].slice_banks[2].memory": [
+      32,
+      6144
+    ],
+    "u_output.output_banks[0].slice_banks[3].memory": [
+      32,
+      6144
+    ],
+    "u_output.output_banks[1].slice_banks[0].memory": [
+      32,
+      6144
+    ],
+    "u_output.output_banks[1].slice_banks[1].memory": [
+      32,
+      6144
+    ],
+    "u_output.output_banks[1].slice_banks[2].memory": [
+      32,
+      6144
+    ],
+    "u_output.output_banks[1].slice_banks[3].memory": [
+      32,
+      6144
+    ],
+    "encoders[0].u_core.u_pixels.row_banks[0].component_banks[0].memory": [
+      16,
+      512
+    ],
+    "encoders[0].u_core.u_pixels.row_banks[0].component_banks[1].memory": [
+      16,
+      512
+    ],
+    "encoders[0].u_core.u_pixels.row_banks[0].component_banks[2].memory": [
+      16,
+      512
+    ],
+    "encoders[0].u_core.u_pixels.row_banks[0].component_banks[3].memory": [
+      16,
+      512
+    ],
+    "encoders[0].u_core.u_pixels.row_banks[1].component_banks[0].memory": [
+      16,
+      512
+    ],
+    "encoders[0].u_core.u_pixels.row_banks[1].component_banks[1].memory": [
+      16,
+      512
+    ],
+    "encoders[0].u_core.u_pixels.row_banks[1].component_banks[2].memory": [
+      16,
+      512
+    ],
+    "encoders[0].u_core.u_pixels.row_banks[1].component_banks[3].memory": [
+      16,
+      512
+    ],
+    "encoders[0].u_core.u_lines.component_banks[0].current_memory": [
+      48,
+      172
+    ],
+    "encoders[0].u_core.u_lines.component_banks[0].reference_banks[0].memory": [
+      48,
+      171
+    ],
+    "encoders[0].u_core.u_lines.component_banks[0].reference_banks[1].memory": [
+      48,
+      171
+    ],
+    "encoders[0].u_core.u_lines.component_banks[1].current_memory": [
+      48,
+      172
+    ],
+    "encoders[0].u_core.u_lines.component_banks[1].reference_banks[0].memory": [
+      48,
+      171
+    ],
+    "encoders[0].u_core.u_lines.component_banks[1].reference_banks[1].memory": [
+      48,
+      171
+    ],
+    "encoders[0].u_core.u_lines.component_banks[2].current_memory": [
+      48,
+      172
+    ],
+    "encoders[0].u_core.u_lines.component_banks[2].reference_banks[0].memory": [
+      48,
+      171
+    ],
+    "encoders[0].u_core.u_lines.component_banks[2].reference_banks[1].memory": [
+      48,
+      171
+    ],
+    "encoders[0].u_core.u_lines.component_banks[2].reference_banks[2].memory": [
+      48,
+      171
+    ],
+    "encoders[0].u_core.u_lines.component_banks[3].current_memory": [
+      48,
+      172
+    ],
+    "encoders[0].u_core.u_lines.component_banks[3].reference_banks[0].memory": [
+      48,
+      171
+    ],
+    "encoders[0].u_core.u_lines.component_banks[3].reference_banks[1].memory": [
+      48,
+      171
+    ],
+    "encoders[0].u_core.u_mux.stream_banks[0].balance": [
+      64,
+      256
+    ],
+    "encoders[0].u_core.u_mux.stream_banks[0].sizes": [
+      8,
+      256
+    ],
+    "encoders[0].u_core.u_mux.stream_banks[1].balance": [
+      64,
+      256
+    ],
+    "encoders[0].u_core.u_mux.stream_banks[1].sizes": [
+      8,
+      256
+    ],
+    "encoders[0].u_core.u_mux.stream_banks[2].balance": [
+      64,
+      256
+    ],
+    "encoders[0].u_core.u_mux.stream_banks[2].sizes": [
+      8,
+      256
+    ],
+    "encoders[0].u_core.u_mux.stream_banks[3].balance": [
+      64,
+      256
+    ],
+    "encoders[0].u_core.u_mux.stream_banks[3].sizes": [
+      8,
+      256
+    ],
+    "encoders[0].u_core.u_output.byte_banks[0].memory": [
+      8,
+      512
+    ],
+    "encoders[0].u_core.u_output.byte_banks[1].memory": [
+      8,
+      512
+    ],
+    "encoders[0].u_core.u_output.byte_banks[2].memory": [
+      8,
+      512
+    ],
+    "encoders[0].u_core.u_output.byte_banks[3].memory": [
+      8,
+      512
+    ],
+    "encoders[0].u_core.u_output.byte_banks[4].memory": [
+      8,
+      512
+    ],
+    "encoders[0].u_core.u_output.byte_banks[5].memory": [
+      8,
+      512
+    ],
+    "encoders[0].u_core.u_output.byte_banks[6].memory": [
+      8,
+      512
+    ],
+    "encoders[0].u_core.u_output.byte_banks[7].memory": [
+      8,
+      512
+    ],
+    "encoders[1].u_core.u_pixels.row_banks[0].component_banks[0].memory": [
+      16,
+      512
+    ],
+    "encoders[1].u_core.u_pixels.row_banks[0].component_banks[1].memory": [
+      16,
+      512
+    ],
+    "encoders[1].u_core.u_pixels.row_banks[0].component_banks[2].memory": [
+      16,
+      512
+    ],
+    "encoders[1].u_core.u_pixels.row_banks[0].component_banks[3].memory": [
+      16,
+      512
+    ],
+    "encoders[1].u_core.u_pixels.row_banks[1].component_banks[0].memory": [
+      16,
+      512
+    ],
+    "encoders[1].u_core.u_pixels.row_banks[1].component_banks[1].memory": [
+      16,
+      512
+    ],
+    "encoders[1].u_core.u_pixels.row_banks[1].component_banks[2].memory": [
+      16,
+      512
+    ],
+    "encoders[1].u_core.u_pixels.row_banks[1].component_banks[3].memory": [
+      16,
+      512
+    ],
+    "encoders[1].u_core.u_lines.component_banks[0].current_memory": [
+      48,
+      172
+    ],
+    "encoders[1].u_core.u_lines.component_banks[0].reference_banks[0].memory": [
+      48,
+      171
+    ],
+    "encoders[1].u_core.u_lines.component_banks[0].reference_banks[1].memory": [
+      48,
+      171
+    ],
+    "encoders[1].u_core.u_lines.component_banks[1].current_memory": [
+      48,
+      172
+    ],
+    "encoders[1].u_core.u_lines.component_banks[1].reference_banks[0].memory": [
+      48,
+      171
+    ],
+    "encoders[1].u_core.u_lines.component_banks[1].reference_banks[1].memory": [
+      48,
+      171
+    ],
+    "encoders[1].u_core.u_lines.component_banks[2].current_memory": [
+      48,
+      172
+    ],
+    "encoders[1].u_core.u_lines.component_banks[2].reference_banks[0].memory": [
+      48,
+      171
+    ],
+    "encoders[1].u_core.u_lines.component_banks[2].reference_banks[1].memory": [
+      48,
+      171
+    ],
+    "encoders[1].u_core.u_lines.component_banks[2].reference_banks[2].memory": [
+      48,
+      171
+    ],
+    "encoders[1].u_core.u_lines.component_banks[3].current_memory": [
+      48,
+      172
+    ],
+    "encoders[1].u_core.u_lines.component_banks[3].reference_banks[0].memory": [
+      48,
+      171
+    ],
+    "encoders[1].u_core.u_lines.component_banks[3].reference_banks[1].memory": [
+      48,
+      171
+    ],
+    "encoders[1].u_core.u_mux.stream_banks[0].balance": [
+      64,
+      256
+    ],
+    "encoders[1].u_core.u_mux.stream_banks[0].sizes": [
+      8,
+      256
+    ],
+    "encoders[1].u_core.u_mux.stream_banks[1].balance": [
+      64,
+      256
+    ],
+    "encoders[1].u_core.u_mux.stream_banks[1].sizes": [
+      8,
+      256
+    ],
+    "encoders[1].u_core.u_mux.stream_banks[2].balance": [
+      64,
+      256
+    ],
+    "encoders[1].u_core.u_mux.stream_banks[2].sizes": [
+      8,
+      256
+    ],
+    "encoders[1].u_core.u_mux.stream_banks[3].balance": [
+      64,
+      256
+    ],
+    "encoders[1].u_core.u_mux.stream_banks[3].sizes": [
+      8,
+      256
+    ],
+    "encoders[1].u_core.u_output.byte_banks[0].memory": [
+      8,
+      512
+    ],
+    "encoders[1].u_core.u_output.byte_banks[1].memory": [
+      8,
+      512
+    ],
+    "encoders[1].u_core.u_output.byte_banks[2].memory": [
+      8,
+      512
+    ],
+    "encoders[1].u_core.u_output.byte_banks[3].memory": [
+      8,
+      512
+    ],
+    "encoders[1].u_core.u_output.byte_banks[4].memory": [
+      8,
+      512
+    ],
+    "encoders[1].u_core.u_output.byte_banks[5].memory": [
+      8,
+      512
+    ],
+    "encoders[1].u_core.u_output.byte_banks[6].memory": [
+      8,
+      512
+    ],
+    "encoders[1].u_core.u_output.byte_banks[7].memory": [
+      8,
+      512
+    ]
+  },
+  "summary": {
+    "revision": "ed696616e62c885e3df1f42d1885cfb9f033bf37",
+    "top": "dsce_frame_top",
+    "large_arrays": 84,
+    "large_array_bits": 8028960,
+    "large_array_bytes": 1003620,
+    "large_array_kib": 980.098,
+    "bits_by_instance": {
+      "u_input": 5898240,
+      "u_output": 1572864,
+      "encoders[0]": 278928,
+      "encoders[1]": 278928
+    },
+    "shape_sha256": "b2bfeb957fbe55c8995991d9e4eded4e09c2fdedafec39186c7472d688ccf94e",
+    "budget_status": "not_configured",
+    "storage_budget_bytes": null,
+    "budget_met": null,
+    "comparison_bytes": 65536,
+    "comparison_basis": "november_reference_only",
+    "ratio": 15.31403,
+    "capacity_warning": true,
+    "macro_mapping": "not_evaluated",
+    "messages": [
+      "SRAM 容量风险。84 个大数组共 980.10 KiB，11 月版的总存储参考目标为 64 KiB，当前需求是其 15.31 倍。",
+      "帧输入缓冲占 720 KiB，输出缓冲占 192 KiB，合计占大数组容量的 93.1%。",
+      "未配置正式预算。64 KiB 仅供跨版本比较。",
+      "尚未核验 SRAM 宏映射。标准单元面积不含这些大数组的存储面积。"
+    ]
+  }
+}

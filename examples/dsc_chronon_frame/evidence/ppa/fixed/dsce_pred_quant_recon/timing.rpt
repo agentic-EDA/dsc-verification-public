@@ -1,0 +1,71 @@
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13178, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13211, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13244, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13277, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13310, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13343, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13376, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14772, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14805, timing group from output port.
+Warning 1212: lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14838, timing group from output port.
+ time 1ps
+ capacitance 1fF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1pW
+ distance 1um
+LINK_COMPLETE
+Clock                   Period          Waveform
+----------------------------------------------------
+core_clk               4000.00        0.00   2000.00
+CONSTRAINT_CHECK 1
+TIMING max
+worst slack max -23289.17969
+tns max -87093704.00000
+NEGATIVE_ENDPOINTS max 5888
+Startpoint                           Endpoint                                 Slack
+----------------------------------------------------------------------------------
+request[19361] (input)               result[24417] (output)               -23289.1836
+request[19361] (input)               result[24437] (output)               -23289.2031
+request[19361] (input)               result[24421] (output)               -23289.1719
+request[19361] (input)               result[24423] (output)               -23289.1719
+request[19361] (input)               result[24429] (output)               -23289.1719
+request[19361] (input)               result[24445] (output)               -23289.1797
+request[19361] (input)               result[24416] (output)               -23288.9570
+request[19361] (input)               result[24418] (output)               -23288.9570
+request[19361] (input)               result[24419] (output)               -23288.9570
+request[19361] (input)               result[24420] (output)               -23288.9570
+
+TIMING min
+worst slack min 0.00000
+tns min 0.00000
+NEGATIVE_ENDPOINTS min 0
+Startpoint                           Endpoint                                 Slack
+----------------------------------------------------------------------------------
+request[0] (input)                   result[0] (output)                      0.0000
+request[10000] (input)               result[10000] (output)                  0.0000
+request[10001] (input)               result[10001] (output)                  0.0000
+request[10002] (input)               result[10002] (output)                  0.0000
+request[10003] (input)               result[10003] (output)                  0.0000
+request[10004] (input)               result[10004] (output)                  0.0000
+request[10005] (input)               result[10005] (output)                  0.0000
+request[10006] (input)               result[10006] (output)                  0.0000
+request[10007] (input)               result[10007] (output)                  0.0000
+request[10008] (input)               result[10008] (output)                  0.0000
+
+STA_ENDPOINTS 31872
+TIMING_COMPLETE
+FIXED_Q_ACTIVITY 0 0.5
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Combinational        7.925227e-03 9.604215e-03 3.130395e-05 1.756075e-02 100.0%
+Clock                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                7.925227e-03 9.604215e-03 3.130395e-05 1.756075e-02 100.0%
+                            45.1%        54.7%         0.2%
+POWER_COMPLETE

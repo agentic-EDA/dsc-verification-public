@@ -1,0 +1,7 @@
+ip_name: dsce_pixel_frontend
+bus_protocol: generic
+ref_model_language: skip
+uvm_version: 2020.3.2
+simulators:
+- vcs
+coverage: true

@@ -1,0 +1,200 @@
+{
+  "scope": "Stage 2 offline qualification of two fixed frames; includes per-case project C replay comparison, Verilator simulation, trajectory and CK checks, and gate/report handling; excludes calibration build, API calls and model build.",
+  "order": [
+    1,
+    2,
+    2,
+    1
+  ],
+  "platform": {
+    "machine": "arm64",
+    "macos": "27.2.1",
+    "cpu": "Apple M2"
+  },
+  "chronon_policy": "sequential",
+  "chronon_workers_per_process": 1,
+  "inputs": {
+    "model": "8ebb51374d30a406e41a84422784462ccdd54ee60bbb1784fb64f2e4afa82128",
+    "rtl": "5b4e008c82b40a6e8ff37714e7eba43c4cb65e4186572dbefc81e5b2cadf9e32",
+    "yaml": "6215cf53b6d64c0fc9589071e588e7a73b82367deafc3c57586959abacf93560",
+    "plan": "db3ba1fe9bd235cf8ee14e116903e22687f0a9ae476c08845c05a7a8092030c1",
+    "catalog": "6e71c54e9752b3ff1e69b1d94f12005416e632fd6f922a4035cc9261f7d3acae",
+    "calibration_sha256": "d8c935fcf91652b0afbd3b68273d426376c287e5cdfae6a72645bce7179684de",
+    "cases_manifest_sha256": "998438cf7f3641ae9fee3dd88182f191cfc7b67a2e9167d15b739855e14f257f"
+  },
+  "cases": [
+    {
+      "id": "cbr-stress",
+      "suite": "cbr97",
+      "frame": 0
+    },
+    {
+      "id": "vbr-stress",
+      "suite": "vbr97",
+      "frame": 1
+    }
+  ],
+  "trials": [
+    {
+      "label": "serial-first",
+      "jobs": 1,
+      "elapsed_seconds": 13.959422,
+      "processes": [
+        {
+          "case": "cbr-stress",
+          "process": "Chronon",
+          "started": 0.020956,
+          "ended": 0.417828
+        },
+        {
+          "case": "cbr-stress",
+          "process": "Verilator",
+          "started": 0.419326,
+          "ended": 5.805062
+        },
+        {
+          "case": "vbr-stress",
+          "process": "Chronon",
+          "started": 6.913783,
+          "ended": 7.311647
+        },
+        {
+          "case": "vbr-stress",
+          "process": "Verilator",
+          "started": 7.314132,
+          "ended": 12.806469
+        }
+      ],
+      "overlap_between_chronon_processes_seconds": 0.0,
+      "overlap_between_verilator_processes_seconds": 0.0,
+      "project_c_passed": 2,
+      "rtl_cases_passed": 2,
+      "cycles": 84649,
+      "cks_passed": 12,
+      "hold_triggered": 7936,
+      "hold_matched": 7936
+    },
+    {
+      "label": "concurrent-first",
+      "jobs": 2,
+      "elapsed_seconds": 8.23651,
+      "processes": [
+        {
+          "case": "vbr-stress",
+          "process": "Chronon",
+          "started": 0.014454,
+          "ended": 0.416115
+        },
+        {
+          "case": "cbr-stress",
+          "process": "Chronon",
+          "started": 0.015761,
+          "ended": 0.404314
+        },
+        {
+          "case": "cbr-stress",
+          "process": "Verilator",
+          "started": 0.406022,
+          "ended": 5.934604
+        },
+        {
+          "case": "vbr-stress",
+          "process": "Verilator",
+          "started": 0.417471,
+          "ended": 6.039532
+        }
+      ],
+      "overlap_between_chronon_processes_seconds": 0.388553,
+      "overlap_between_verilator_processes_seconds": 5.517133,
+      "project_c_passed": 2,
+      "rtl_cases_passed": 2,
+      "cycles": 84649,
+      "cks_passed": 12,
+      "hold_triggered": 7936,
+      "hold_matched": 7936
+    },
+    {
+      "label": "concurrent-second",
+      "jobs": 2,
+      "elapsed_seconds": 8.336722,
+      "processes": [
+        {
+          "case": "cbr-stress",
+          "process": "Chronon",
+          "started": 0.013229,
+          "ended": 0.423607
+        },
+        {
+          "case": "vbr-stress",
+          "process": "Chronon",
+          "started": 0.01446,
+          "ended": 0.432408
+        },
+        {
+          "case": "cbr-stress",
+          "process": "Verilator",
+          "started": 0.425707,
+          "ended": 6.02341
+        },
+        {
+          "case": "vbr-stress",
+          "process": "Verilator",
+          "started": 0.433889,
+          "ended": 6.12688
+        }
+      ],
+      "overlap_between_chronon_processes_seconds": 0.409147,
+      "overlap_between_verilator_processes_seconds": 5.589521,
+      "project_c_passed": 2,
+      "rtl_cases_passed": 2,
+      "cycles": 84649,
+      "cks_passed": 12,
+      "hold_triggered": 7936,
+      "hold_matched": 7936
+    },
+    {
+      "label": "serial-second",
+      "jobs": 1,
+      "elapsed_seconds": 14.111814,
+      "processes": [
+        {
+          "case": "cbr-stress",
+          "process": "Chronon",
+          "started": 0.01585,
+          "ended": 0.385517
+        },
+        {
+          "case": "cbr-stress",
+          "process": "Verilator",
+          "started": 0.387105,
+          "ended": 5.769091
+        },
+        {
+          "case": "vbr-stress",
+          "process": "Chronon",
+          "started": 7.030416,
+          "ended": 7.415699
+        },
+        {
+          "case": "vbr-stress",
+          "process": "Verilator",
+          "started": 7.417241,
+          "ended": 12.918612
+        }
+      ],
+      "overlap_between_chronon_processes_seconds": 0.0,
+      "overlap_between_verilator_processes_seconds": 0.0,
+      "project_c_passed": 2,
+      "rtl_cases_passed": 2,
+      "cycles": 84649,
+      "cks_passed": 12,
+      "hold_triggered": 7936,
+      "hold_matched": 7936
+    }
+  ],
+  "median_seconds": {
+    "1": 14.035618,
+    "2": 8.286616
+  },
+  "serial_time_over_concurrent_time": 1.69377
+}

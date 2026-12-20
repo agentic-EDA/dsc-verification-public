@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "runtime": "chronon-sim/chronon",
+  "chronon_revision": "772c2996de96b776cd181fdb590624223f8766c5",
+  "dsc_revision": "ed696616e62c885e3df1f42d1885cfb9f033bf37",
+  "source_ast_sha256": "0f4977ef0dad9ea073a3bd2c7e1606669f42f4d4792f09105a66831c77d4b1ec",
+  "module_definitions": 18,
+  "ast_instances": 48,
+  "instances_exercised": 48,
+  "native_channel_groups": 8,
+  "same_net_relationship_checks": 18,
+  "cases": 12,
+  "project_c_values": {
+    "pps": 1536,
+    "payload": 291624,
+    "chunks": 2304
+  },
+  "project_c_fresh_outputs_match": true,
+  "cycles": 594097,
+  "rtl_checked_top_values": 14035036,
+  "rtl_checked_slice_values": 27622390,
+  "auto_schedule_parallel_batches": 2327,
+  "detected_timing_negative_controls": 2,
+  "model_sha256": "77ce55beb1f7f8d80b8658b26fb4e1c87f2239af1bfd943db8f44a0b74dff0a7",
+  "rtl_executable_sha256": "d98b1ee5abdf827a758b1b5e43fa4fd917c53502328d07f98a89d414c25cce46",
+  "deepseek_c_sources_used": 19
+}

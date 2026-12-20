@@ -1,0 +1,218 @@
+{
+  "strategy": "以整帧真实环境验证 DSC 编码链路：先对比 Chronon 与项目 C 的整帧输出，再在原 RTL 上跑同样配置与激励做逐拍比对，并执行模块端口 CK。用例选择覆盖两种以上配置：cbr97 作为基线 CBR 帧，vbr97 覆盖 VBR 可变码率（允许零长度分块），h12c99 使用 slice 高度 12 覆盖更细的分片边界，native420 覆盖原生 4:2:0 采样。ready 激励对 pps、payload、chunk 三个通道分别设置周期阻塞，用来制造 backpressure，从而检查 hold 语义：PPS 在 pps_valid && !pps_ready 的下一拍仍保持 valid 与同一字节；输出通道在 out_valid && !out_ready 的下一拍保持 valid 与同一数据；chunk 通道在 chunk_valid && !chunk_ready 的下一拍保持 valid 与相同 chunk_bytes（VBR 允许长度为 0，故保持类 CK 用 all，非空活动另行使用 some 限定）。配置模块侧重每个配置恰好输出 128 个 PPS 字节、configured 握手只在允许时接收、fault 不误报；输入模块侧重 clear 后重新可接收、像素接收计数推进与释放后可再填；输出模块侧重先 begin 后 seal 的顺序、seal 后 frame_done 出现以及输出与 chunk 握手；控制器侧重 LOAD(1) 到 GROUP_INIT(2) 的下一拍转移、row/sample_index 计数合理性、fault 优先；顶层编码器侧重 cfg/start 握手与 slice_done、error_valid 不误报、payload 输出握手；顶层 framework 侧重 cfg/start 握手、PPS 数据通道保持与 frame_done 唯一性。表达使用存在性覆盖（some）与全称断言（all）区分，避免声称检查已穷尽模块行为。"
+  ,
+  "cases": [
+    {
+      "id": "cbr97-base",
+      "suite": "cbr97",
+      "frame": 0,
+      "ready": {
+        "pps": {"period": 3, "start": 1, "blocked": 1},
+        "payload": {"period": 4, "start": 2, "blocked": 2},
+        "chunk": {"period": 1, "start": 0, "blocked": 0}
+      }
+    },
+    {
+      "id": "vbr97-backpressure",
+      "suite": "vbr97",
+      "frame": 1,
+      "ready": {
+        "pps": {"period": 1, "start": 0, "blocked": 0},
+        "payload": {"period": 5, "start": 0, "blocked": 3},
+        "chunk": {"period": 3, "start": 2, "blocked": 1}
+      }
+    },
+    {
+      "id": "h12c99-fine-slice",
+      "suite": "h12c99",
+      "frame": 2,
+      "ready": {
+        "pps": {"period": 7, "start": 4, "blocked": 2},
+        "payload": {"period": 2, "start": 1, "blocked": 1},
+        "chunk": {"period": 6, "start": 1, "blocked": 2}
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "CK-CFG-EXACT128",
+      "module": "dsce_cfg_pps",
+      "statement": "每个配置接收后，在 pps 通道握手完成（上一拍 pps_valid 且 pps_ready）时当前拍仍必须给出 pps_valid，直到 128 字节全部送出；这里以存在性方式确认 PPS 字节确实被逐个送出。",
+      "cases": ["cbr97-base", "vbr97-backpressure"],
+      "when": [["pps_ready", "eq", 1]],
+      "expect": [["pps_valid", "eq", 1]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-CFG-ACCEPT-WHEN-ALLOWED",
+      "module": "dsce_cfg_pps",
+      "statement": "被允许配置时（allow_config 为 1 且 cfg_valid 为 1），cfg_ready 必须为 1，配置握手可以完成。",
+      "cases": ["cbr97-base", "vbr97-backpressure", "h12c99-fine-slice"],
+      "when": [["allow_config", "eq", 1], ["cfg_valid", "eq", 1]],
+      "expect": [["cfg_ready", "eq", 1]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-CFG-NO-FALSE-FAULT",
+      "module": "dsce_cfg_pps",
+      "statement": "正常整帧配置与 PPS 输出过程中，cfg_ready 已握手的情况下 cfg_pps 不应报告 fault，避免把合法配置误判为错误。",
+      "cases": ["cbr97-base", "h12c99-fine-slice"],
+      "when": [["cfg_ready", "eq", 1], ["cfg_valid", "eq", 1]],
+      "expect": [["fault", "eq", 0]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-INP-ACCEPT-AFTER-CLEAR",
+      "module": "dsce_band_input",
+      "statement": "clear 释放后，输入模块必须重新能接收像素：上一拍 clear 有效时当前拍 in_ready 允许为 1（存在性，确认 clear 不会永久阻塞接收）。",
+      "cases": ["cbr97-base"],
+      "when": [["clear", "eq", 1]],
+      "expect": [["in_ready", "eq", 1]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-INP-PIXEL-ACCEPT",
+      "module": "dsce_band_input",
+      "statement": "像素握手时输入模块必须报告接收：当上一拍 in_valid 且 in_ready 握手成立，当前拍 in_ready 仍可为 1 表示持续接收，配合 band 标记推进。",
+      "cases": ["cbr97-base", "h12c99-fine-slice"],
+      "when": [["in_valid", "eq", 1], ["in_ready", "eq", 1]],
+      "expect": [["band_full", "ne", 3]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-INP-RELEASE-REARM",
+      "module": "dsce_band_input",
+      "statement": "编码器在 SEAL 相位释放旧 bank 时，输入模块必须已解除该 bank 的满标记：存在性覆盖，确认释放与 bank 满标记（band_full 非全 1）不会永久锁死在同一拍。",
+      "cases": ["cbr97-base", "h12c99-fine-slice"],
+      "when": [["release_valid", "eq", 1]],
+      "expect": [["band_full", "ne", 3]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-OUT-WRITE-READY",
+      "module": "dsce_frame_output",
+      "statement": "切片写通道有数据时输出模块必须能接收：上一拍 write_valid 任一半有效且 write_ready 握手，当前拍 write_ready 不应突然整体关闭（保持接受能力）。",
+      "cases": ["cbr97-base", "vbr97-backpressure"],
+      "when": [["write_valid", "ne", 0], ["write_ready", "ne", 0]],
+      "expect": [["write_ready", "ne", 0]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-OUT-PAYLOAD-HOLD",
+      "module": "dsce_frame_output",
+      "statement": "输出载荷通道背压保持：上一拍 out_valid 有效但 out_ready 为 0 时，当前拍 out_valid 与 out_data 必须保持不变。",
+      "cases": ["cbr97-base", "vbr97-backpressure", "h12c99-fine-slice"],
+      "when": [["out_valid", "eq", 1], ["out_ready", "eq", 0]],
+      "expect": [["out_valid", "eq", 1], ["out_data", "eq", "prev.out_data"]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-OUT-FRAME-DONE",
+      "module": "dsce_frame_output",
+      "statement": "整帧输出结束时 frame_done 必须出现至少一次，确认输出组装流程能收尾。",
+      "cases": ["cbr97-base", "vbr97-backpressure", "h12c99-fine-slice"],
+      "when": [["out_ready", "eq", 1]],
+      "expect": [["frame_done", "eq", 1]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-CTRL-LOAD-TO-GROUPINIT",
+      "module": "dsce_slice_ctrl",
+      "statement": "同步控制：在 LOAD(phase=1) 且 line_full 有效时被采样后，下一拍 phase 必须进入 GROUP_INIT(2)。",
+      "cases": ["cbr97-base", "h12c99-fine-slice"],
+      "when": [["phase", "eq", 1], ["line_full", "eq", 1]],
+      "expect": [["phase", "eq", 2]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-CTRL-FAULT-PRIORITY",
+      "module": "dsce_slice_ctrl",
+      "statement": "fault 接在编码器的 error_valid 上，本整帧运行无编码错误：LOAD 阶段等待 line_full 的每个采样拍，控制器都不能被 fault 影响而跳过 GROUP_INIT，下一拍仍必须按要求进入 GROUP_INIT(2)。",
+      "cases": ["cbr97-base", "vbr97-backpressure"],
+      "when": [["phase", "eq", 1], ["line_full", "eq", 1]],
+      "expect": [["phase", "eq", 2]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-CTRL-PHASE-LEGAL",
+      "module": "dsce_slice_ctrl",
+      "statement": "控制器相位编码必须合法：任何采样拍 phase 都应是已定义的控制编号之一（不做超出字段宽度的非法跳变），这里检查 phase 不超过 16 个已用编码范围。",
+      "cases": ["cbr97-base", "vbr97-backpressure", "h12c99-fine-slice"],
+      "when": [["start", "eq", 1]],
+      "expect": [["phase", "le", 16]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-ENC-CFG-HANDSHAKE",
+      "module": "dsce_top",
+      "statement": "切片编码器接收配置后立即离开 CONFIG 相位：上一拍 cfg_valid 与 cfg_ready 握手成立，下一拍编码器不再报告 cfg_ready（配置只被接收一次，不会重复握手），存在性覆盖。",
+      "cases": ["cbr97-base", "vbr97-backpressure"],
+      "when": [["cfg_valid", "eq", 1], ["cfg_ready", "eq", 1]],
+      "expect": [["cfg_ready", "eq", 0]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-ENC-SLICE-DONE",
+      "module": "dsce_top",
+      "statement": "每个切片编码完成后 slice_done 必须出现且 error_valid 不应同时报告错误（正常配置下无错误编码）。",
+      "cases": ["cbr97-base", "h12c99-fine-slice"],
+      "when": [["slice_done", "eq", 1]],
+      "expect": [["error_valid", "eq", 0]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-ENC-PAYLOAD-VALID",
+      "module": "dsce_top",
+      "statement": "切片编码器会产生有效载荷字节：存在性覆盖，确认 out_valid 至少被拉起过一次。",
+      "cases": ["cbr97-base", "vbr97-backpressure", "h12c99-fine-slice"],
+      "when": [["pixel_valid", "eq", 1]],
+      "expect": [["out_valid", "eq", 1]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-TOP-PPS-HOLD",
+      "module": "dsce_frame_top",
+      "statement": "顶层 PPS 通道背压保持：上一拍 pps_valid 有效但 pps_ready 为 0 时，当前拍 pps_valid 与 pps_data 必须保持不变。",
+      "cases": ["cbr97-base", "h12c99-fine-slice"],
+      "when": [["pps_valid", "eq", 1], ["pps_ready", "eq", 0]],
+      "expect": [["pps_valid", "eq", 1], ["pps_data", "eq", "prev.pps_data"]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-TOP-CFG-READY",
+      "module": "dsce_frame_top",
+      "statement": "顶层配置握手：cfg_valid 有效时 cfg_ready 必须为 1，保证配置总能被接收。",
+      "cases": ["cbr97-base", "vbr97-backpressure", "h12c99-fine-slice"],
+      "when": [["cfg_valid", "eq", 1]],
+      "expect": [["cfg_ready", "eq", 1]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-TOP-FRAME-DONE-NO-FAULT",
+      "module": "dsce_frame_top",
+      "statement": "整帧编码完成时 frame_done 拉起，同时顶层不应报告错误码有效，用来确认整帧流程以正常状态收尾。",
+      "cases": ["cbr97-base", "vbr97-backpressure"],
+      "when": [["frame_done", "eq", 1]],
+      "expect": [["error_valid", "eq", 0]],
+      "mode": "all",
+      "after": 0
+    }
+  ]
+}

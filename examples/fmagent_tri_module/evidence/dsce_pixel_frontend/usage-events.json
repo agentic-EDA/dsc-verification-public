@@ -1,0 +1,59 @@
+[
+  {
+    "role": "rtl_cov",
+    "call": 1,
+    "events": [
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 1,
+        "usage": {
+          "inputTokens": 32744,
+          "outputTokens": 7971,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 46347
+        }
+      }
+    ]
+  },
+  {
+    "role": "rtl_cov",
+    "call": 2,
+    "events": [
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 1,
+        "usage": {
+          "inputTokens": 2074,
+          "outputTokens": 989,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 8695
+        }
+      }
+    ]
+  },
+  {
+    "role": "module_stimulus_writer",
+    "call": 3,
+    "events": [
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 1,
+        "usage": {
+          "inputTokens": 34277,
+          "outputTokens": 2454,
+          "cacheReadTokens": 6016,
+          "cacheWriteTokens": 0,
+          "totalTokens": 42747
+        }
+      }
+    ]
+  }
+]

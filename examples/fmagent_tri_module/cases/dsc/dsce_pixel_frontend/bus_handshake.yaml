@@ -1,0 +1,43 @@
+bus_name: pixel
+direction: slave
+clock:
+  name: sample_clk
+  freq_mhz: 100
+reset:
+  name: tb_reset_n
+  polarity: low
+  cycles: 0
+addr: null
+data:
+  write_port: pixels
+  read_port: samples
+  width: 128
+handshake:
+  kind: custom
+  req: ''
+  ack: ''
+  extra: []
+burst: none
+register_semantics: 'no'
+notes: 'Combinational DUT with NO clock/reset/handshake ports. Use a TESTBENCH-ONLY
+  sample_clk (10ns period) for transaction scheduling; never connect it or a reset
+  to DUT. cfg is dsce_types_pkg::cfg_t, pixels is logic [0:3][15:0], samples logic
+  [0:3][31:0]. Drive cfg and pixels at negedge, monitor settled samples at posedge
+  +1ns, complete transaction +2ns. Use bpc 8..16, convert in {0,1,2}, and r,g,b,p3
+  unsigned integers in 0..65535 at the RTL port. Regular encoder scenarios use
+  bpc in {8,10,12,14,16} and pixels <= (1<<bpc)-1. Separate raw port probes vary
+  depth or pixel magnitude for arithmetic CKs. cfg other fields zero,
+  set bits_per_component and convert_rgb. pixels[0]=r,[1]=g,[2]=b,[3]=p3. No request/ack
+  protocol; one item always completes one sample clock later. Expose sample_case(bpc,convert,r,g,b,p3)
+  in pixel_base_seq. DPI import: void frontend_model(input int bpc,convert,r,g,b,p3,
+  output int y,co,cg,lane3). Compare all four unsigned samples independently at every
+  driven sample. Emit TRACE_FRONTEND JSON with index, inputs [bpc,convert,r,g,b,p3],
+  actual [4], expected [4]. Use unsigned decimal 32-bit bit patterns. The
+  Chronon pixel kernel returns all four lanes and passes lane 3 through. Monitor
+  supports a placeholder hook function sample_coverage() initially empty, for root
+  to insert reviewed coverage bins. tb_api write has 128-bit data, uses low64 as pixels;
+  read returns 128-bit samples. TB-only defaults bpc8 convert0. Register semantics
+  no. integrated_seq will be included from tb/seq_lib/generated_sequences.svh and
+  run by dsce_pixel_frontend_responder_smoke_test. Provide no-op pixel_reset_seq (DUT
+  has no reset), single_write/read compatibility helpers; no bus waiting or invented
+  DUT controls.'

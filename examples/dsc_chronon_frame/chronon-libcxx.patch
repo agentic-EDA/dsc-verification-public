@@ -1,0 +1,36 @@
+--- a/src/observe/ThreadContextManager.hpp
++++ b/src/observe/ThreadContextManager.hpp
+@@ -44,11 +44,11 @@
+         forEachContext([&](ThreadContext* ctx) {
+             ctx->queue().setPublicationSignal(service_ ? &service_->ready : nullptr);
+         });
+-        assistance_.store(service_, std::memory_order_release);
++        std::atomic_store_explicit(&assistance_, service_, std::memory_order_release);
+     }
+
+     void helpService() noexcept {
+-        if (auto service = assistance_.load(std::memory_order_acquire)) service->poll(true);
++        if (auto service = std::atomic_load_explicit(&assistance_, std::memory_order_acquire)) service->poll(true);
+     }
+
+     template <typename Fn>
+@@ -268,7 +268,7 @@
+
+     std::mutex pool_mutex_;
+     std::shared_ptr<HostServiceRegistration> service_;
+-    std::atomic<std::shared_ptr<HostServiceRegistration>> assistance_;
++    std::shared_ptr<HostServiceRegistration> assistance_;
+     std::array<bool, MAX_THREADS> producer_attached_{};  // protected by pool_mutex_
+     std::array<std::unique_ptr<ThreadContext>, MAX_THREADS> owned_contexts_;
+     std::array<std::atomic<ThreadContext*>, MAX_THREADS> contexts_{};
+--- a/src/observe/ClockTraceRecorder.cpp
++++ b/src/observe/ClockTraceRecorder.cpp
+@@ -687,7 +687,7 @@
+     const auto max_slots = available / slot_bytes;
+     if (!max_slots)
+         throw std::invalid_argument("parallel clock ingress/staging budget exceeds 256 MiB");
+-    const auto slots = std::min(lookahead_batches, max_slots - 1) + 1;
++    const auto slots = std::min<size_t>(lookahead_batches, max_slots - 1) + 1;
+     auto buckets = std::make_unique<Impl::Bucket[]>(slots);
+     auto staging = std::make_unique<Impl::PendingRecord[]>(slots * records);
+     for (size_t i = 0; i < slots; ++i) buckets[i].records = staging.get() + i * records;

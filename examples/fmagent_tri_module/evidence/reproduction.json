@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "scope": "Fresh Python environment, separate example path, source-based Verilator/UVM replay",
+  "modules": [
+    {
+      "passed": true,
+      "module": "dsce_slice_ctrl",
+      "function": "dsce_ctrl_next",
+      "reference_sha256": "02fa6fcead0d72254f241a4e5ca9a808b56bd7baacee643bcd31433ab03b6b68",
+      "ck_count": 47,
+      "targets": 50,
+      "samples": 2290,
+      "new_llm_calls": 0,
+      "native_coverage_agrees": true,
+      "log_sha256": "e9f6d5181bc5949a634e59c256df6d460f6a02f10036ec5477a8e0a91b24d733",
+      "coverage_sha256": "e1deb2bd70f10e1a046c6e5d74a01f4f4bcda9a68bf80f9053578d699f6672c9",
+      "waveform_sha256": "bb5e439b93af09ba1bdceec599dfc4c449050dc954fa6422482b56bbcf113cf9"
+    },
+    {
+      "passed": true,
+      "module": "dsce_pixel_frontend",
+      "function": "dsce_pixel_frontend_subc",
+      "reference_sha256": "af6f307ac3266872ebcd39f7a23ee7b4ccc091231076445af5562190f5eabcd2",
+      "ck_count": 45,
+      "targets": 54,
+      "samples": 675,
+      "new_llm_calls": 0,
+      "native_coverage_agrees": true,
+      "log_sha256": "12fbb1ec977b8a8f7ca612a7d5d090bd2bf1620922bcb9a641fcb5955613ad98",
+      "coverage_sha256": "5c56ba3ef17fbce8857b5b9162bc1d2020ead85f2ca5d6d97b2ad5e0f700460b",
+      "waveform_sha256": "bf709862a9d4d41bd1c0bd73334807bf4c55f67f0841566ed65cdc224d8c6656"
+    }
+  ],
+  "tests": "........................................                                 [100%]\n40 passed in 3.07s",
+  "vcs": {
+    "controller": {
+      "status": "prepared_not_executed",
+      "source_files": 42,
+      "bash_syntax_checked": true
+    },
+    "frontend": {
+      "status": "prepared_not_executed",
+      "source_files": 41,
+      "bash_syntax_checked": true
+    }
+  },
+  "new_llm_calls": 0,
+  "online_regeneration_rerun": false,
+  "licensed_vcs_executed": false
+}

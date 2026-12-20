@@ -1,0 +1,13 @@
+# Preserve the exact bytes of archived results and source inputs.
+*.csv -text whitespace=cr-at-eol
+*.tsv -text whitespace=cr-at-eol
+*.rpt -text
+*.patch -text whitespace=-blank-at-eol
+examples/dsc_chronon_frame/models/controller/module.c text eol=lf
+examples/dsc_chronon_frame/models/frontend/module.c text eol=lf
+
+# The source manifest checks the bytes of these 22 RTL build inputs.
+rtl/*.sv text eol=lf
+rtl/*.svh text eol=lf
+rtl/files.f text eol=lf
+constraints/fhd60.sdc text eol=lf

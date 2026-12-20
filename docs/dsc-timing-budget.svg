@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="246" viewBox="0 0 980 246" role="img" aria-labelledby="title desc">
+  <title id="title">双核整帧的块预测路径超过单拍时间预算</title>
+  <desc id="desc">目标时钟 250 MHz，一个周期为 4 ns。最慢路径的数据到达时间加寄存器建立时间约 22.444 ns，超过预算 18.444 ns。</desc>
+  <rect width="980" height="246" rx="12" fill="#f3f7fb"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" fill="#18334a">
+    <text x="32" y="37" font-weight="700" font-size="23">块预测的单拍时间预算</text>
+    <text x="945" y="37" text-anchor="end" fill="#49667c">双核整帧 · 250 MHz</text>
+    <path d="M172 68V196 M308 63V196 M444 68V196 M580 68V196 M716 68V196 M852 68V196" stroke="#cddce6" stroke-width="1"/>
+    <text x="32" y="102">目标周期</text>
+    <rect x="172" y="75" width="136" height="38" rx="4" fill="#176b95"/>
+    <text x="240" y="101" font-weight="600" text-anchor="middle" fill="white">4.000 ns</text>
+    <text x="32" y="165">所需时间</text>
+    <path d="M172 137H308V175H172Z" fill="#176b95"/>
+    <path d="M308 137H935.096V175H308Z" fill="#a74222"/>
+    <text x="621" y="163" font-weight="600" text-anchor="middle" fill="white">超出 18.444 ns</text>
+    <text x="935" y="101" text-anchor="end" font-weight="700" fill="#9a3a1b">数据到达 + 建立时间 ≈ 22.444 ns</text>
+    <path d="M308 59V196" stroke="#103e58" stroke-width="2" stroke-dasharray="5,4"/>
+    <path d="M172 196H942" stroke="#708ba1"/>
+    <g font-size="17" text-anchor="middle" fill="#49667c">
+      <text x="172" y="223">0</text><text x="308" y="223">4</text><text x="444" y="223">8</text>
+      <text x="580" y="223">12</text><text x="716" y="223">16</text><text x="852" y="223">20</text><text x="931" y="223">ns</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "group": "frame-control",
+  "jobs": 2,
+  "calibration_cases": [
+    {
+      "suite": "cbr97",
+      "frame": 1
+    },
+    {
+      "suite": "vbr97",
+      "frame": 0
+    },
+    {
+      "suite": "native422",
+      "frame": 0
+    }
+  ],
+  "paths": {
+    "model": "build/dsc_frame_chronon",
+    "rtl": "rtl-probes/Vdsce_frame_top",
+    "yaml": "ast/generated/frame.chronon.yaml",
+    "ast": "ast/dsce_frame_top.json",
+    "bindings": "ast/generated/ast-bindings.json",
+    "inputs": "cases",
+    "catalog": "../results/pi-harness/frame-control-catalog.json",
+    "plan": "../results/pi-harness/kimi/frame-control.json",
+    "calibration": "calibration",
+    "verification": "verification"
+  }
+}

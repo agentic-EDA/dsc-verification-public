@@ -1,0 +1,8 @@
+{
+  "run": "controller_complete_20261208_02",
+  "source_summary_sha256": "0f59c6dc922bfeb56991a599c35100bcfa45637413ab33873421b26d3e0496aa",
+  "original_log_sha256": {
+    "sim.log": "2fa470ff0b885fd9bb7df9a7ea2645a89c53419b239cb2ade29a938bd2b28c2c"
+  },
+  "mode": "derived portable evidence; model binary and VCD remain local"
+}

@@ -1,0 +1,349 @@
+{
+  "generate_domain_context": {
+    "events": [
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 1,
+        "usage": {
+          "inputTokens": 366,
+          "outputTokens": 147,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 6145
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 2,
+        "usage": {
+          "inputTokens": 1640,
+          "outputTokens": 173,
+          "cacheReadTokens": 6144,
+          "cacheWriteTokens": 0,
+          "totalTokens": 7957
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 3,
+        "usage": {
+          "inputTokens": 1085,
+          "outputTokens": 174,
+          "cacheReadTokens": 7936,
+          "cacheWriteTokens": 0,
+          "totalTokens": 9195
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 4,
+        "usage": {
+          "inputTokens": 3007,
+          "outputTokens": 172,
+          "cacheReadTokens": 9088,
+          "cacheWriteTokens": 0,
+          "totalTokens": 12267
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 5,
+        "usage": {
+          "inputTokens": 11752,
+          "outputTokens": 1898,
+          "cacheReadTokens": 12160,
+          "cacheWriteTokens": 0,
+          "totalTokens": 25810
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 6,
+        "usage": {
+          "inputTokens": 4017,
+          "outputTokens": 1224,
+          "cacheReadTokens": 25728,
+          "cacheWriteTokens": 0,
+          "totalTokens": 30969
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 7,
+        "usage": {
+          "inputTokens": 184,
+          "outputTokens": 265,
+          "cacheReadTokens": 30848,
+          "cacheWriteTokens": 0,
+          "totalTokens": 31297
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 8,
+        "usage": {
+          "inputTokens": 262,
+          "outputTokens": 555,
+          "cacheReadTokens": 31232,
+          "cacheWriteTokens": 0,
+          "totalTokens": 32049
+        }
+      }
+    ],
+    "original_log_sha256": "3d31f10867024c215607e08659e559997729460a0973bf8fcbbd87a7bbcbbe44"
+  },
+  "spec_generation": {
+    "events": [
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 1,
+        "usage": {
+          "inputTokens": 426,
+          "outputTokens": 247,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 6305
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 2,
+        "usage": {
+          "inputTokens": 4918,
+          "outputTokens": 325,
+          "cacheReadTokens": 6272,
+          "cacheWriteTokens": 0,
+          "totalTokens": 11515
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 3,
+        "usage": {
+          "inputTokens": 13512,
+          "outputTokens": 126,
+          "cacheReadTokens": 11392,
+          "cacheWriteTokens": 0,
+          "totalTokens": 25030
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 4,
+        "usage": {
+          "inputTokens": 170,
+          "outputTokens": 13526,
+          "cacheReadTokens": 24960,
+          "cacheWriteTokens": 0,
+          "totalTokens": 38656
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 5,
+        "usage": {
+          "inputTokens": 156,
+          "outputTokens": 11490,
+          "cacheReadTokens": 38528,
+          "cacheWriteTokens": 0,
+          "totalTokens": 50174
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 6,
+        "usage": {
+          "inputTokens": 213,
+          "outputTokens": 205,
+          "cacheReadTokens": 50048,
+          "cacheWriteTokens": 0,
+          "totalTokens": 50466
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 7,
+        "usage": {
+          "inputTokens": 248,
+          "outputTokens": 238,
+          "cacheReadTokens": 50304,
+          "cacheWriteTokens": 0,
+          "totalTokens": 50790
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 8,
+        "usage": {
+          "inputTokens": 257,
+          "outputTokens": 802,
+          "cacheReadTokens": 50560,
+          "cacheWriteTokens": 0,
+          "totalTokens": 51619
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 9,
+        "usage": {
+          "inputTokens": 606,
+          "outputTokens": 631,
+          "cacheReadTokens": 51584,
+          "cacheWriteTokens": 0,
+          "totalTokens": 52821
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 10,
+        "usage": {
+          "inputTokens": 836,
+          "outputTokens": 1474,
+          "cacheReadTokens": 52736,
+          "cacheWriteTokens": 0,
+          "totalTokens": 55046
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 11,
+        "usage": {
+          "inputTokens": 207,
+          "outputTokens": 319,
+          "cacheReadTokens": 54912,
+          "cacheWriteTokens": 0,
+          "totalTokens": 55438
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 12,
+        "usage": {
+          "inputTokens": 150,
+          "outputTokens": 669,
+          "cacheReadTokens": 55424,
+          "cacheWriteTokens": 0,
+          "totalTokens": 56243
+        }
+      },
+      {
+        "type": "status",
+        "phase": "step_end",
+        "turn": 1,
+        "step": 13,
+        "usage": {
+          "inputTokens": 207,
+          "outputTokens": 268,
+          "cacheReadTokens": 56064,
+          "cacheWriteTokens": 0,
+          "totalTokens": 56539
+        }
+      }
+    ],
+    "original_log_sha256": "ded5bbd0c246b2d33ea8274eb76bf56daa2eb041f169251d248a05c6281b3a78"
+  },
+  "single_ck": {
+    "usage": {
+      "calls": [
+        {
+          "role": "rtl_cov",
+          "call": 1,
+          "session_id": "session-43579b9b-ee1c-47b6-9a21-2cfcdc1c2283",
+          "usage_records": [
+            {
+              "inputTokens": 2214,
+              "outputTokens": 3108,
+              "cacheReadTokens": 5632,
+              "cacheWriteTokens": 0,
+              "totalTokens": 10954
+            }
+          ],
+          "status": "completed",
+          "raw_usage_missing": false,
+          "events": "<WORKSPACE>/runs/fm_to_tri_20261208_01/tri/dsh/call_001_rtl_cov/events.jsonl"
+        },
+        {
+          "role": "rtl_cov",
+          "call": 2,
+          "session_id": "session-f54b2364-6685-49cf-a458-0e1d0bcce44d",
+          "usage_records": [
+            {
+              "inputTokens": 1111,
+              "outputTokens": 662,
+              "cacheReadTokens": 5632,
+              "cacheWriteTokens": 0,
+              "totalTokens": 7405
+            }
+          ],
+          "status": "completed",
+          "raw_usage_missing": false,
+          "events": "<WORKSPACE>/runs/fm_to_tri_20261208_01/tri/dsh/call_002_rtl_cov/events.jsonl"
+        },
+        {
+          "role": "stimulus_writer",
+          "call": 3,
+          "session_id": "session-0e7cf03b-22e8-4967-aa65-c6c46f57b2f9",
+          "usage_records": [
+            {
+              "inputTokens": 2557,
+              "outputTokens": 1741,
+              "cacheReadTokens": 5632,
+              "cacheWriteTokens": 0,
+              "totalTokens": 9930
+            }
+          ],
+          "status": "completed",
+          "raw_usage_missing": false,
+          "events": "<WORKSPACE>/runs/fm_to_tri_20261208_01/tri/dsh/call_003_stimulus_writer/events.jsonl"
+        }
+      ],
+      "totals": {
+        "cacheReadTokens": 16896,
+        "cacheWriteTokens": 0,
+        "inputTokens": 5882,
+        "outputTokens": 5511,
+        "totalTokens": 28289
+      }
+    }
+  }
+}

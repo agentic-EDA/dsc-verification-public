@@ -1,0 +1,147 @@
+{
+  "strategy": "选择 CBR 与 VBR 两种 RGB 整帧配置，关注压缩码流有效数据、分块长度、峰值输出字节数以及控制状态推进等帧质量特性；对 PPS、payload 和 chunk 通道施加不同周期、相位和阻塞宽度的 ready 背压。验证配置接收、PPS 数据保持、双 bank 输入的满带阻塞与读数据活动、slice 正常完成，以及顶层和输出模块在背压下 valid 与载荷的稳定性。所有 CK 都在真实整帧环境中执行，属于定向覆盖而非穷尽验证。",
+  "cases": [
+    {
+      "id": "cbr-stress",
+      "suite": "cbr97",
+      "frame": 0,
+      "ready": {
+        "pps": {"period": 7, "start": 1, "blocked": 3},
+        "payload": {"period": 11, "start": 3, "blocked": 5},
+        "chunk": {"period": 5, "start": 0, "blocked": 2}
+      }
+    },
+    {
+      "id": "vbr-stress",
+      "suite": "vbr97",
+      "frame": 1,
+      "ready": {
+        "pps": {"period": 9, "start": 4, "blocked": 4},
+        "payload": {"period": 13, "start": 2, "blocked": 6},
+        "chunk": {"period": 8, "start": 5, "blocked": 3}
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "CK-TOP-OUT-HOLD",
+      "module": "dsce_frame_top",
+      "statement": "顶层压缩输出有效而下游未就绪时，下一拍必须继续保持有效，且输出数据和有效字节掩码均不得改变。",
+      "cases": ["cbr-stress", "vbr-stress"],
+      "when": [["out_valid", "eq", 1], ["out_ready", "eq", 0]],
+      "expect": [["out_valid", "eq", 1], ["out_data", "eq", "prev.out_data"], ["out_keep", "eq", "prev.out_keep"]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-TOP-CHUNK-HOLD",
+      "module": "dsce_frame_top",
+      "statement": "顶层分块长度有效而 chunk 通道受阻时，下一拍必须继续保持有效并保持相同的分块字节数。",
+      "cases": ["cbr-stress", "vbr-stress"],
+      "when": [["chunk_valid", "eq", 1], ["chunk_ready", "eq", 0]],
+      "expect": [["chunk_valid", "eq", 1], ["chunk_bytes", "eq", "prev.chunk_bytes"]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-CFG-ACCEPT",
+      "module": "dsce_cfg_pps",
+      "statement": "配置通道发生 valid 与 ready 握手后，下一拍应进入已配置状态，且此次正常配置不得报告故障。",
+      "cases": ["cbr-stress", "vbr-stress"],
+      "when": [["cfg_valid", "eq", 1], ["cfg_ready", "eq", 1]],
+      "expect": [["configured", "eq", 1], ["fault", "eq", 0]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-CFG-PPS-HOLD",
+      "module": "dsce_cfg_pps",
+      "statement": "PPS 字节有效而接收端未就绪时，下一拍必须继续输出有效字节，并保持 PPS 数据不变。",
+      "cases": ["cbr-stress", "vbr-stress"],
+      "when": [["pps_valid", "eq", 1], ["pps_ready", "eq", 0]],
+      "expect": [["pps_valid", "eq", 1], ["pps_data", "eq", "prev.pps_data"]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-INPUT-FULL-BLOCK",
+      "module": "dsce_band_input",
+      "statement": "两个输入 bank 均已标记为满且当拍没有释放操作时，像素输入不得再宣称可接收，避免覆盖尚未消费的 band。",
+      "cases": ["cbr-stress", "vbr-stress"],
+      "when": [["band_full", "eq", 3], ["release_valid", "eq", 0]],
+      "expect": [["in_ready", "eq", 0]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-INPUT-READ-DATA",
+      "module": "dsce_band_input",
+      "statement": "输入模块收到有效读请求时，应至少观察到一次非零的 128 位读数据，以覆盖 bank 实际向编码侧供给像素的行为。",
+      "cases": ["cbr-stress", "vbr-stress"],
+      "when": [["read_valid", "ne", 0]],
+      "expect": [["read_data", "ne", 0]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-OUTPUT-OUT-HOLD",
+      "module": "dsce_frame_output",
+      "statement": "帧输出模块的 payload 在 valid 且 ready 无效时受到背压，下一拍必须保持 valid、32 位数据和 out_keep 不变。",
+      "cases": ["cbr-stress", "vbr-stress"],
+      "when": [["out_valid", "eq", 1], ["out_ready", "eq", 0]],
+      "expect": [["out_valid", "eq", 1], ["out_data", "eq", "prev.out_data"], ["out_keep", "eq", "prev.out_keep"]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-OUTPUT-CHUNK-HOLD",
+      "module": "dsce_frame_output",
+      "statement": "帧输出模块的 chunk 元数据在下游受阻时，下一拍必须继续保持有效并保持 chunk_bytes 不变，包括 VBR 的合法长度值。",
+      "cases": ["cbr-stress", "vbr-stress"],
+      "when": [["chunk_valid", "eq", 1], ["chunk_ready", "eq", 0]],
+      "expect": [["chunk_valid", "eq", 1], ["chunk_bytes", "eq", "prev.chunk_bytes"]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-CORE-PAYLOAD-ACT",
+      "module": "dsce_top",
+      "statement": "slice 编码核在有效输出被接收时，应至少观察到一次非零压缩数据字节，证明整帧激励确实经过编码数据通路。",
+      "cases": ["cbr-stress", "vbr-stress"],
+      "when": [["out_valid", "eq", 1], ["out_ready", "eq", 1]],
+      "expect": [["out_data", "ne", 0]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-CORE-SLICE-BYTES",
+      "module": "dsce_top",
+      "statement": "编码核每次报告 slice_done 时，都应当已经产生非零的峰值输出字节计数，且正常整帧不得同时报告错误。",
+      "cases": ["cbr-stress", "vbr-stress"],
+      "when": [["slice_done", "eq", 1]],
+      "expect": [["peak_output_bytes", "gt", 0], ["error_valid", "eq", 0]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-CTRL-LOAD-WAIT",
+      "module": "dsce_slice_ctrl",
+      "statement": "控制器处于 LOAD 状态且 line_full 尚未置位、无故障时，下一采样拍仍应停留在 LOAD，持续等待一行输入就绪。",
+      "cases": ["cbr-stress", "vbr-stress"],
+      "when": [["phase", "eq", 1], ["line_full", "eq", 0], ["fault", "eq", 0]],
+      "expect": [["phase", "eq", 1]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-CTRL-LOAD-ADVANCE",
+      "module": "dsce_slice_ctrl",
+      "statement": "控制器处于 LOAD 状态、line_full 有效且无故障时，下一采样拍必须进入 GROUP_INIT，即 phase 从 1 推进到 2。",
+      "cases": ["cbr-stress", "vbr-stress"],
+      "when": [["phase", "eq", 1], ["line_full", "eq", 1], ["fault", "eq", 0]],
+      "expect": [["phase", "eq", 2]],
+      "mode": "all",
+      "after": 1
+    }
+  ]
+}

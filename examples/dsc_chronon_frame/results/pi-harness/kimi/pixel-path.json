@@ -1,0 +1,157 @@
+{
+  "strategy": "选择 CBR、VBR 与 native 4:2:0 三类整帧配置，覆盖 RGB 色度偏置、原生色度抽样、不同码率控制以及行提交、换行和块预测活动。三个用例分别对 PPS、payload 和 chunk 施加不同相位的周期性 ready 反压，同时保证周期内持续放行，以检查真实整帧环境中的组合旁路、状态推进和停顿后恢复。每帧先比对 Chronon 与项目 C 的整帧输出，再在原 RTL 重放相同配置、像素和激励并逐拍比对；模块 CK 关注可观察的算法活动、清空可用性、满行释放和组合恒等关系，存在性覆盖使用 some，协议与旁路不变量使用 all，不声称这些检查穷尽模块功能。",
+  "cases": [
+    {
+      "id": "cbr-rgb-stall",
+      "suite": "cbr97",
+      "frame": 0,
+      "ready": {
+        "pps": {"period": 5, "start": 3, "blocked": 2},
+        "payload": {"period": 7, "start": 5, "blocked": 2},
+        "chunk": {"period": 11, "start": 8, "blocked": 3}
+      }
+    },
+    {
+      "id": "vbr-rgb-stall",
+      "suite": "vbr97",
+      "frame": 1,
+      "ready": {
+        "pps": {"period": 7, "start": 2, "blocked": 3},
+        "payload": {"period": 13, "start": 9, "blocked": 4},
+        "chunk": {"period": 17, "start": 12, "blocked": 4}
+      }
+    },
+    {
+      "id": "native420-stall",
+      "suite": "native420",
+      "frame": 0,
+      "ready": {
+        "pps": {"period": 3, "start": 1, "blocked": 1},
+        "payload": {"period": 9, "start": 4, "blocked": 3},
+        "chunk": {"period": 8, "start": 6, "blocked": 2}
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "CK-FE-STABLE",
+      "module": "dsce_pixel_frontend",
+      "statement": "当像素和配置均与上一拍相同时，组合 lane 转换的样本输出必须保持稳定。",
+      "cases": ["cbr-rgb-stall", "vbr-rgb-stall", "native420-stall"],
+      "when": [["pixels", "eq", "prev.pixels"], ["cfg", "eq", "prev.cfg"]],
+      "expect": [["samples", "eq", "prev.samples"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-FE-ACTIVE",
+      "module": "dsce_pixel_frontend",
+      "statement": "固定配置下输入像素发生变化时，至少应观察到一次转换或原生抽样后的样本输出随之变化，以覆盖真实数据活动。",
+      "cases": ["cbr-rgb-stall", "vbr-rgb-stall", "native420-stall"],
+      "when": [["pixels", "ne", "prev.pixels"], ["cfg", "eq", "prev.cfg"]],
+      "expect": [["samples", "ne", "prev.samples"]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-PB-CLEAR",
+      "module": "dsce_pixel_buffer",
+      "statement": "切片清除有效时，下一拍不得继续报告未释放的满行。",
+      "cases": ["cbr-rgb-stall", "vbr-rgb-stall", "native420-stall"],
+      "when": [["clear_slice", "eq", 1]],
+      "expect": [["line_full", "eq", 0]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-PB-RELEASE",
+      "module": "dsce_pixel_buffer",
+      "statement": "读取方释放一条已满行后，下一拍可读行索引必须推进，且该事件应与像素写入区分。",
+      "cases": ["cbr-rgb-stall", "vbr-rgb-stall", "native420-stall"],
+      "when": [["release_line", "eq", 1], ["line_full", "eq", 1]],
+      "expect": [["line_index", "ne", "prev.line_index"]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-LB-COMMIT",
+      "module": "dsce_line_buffer",
+      "statement": "提交非零重建样本后，至少应观察到一次当前行读窗在下一拍更新，证明提交数据进入行存储。",
+      "cases": ["cbr-rgb-stall", "vbr-rgb-stall", "native420-stall"],
+      "when": [["commit_valid", "eq", 1], ["commit_samples", "ne", 0]],
+      "expect": [["current_window", "ne", "prev.current_window"]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-LB-ADVANCE",
+      "module": "dsce_line_buffer",
+      "statement": "换行轮换行存储体后，至少应观察到一次前行预测参考窗在下一拍变化。",
+      "cases": ["cbr-rgb-stall", "vbr-rgb-stall", "native420-stall"],
+      "when": [["advance_line", "eq", 1]],
+      "expect": [["previous_window", "ne", "prev.previous_window"]],
+      "mode": "some",
+      "after": 1
+    },
+    {
+      "id": "CK-BP-CLEAR",
+      "module": "dsce_bp_search",
+      "statement": "块预测搜索被清除后，下一拍必须撤销预测可用标志。",
+      "cases": ["cbr-rgb-stall", "vbr-rgb-stall", "native420-stall"],
+      "when": [["clear", "eq", 1]],
+      "expect": [["prediction_valid", "eq", 0]],
+      "mode": "all",
+      "after": 1
+    },
+    {
+      "id": "CK-BP-ACTIVE",
+      "module": "dsce_bp_search",
+      "statement": "搜索使能且块预测可用时，输入工作请求变化应至少一次带来打包结果变化，覆盖实际块预测搜索活动。",
+      "cases": ["cbr-rgb-stall", "vbr-rgb-stall", "native420-stall"],
+      "when": [["enable", "eq", 1], ["prediction_valid", "eq", 1], ["request", "ne", "prev.request"]],
+      "expect": [["result", "ne", "prev.result"]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-PQR-BYPASS",
+      "module": "dsce_pred_quant_recon",
+      "statement": "预测量化重建未使能时，打包工作请求必须在同拍原样传到结果端口。",
+      "cases": ["cbr-rgb-stall", "vbr-rgb-stall", "native420-stall"],
+      "when": [["enable", "eq", 0]],
+      "expect": [["result", "eq", "request"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-PQR-ACTIVE",
+      "module": "dsce_pred_quant_recon",
+      "statement": "预测量化重建使能且工作请求变化时，至少应观察到一次结果总线变化，以覆盖活动运算路径而非仅验证旁路。",
+      "cases": ["cbr-rgb-stall", "vbr-rgb-stall", "native420-stall"],
+      "when": [["enable", "eq", 1], ["request", "ne", "prev.request"]],
+      "expect": [["result", "ne", "prev.result"]],
+      "mode": "some",
+      "after": 0
+    },
+    {
+      "id": "CK-FLAT-BYPASS",
+      "module": "dsce_flatness",
+      "statement": "平坦度更新未使能时，打包工作请求必须在同拍无修改地旁路到结果端口。",
+      "cases": ["cbr-rgb-stall", "vbr-rgb-stall", "native420-stall"],
+      "when": [["enable", "eq", 0]],
+      "expect": [["result", "eq", "request"]],
+      "mode": "all",
+      "after": 0
+    },
+    {
+      "id": "CK-FLAT-ACTIVE",
+      "module": "dsce_flatness",
+      "statement": "平坦度更新使能且工作请求变化时，至少应观察到一次结果总线变化，以覆盖样本窗驱动的活动更新路径。",
+      "cases": ["cbr-rgb-stall", "vbr-rgb-stall", "native420-stall"],
+      "when": [["enable", "eq", 1], ["request", "ne", "prev.request"]],
+      "expect": [["result", "ne", "prev.result"]],
+      "mode": "some",
+      "after": 0
+    }
+  ]
+}

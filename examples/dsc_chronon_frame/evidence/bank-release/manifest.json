@@ -1,0 +1,77 @@
+{
+  "freeze": "2d86c29ef6629101b582b0b5198b4593f40e83ba21f735b746e6333ee96d64a3",
+  "runs": [
+    {
+      "id": "band-6-0",
+      "kind": "band",
+      "samples": 117,
+      "chronon_trace": "candidate-chronon.tsv",
+      "files_sha256": {
+        "requests.tsv": "5aae161e4d0f26b05d54d7ed3bba582982a766bb6252276fedfba898aca4ce86",
+        "oracle.json": "356536a0b6fb76aac967d61303ea707bce900c8bc0670acbc51a7b31f1a287e1",
+        "rtl.tsv": "617a5d9f438bcd3da5ed642a6cd24c174597da055d9e7857710074a42232a011",
+        "candidate-chronon.tsv": "617a5d9f438bcd3da5ed642a6cd24c174597da055d9e7857710074a42232a011"
+      }
+    },
+    {
+      "id": "band-6-2",
+      "kind": "band",
+      "samples": 251,
+      "chronon_trace": "candidate-chronon.tsv",
+      "files_sha256": {
+        "requests.tsv": "00e71bd0eb4cac32e871e2dd724b7a527d2e2bd5f311189df93f63af47cf2afe",
+        "oracle.json": "aa663a0eb717cca17e6da1d30db93cf4f8b3bee5972a3b284fe0e395275c3332",
+        "rtl.tsv": "c3c401ea2c3701fd244fc998ea407d2a82250bf0458b8bc72b2d926d3ab8349a",
+        "candidate-chronon.tsv": "c3c401ea2c3701fd244fc998ea407d2a82250bf0458b8bc72b2d926d3ab8349a"
+      }
+    },
+    {
+      "id": "band-6-5",
+      "kind": "band",
+      "samples": 452,
+      "chronon_trace": "candidate-chronon.tsv",
+      "files_sha256": {
+        "requests.tsv": "57032deb832dd4c0c6485bf4db2f62349d5b38e01ac37542b5de32d943c89711",
+        "oracle.json": "1b7e7512b52fb88f171e90b9eb940046e96e3962e841f50d24445b4de2c0f04f",
+        "rtl.tsv": "72ae1f792b586d0d3274d2bb4ef97a56ca4e4a8fbd9929b1ffc4574ec98bd8ad",
+        "candidate-chronon.tsv": "72ae1f792b586d0d3274d2bb4ef97a56ca4e4a8fbd9929b1ffc4574ec98bd8ad"
+      }
+    },
+    {
+      "id": "band-19-0",
+      "kind": "band",
+      "samples": 286,
+      "chronon_trace": "candidate-chronon.tsv",
+      "files_sha256": {
+        "requests.tsv": "1c2ba23d89293dd046360bbb48502e758ee3a1e9ab12d4007c213747e3586216",
+        "oracle.json": "dff42a2b01f9dce19937def6571a85e5167414b588b983625ced5252a8a71317",
+        "rtl.tsv": "e17fa4b062abf7dcb637dd89423abacd90d4a8ecf248086c9936b92c0346889e",
+        "candidate-chronon.tsv": "e17fa4b062abf7dcb637dd89423abacd90d4a8ecf248086c9936b92c0346889e"
+      }
+    },
+    {
+      "id": "band-19-2",
+      "kind": "band",
+      "samples": 706,
+      "chronon_trace": "candidate-chronon.tsv",
+      "files_sha256": {
+        "requests.tsv": "5f69dd80bedde8dab182771d107786e9941224d57ac0e0f5cdead186b19e8f58",
+        "oracle.json": "f0f0d15f6b0e9e1b86f68bd7a3cab230046f278cdf9787a437a8d7ace636edc0",
+        "rtl.tsv": "60c8cf0f7e853e2ca5956035c5dd4d74883c1fd90987f20487009d95bf1a4347",
+        "candidate-chronon.tsv": "60c8cf0f7e853e2ca5956035c5dd4d74883c1fd90987f20487009d95bf1a4347"
+      }
+    },
+    {
+      "id": "band-19-5",
+      "kind": "band",
+      "samples": 1336,
+      "chronon_trace": "candidate-chronon.tsv",
+      "files_sha256": {
+        "requests.tsv": "ff58b01a419717d6dd0ef8b329570e75c99b060adc2897171fafd09aece507ce",
+        "oracle.json": "8c1e274754d1d211e73b85d701e49a5d44a5478ffa8af06ee41007fb52f0992f",
+        "rtl.tsv": "0d2e9245f8df67987ae3efe255f0ec423f915e680395d52e6cc50e7b707b7156",
+        "candidate-chronon.tsv": "0d2e9245f8df67987ae3efe255f0ec423f915e680395d52e6cc50e7b707b7156"
+      }
+    }
+  ]
+}

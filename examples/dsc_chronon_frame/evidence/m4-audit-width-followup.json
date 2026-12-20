@@ -1,0 +1,386 @@
+{
+  "checkpoint_audit": {
+    "checkpoint_id": "dsce_band_input:READ:RELEASE:RELEASE-WRITABLE",
+    "author": {
+      "model": "Kimi K3.1 Pro",
+      "effort": "high"
+    },
+    "reviewer": {
+      "model": "MiniMax M4",
+      "effort": "xhigh"
+    },
+    "scope": "Releases of previously full banks, band_height=1",
+    "review_rounds": [
+      {
+        "round": "原草稿",
+        "verdict": "PARTIAL",
+        "reason": "The parity and frame-limit proxies are sound for stable legal dimensions, and ready is checked after the release edge. However, full-clear triggers require prev_accepted==0, excluding a legal release concurrent with an accepted write to the other bank, despite claiming no scope removal. Ready is also checked only immediately after release."
+      },
+      {
+        "round": "第一次修订",
+        "verdict": "PARTIAL",
+        "reason": "The deferred triggers require the released bank to have been active in the previous sample, omitting its first active sample after an earlier release; only coincident release/fill reaches that transition. This narrows the original/claimed “whenever” scope without recording removal. The prior-full qualification also narrows unqualified release, though the documented stimulus appears to release full banks."
+      },
+      {
+        "round": "第二次修订",
+        "verdict": "PARTIAL",
+        "reason": "Concurrent-release checks are gated by DUT-derived prev_accepted, so an erroneous in_ready can suppress the trigger and hide the failure."
+      },
+      {
+        "round": "第三次修订",
+        "verdict": "MATCHES",
+        "reason": "The stimulus is legal and reaches release, concurrent-write, and deferred-selection cases in both directions. Checks use independent oracle state for antecedents, verify post-release full clearing and readiness at subsequent samples, and avoid circular DUT-derived triggers. The narrowed full-bank scope is explicitly recorded, and citations and field usage are valid."
+      }
+    ],
+    "approved_plan": {
+      "stimulus": {
+        "kind": "band",
+        "widths": [
+          6,
+          19
+        ],
+        "idle_cycles": [
+          0,
+          2,
+          5
+        ],
+        "cross_reads": true,
+        "end_reads": true,
+        "restart": true,
+        "four_bands": true,
+        "release_while_writing": true
+      },
+      "items": [
+        {
+          "n": 1,
+          "action": "CHECK_REVISED",
+          "statement": "After a documented release of a previously full bank b, its full flag is cleared; whenever the independent accepted-beat queue subsequently selects b as write_bank while accepted beats are below width * frame_height, including the first such sample and samples later than the release edge, in_ready == 1. This also holds when release coincides with an independently expected accepted write to the other bank.",
+          "reason": "Independent prev_oracle_accept now replaces DUT-derived prev_accepted in the concurrent-release triggers, so erroneous actual ready cannot suppress a required check. Private write_bank and rows_written remain expressed through independent oracle_write_bank and the accepted-beat frame limit. Both release directions are checked with an expected accepted write to the other bank, and deferred checks include the first active sample and later samples without previous-active or previous-not-ready qualifiers. Scope remains narrowed to releases of previously full banks, the only releases generated; deferred ready testing of never-full banks is removed.",
+          "citations": [
+            [
+              "dsce_band_input.sv",
+              29
+            ],
+            [
+              "dsce_band_input.sv",
+              58
+            ],
+            [
+              "dsce_band_input.sv",
+              59
+            ],
+            [
+              "dsce_band_input.sv",
+              68
+            ]
+          ],
+          "checks": [
+            {
+              "name": "release_clears_selected_full_flag",
+              "domain": "band",
+              "when": "prev_rst_n == 1 and prev_clear == 0 and prev_release_valid == 1",
+              "expect": "(prev_release_bank == 1 or (full0 == 0 and full0 == oracle_full0)) and (prev_release_bank == 0 or (full1 == 0 and full1 == oracle_full1))"
+            },
+            {
+              "name": "concurrent_release_write_bank0",
+              "domain": "band",
+              "when": "rst_n == 1 and clear == 0 and prev_rst_n == 1 and prev_clear == 0 and prev_release_valid == 1 and prev_release_bank == 0 and prev_oracle_accept == 1 and prev_oracle_full0 == 1 and prev_oracle_write_bank == 1 and oracle_accepted_beats < width * frame_height",
+              "expect": "full0 == 0 and full0 == oracle_full0 and in_ready == oracle_in_ready and (oracle_write_bank != 0 or in_ready == 1)"
+            },
+            {
+              "name": "concurrent_release_write_bank1",
+              "domain": "band",
+              "when": "rst_n == 1 and clear == 0 and prev_rst_n == 1 and prev_clear == 0 and prev_release_valid == 1 and prev_release_bank == 1 and prev_oracle_accept == 1 and prev_oracle_full1 == 1 and prev_oracle_write_bank == 0 and oracle_accepted_beats < width * frame_height",
+              "expect": "full1 == 0 and full1 == oracle_full1 and in_ready == oracle_in_ready and (oracle_write_bank != 1 or in_ready == 1)"
+            },
+            {
+              "name": "deferred_released_bank0_ready",
+              "domain": "band",
+              "when": "rst_n == 1 and clear == 0 and oracle_released_after_fill0 == 1 and oracle_write_bank == 0 and oracle_accepted_beats < width * frame_height",
+              "expect": "full0 == 0 and full0 == oracle_full0 and in_ready == 1 and in_ready == oracle_in_ready"
+            },
+            {
+              "name": "deferred_released_bank1_ready",
+              "domain": "band",
+              "when": "rst_n == 1 and clear == 0 and oracle_released_after_fill1 == 1 and oracle_write_bank == 1 and oracle_accepted_beats < width * frame_height",
+              "expect": "full1 == 0 and full1 == oracle_full1 and in_ready == 1 and in_ready == oracle_in_ready"
+            }
+          ]
+        }
+      ]
+    },
+    "frozen_execution": {
+      "plan_sha256": "369b2a7c79b8e2f79f0f6267674c418a74220324bd13d491a2a447dea087909b",
+      "checkpoint_numbers": [
+        1
+      ],
+      "simulation_config_sha256": "c41a0e71c2c4f2de74fc95c24514f442cdc04fafa32612843e742613c99a399d"
+    },
+    "holdout": {
+      "cases": 6,
+      "cycles_per_engine": 3148,
+      "scenarios_per_engine": {
+        "release_bank_0_mid_band": 6,
+        "first_ready_after_deferred_release_0": 6,
+        "release_bank_1_mid_band": 6,
+        "first_ready_after_deferred_release_1": 6,
+        "release_bank_0_last_beat": 6,
+        "release_bank_1_last_beat": 6
+      },
+      "checks": [
+        {
+          "check": "release_clears_selected_full_flag",
+          "engine": "chronon",
+          "hits": 36,
+          "failures": 0
+        },
+        {
+          "check": "release_clears_selected_full_flag",
+          "engine": "rtl",
+          "hits": 36,
+          "failures": 0
+        },
+        {
+          "check": "concurrent_release_write_bank0",
+          "engine": "chronon",
+          "hits": 12,
+          "failures": 0
+        },
+        {
+          "check": "concurrent_release_write_bank0",
+          "engine": "rtl",
+          "hits": 12,
+          "failures": 0
+        },
+        {
+          "check": "concurrent_release_write_bank1",
+          "engine": "chronon",
+          "hits": 12,
+          "failures": 0
+        },
+        {
+          "check": "concurrent_release_write_bank1",
+          "engine": "rtl",
+          "hits": 12,
+          "failures": 0
+        },
+        {
+          "check": "deferred_released_bank0_ready",
+          "engine": "chronon",
+          "hits": 587,
+          "failures": 0
+        },
+        {
+          "check": "deferred_released_bank0_ready",
+          "engine": "rtl",
+          "hits": 587,
+          "failures": 0
+        },
+        {
+          "check": "deferred_released_bank1_ready",
+          "engine": "chronon",
+          "hits": 593,
+          "failures": 0
+        },
+        {
+          "check": "deferred_released_bank1_ready",
+          "engine": "rtl",
+          "hits": 593,
+          "failures": 0
+        }
+      ],
+      "freeze": "2d86c29ef6629101b582b0b5198b4593f40e83ba21f735b746e6333ee96d64a3"
+    },
+    "distinct_development_and_holdout_payloads": {
+      "development": 975,
+      "holdout": 975
+    }
+  },
+  "packed_width_reproduction": {
+    "source": {
+      "revision": "ed696616e62c885e3df1f42d1885cfb9f033bf37",
+      "verified_rtl_files": 22,
+      "release_asset": "dsc-pqr-v1.tar.gz"
+    },
+    "verilator_version": "5.050",
+    "type_bits": {
+      "cfg_t": 3392,
+      "state_t": 18176,
+      "window_t": 13344,
+      "work_t": 31872
+    },
+    "lint_with_nonfatal_warnings": {
+      "command": [
+        "verilator",
+        "--lint-only",
+        "-Wno-fatal",
+        "--top-module",
+        "dsce_frame_top",
+        "-I.",
+        "-f",
+        "files.f"
+      ],
+      "exit_code": 0,
+      "width_diagnostics": [
+        {
+          "field": "Warning-WIDTHCONCAT",
+          "source": "dsce_math_pkg.sv",
+          "line": 7,
+          "column": 13,
+          "bits": 18176
+        },
+        {
+          "field": "Warning-WIDTHCONCAT",
+          "source": "dsce_top.sv",
+          "line": 150,
+          "column": 23,
+          "bits": 31872
+        },
+        {
+          "field": "Warning-WIDTHCONCAT",
+          "source": "dsce_top.sv",
+          "line": 201,
+          "column": 22,
+          "bits": 31872
+        },
+        {
+          "field": "Warning-WIDTHCONCAT",
+          "source": "dsce_top.sv",
+          "line": 224,
+          "column": 23,
+          "bits": 31872
+        },
+        {
+          "field": "Warning-WIDTHCONCAT",
+          "source": "dsce_top.sv",
+          "line": 227,
+          "column": 25,
+          "bits": 18176
+        },
+        {
+          "field": "Warning-WIDTHCONCAT",
+          "source": "dsce_top.sv",
+          "line": 236,
+          "column": 23,
+          "bits": 31872
+        }
+      ]
+    },
+    "lint_with_widthconcat_as_error": {
+      "command": [
+        "verilator",
+        "--lint-only",
+        "-Wno-fatal",
+        "--top-module",
+        "dsce_frame_top",
+        "-I.",
+        "-f",
+        "files.f",
+        "-Werror-WIDTHCONCAT"
+      ],
+      "exit_code": 1,
+      "width_diagnostics": [
+        {
+          "field": "Error-WIDTHCONCAT",
+          "source": "dsce_math_pkg.sv",
+          "line": 7,
+          "column": 13,
+          "bits": 18176
+        },
+        {
+          "field": "Error-WIDTHCONCAT",
+          "source": "dsce_top.sv",
+          "line": 150,
+          "column": 23,
+          "bits": 31872
+        },
+        {
+          "field": "Error-WIDTHCONCAT",
+          "source": "dsce_top.sv",
+          "line": 201,
+          "column": 22,
+          "bits": 31872
+        },
+        {
+          "field": "Error-WIDTHCONCAT",
+          "source": "dsce_top.sv",
+          "line": 224,
+          "column": 23,
+          "bits": 31872
+        },
+        {
+          "field": "Error-WIDTHCONCAT",
+          "source": "dsce_top.sv",
+          "line": 227,
+          "column": 25,
+          "bits": 18176
+        },
+        {
+          "field": "Error-WIDTHCONCAT",
+          "source": "dsce_top.sv",
+          "line": 236,
+          "column": 23,
+          "bits": 31872
+        }
+      ]
+    },
+    "existing_pqr_trace_recheck": {
+      "analysis": "Existing instrumented Verilator captures; variation is observational, not an exhaustive bit coverage metric.",
+      "frame_results": {
+        "MATCH": 4
+      },
+      "pqr_arithmetic_evidence": {
+        "units": 17496,
+        "no_clip": 17448,
+        "arithmetic_mismatches": 0,
+        "midpoint_formula_mismatches": 0,
+        "primary_outside_midpoint_bound": 340,
+        "lower_clip": 17,
+        "upper_clip": 31
+      },
+      "cases": [
+        {
+          "case": "pqr-rich-01",
+          "samples": 1536,
+          "request_rows_with_nonzero_above_bit8191": 1536,
+          "result_rows_with_nonzero_above_bit8191": 1536,
+          "trace_sha256": "36e856813a5c8969abfa4e97bcaf0ec8430afe2731c3df47e04f085350ee4ae7",
+          "requests_sha256": "b329f8a4ccd5ef9dfc45069d9d957a9fe2f5f18a85d8174d140db3eb538799cb"
+        },
+        {
+          "case": "pqr-rich-02",
+          "samples": 1536,
+          "request_rows_with_nonzero_above_bit8191": 1536,
+          "result_rows_with_nonzero_above_bit8191": 1536,
+          "trace_sha256": "fdf51e3752d18ed61cd19a18a2425e031b512d746da30180169ecd523cc271a2",
+          "requests_sha256": "14d477955835e2d8369bd98e950cdfd28eda88ce9904fc0abf7e48f94aa79ec9"
+        },
+        {
+          "case": "pqr-rich-03",
+          "samples": 1223,
+          "request_rows_with_nonzero_above_bit8191": 1223,
+          "result_rows_with_nonzero_above_bit8191": 1223,
+          "trace_sha256": "c5cbe90785a0c95bd823c6c880b215df2b3b9b2db2121f97c4ca06cdc9b9b142",
+          "requests_sha256": "87a034fe3eb3b9bfb96880ba273f799173a0ad21ed295e21f62375d414f324b0"
+        },
+        {
+          "case": "pqr-rich-04",
+          "samples": 1537,
+          "request_rows_with_nonzero_above_bit8191": 1537,
+          "result_rows_with_nonzero_above_bit8191": 1537,
+          "trace_sha256": "36db0db244bfa7152f15f50cdab8a702fb210613a7ad986463ee2c627baf79dc",
+          "requests_sha256": "4c2a31e887b482e49f362200d1419b26282f541535891ed8c06d58512e688262"
+        }
+      ],
+      "samples": 5832,
+      "highest_nonzero_bit_zero_based": {
+        "request": 31841,
+        "result": 31841
+      },
+      "varying_bit_positions": {
+        "request": 3540,
+        "result": 3604
+      }
+    }
+  }
+}

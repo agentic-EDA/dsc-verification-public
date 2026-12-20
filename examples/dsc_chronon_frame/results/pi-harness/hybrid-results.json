@@ -1,0 +1,848 @@
+{
+  "single_model_coverage": {
+    "deepseek": {
+      "n": 9,
+      "project_c_pass": 9,
+      "rtl_pass": 9,
+      "rtl_cycles": 361960,
+      "functional": {
+        "chronon": {
+          "hit": 23,
+          "total": 39,
+          "missing": [
+            "420.chunk.stall",
+            "420.payload.stall",
+            "420.pps.stall",
+            "422.chunk.stall",
+            "422.payload.stall",
+            "422.pps.stall",
+            "chunk.stall.5+",
+            "core0.fault",
+            "core1.fault",
+            "payload.last_word.2",
+            "payload.last_word.4",
+            "payload.stall.5+",
+            "pps.stall.5+",
+            "profile.native420",
+            "profile.native422",
+            "profile.wide"
+          ]
+        },
+        "rtl": {
+          "hit": 23,
+          "total": 39,
+          "missing": [
+            "420.chunk.stall",
+            "420.payload.stall",
+            "420.pps.stall",
+            "422.chunk.stall",
+            "422.payload.stall",
+            "422.pps.stall",
+            "chunk.stall.5+",
+            "core0.fault",
+            "core1.fault",
+            "payload.last_word.2",
+            "payload.last_word.4",
+            "payload.stall.5+",
+            "pps.stall.5+",
+            "profile.native420",
+            "profile.native422",
+            "profile.wide"
+          ]
+        }
+      },
+      "rtl_source": {
+        "line": {
+          "hit": 213,
+          "total": 238
+        },
+        "branch": {
+          "hit": 494,
+          "total": 588
+        },
+        "expr": {
+          "hit": 639,
+          "total": 879
+        }
+      }
+    },
+    "kimi": {
+      "n": 8,
+      "project_c_pass": 8,
+      "rtl_pass": 8,
+      "rtl_cycles": 310321,
+      "functional": {
+        "chronon": {
+          "hit": 30,
+          "total": 39,
+          "missing": [
+            "422.chunk.stall",
+            "422.payload.stall",
+            "422.pps.stall",
+            "core0.fault",
+            "core1.fault",
+            "payload.last_word.2",
+            "pps.stall.5+",
+            "profile.native422",
+            "profile.wide"
+          ]
+        },
+        "rtl": {
+          "hit": 30,
+          "total": 39,
+          "missing": [
+            "422.chunk.stall",
+            "422.payload.stall",
+            "422.pps.stall",
+            "core0.fault",
+            "core1.fault",
+            "payload.last_word.2",
+            "pps.stall.5+",
+            "profile.native422",
+            "profile.wide"
+          ]
+        }
+      },
+      "rtl_source": {
+        "line": {
+          "hit": 215,
+          "total": 238
+        },
+        "branch": {
+          "hit": 515,
+          "total": 588
+        },
+        "expr": {
+          "hit": 674,
+          "total": 879
+        }
+      }
+    }
+  },
+  "native422_supplement": {
+    "kimi_baseline": {
+      "c_pass": 8,
+      "rtl_pass": 8,
+      "cycles": 310321,
+      "rtl_source": {
+        "line": {
+          "hit": 215,
+          "total": 238
+        },
+        "branch": {
+          "hit": 515,
+          "total": 588
+        },
+        "expr": {
+          "hit": 674,
+          "total": 879
+        },
+        "source_lines": {
+          "hit": 211,
+          "total": 231
+        }
+      },
+      "functional": {
+        "chronon": {
+          "hit": 30,
+          "total": 39,
+          "missing": [
+            "profile.native422",
+            "profile.wide",
+            "payload.last_word.2",
+            "pps.stall.5+",
+            "422.pps.stall",
+            "422.payload.stall",
+            "422.chunk.stall",
+            "core0.fault",
+            "core1.fault"
+          ]
+        },
+        "rtl": {
+          "hit": 30,
+          "total": 39,
+          "missing": [
+            "profile.native422",
+            "profile.wide",
+            "payload.last_word.2",
+            "pps.stall.5+",
+            "422.pps.stall",
+            "422.payload.stall",
+            "422.chunk.stall",
+            "core0.fault",
+            "core1.fault"
+          ]
+        }
+      }
+    },
+    "with_deepseek": {
+      "c_pass": 9,
+      "rtl_pass": 9,
+      "cycles": 342123,
+      "rtl_source": {
+        "line": {
+          "hit": 219,
+          "total": 238
+        },
+        "branch": {
+          "hit": 522,
+          "total": 588
+        },
+        "expr": {
+          "hit": 697,
+          "total": 879
+        },
+        "source_lines": {
+          "hit": 213,
+          "total": 231
+        }
+      },
+      "functional": {
+        "chronon": {
+          "hit": 35,
+          "total": 39,
+          "missing": [
+            "profile.wide",
+            "payload.last_word.2",
+            "core0.fault",
+            "core1.fault"
+          ]
+        },
+        "rtl": {
+          "hit": 35,
+          "total": 39,
+          "missing": [
+            "profile.wide",
+            "payload.last_word.2",
+            "core0.fault",
+            "core1.fault"
+          ]
+        }
+      }
+    },
+    "added_points": {
+      "chronon": [
+        "422.chunk.stall",
+        "422.payload.stall",
+        "422.pps.stall",
+        "pps.stall.5+",
+        "profile.native422"
+      ],
+      "rtl": [
+        "422.chunk.stall",
+        "422.payload.stall",
+        "422.pps.stall",
+        "pps.stall.5+",
+        "profile.native422"
+      ]
+    },
+    "deepseek": {
+      "versions": 2,
+      "revisions": 1,
+      "plan_sha256": "16b7b5ed7b963c0b3797035cec5090a5301d860508cae9b3e856a36fc96c9700",
+      "seconds": 19.568576374964323,
+      "api_generation": {
+        "requests": 7,
+        "requests_with_usage": 7,
+        "response_elapsed_seconds": 11.338417874881998,
+        "input_tokens": 35591,
+        "output_tokens": 1322,
+        "total_tokens": 36913,
+        "without_usage": [],
+        "returned_models": [
+          "deepseek-flash"
+        ]
+      },
+      "case": {
+        "suite": "random-008-native422",
+        "frame": 0,
+        "ready": {
+          "pps": {
+            "period": 8,
+            "start": 2,
+            "blocked": 6
+          },
+          "payload": {
+            "period": 8,
+            "start": 2,
+            "blocked": 6
+          },
+          "chunk": {
+            "period": 8,
+            "start": 2,
+            "blocked": 6
+          }
+        }
+      },
+      "ck": {
+        "id": "CK-DSC-422-FULLFRAME-BACKPRESSURE",
+        "statement": "在 native422 配置下对单帧（suite=random-008-native422, frame=0）于顶层 pps、payload、chunk 三个通道注入 ready 背压：profile.native422 被该帧接受；pps 通道在 valid=1 时出现连续至少五拍 ready=0 的停顿并随后恢复握手；payload 与 chunk 通道各自出现实际停顿并在背压解除后恢复握手且保持期间不丢拍、不重复；整帧功能比较与逐拍 RTL 比较在双后端均通过。"
+      },
+      "passed": true,
+      "project_c_passed": true,
+      "rtl_passed": true,
+      "targets": [
+        "profile.native422",
+        "422.pps.stall",
+        "pps.stall.5+",
+        "422.payload.stall",
+        "422.chunk.stall"
+      ],
+      "holds": {
+        "chronon": {
+          "observed": {
+            "pps": {
+              "stall_cycles": 384,
+              "first_release": {
+                "stall_from": 2,
+                "accepted_at": 8,
+                "values": [
+                  0
+                ]
+              }
+            },
+            "payload": {
+              "stall_cycles": 13819,
+              "first_release": {
+                "stall_from": 13375,
+                "accepted_at": 13376,
+                "values": [
+                  15,
+                  11186100
+                ]
+              }
+            },
+            "chunk": {
+              "stall_cycles": 1147,
+              "first_release": {
+                "stall_from": 13375,
+                "accepted_at": 13376,
+                "values": [
+                  96
+                ]
+              }
+            }
+          },
+          "violations": {},
+          "passed": true
+        },
+        "rtl": {
+          "observed": {
+            "pps": {
+              "stall_cycles": 384,
+              "first_release": {
+                "stall_from": 2,
+                "accepted_at": 8,
+                "values": [
+                  0
+                ]
+              }
+            },
+            "payload": {
+              "stall_cycles": 13819,
+              "first_release": {
+                "stall_from": 13375,
+                "accepted_at": 13376,
+                "values": [
+                  15,
+                  11186100
+                ]
+              }
+            },
+            "chunk": {
+              "stall_cycles": 1147,
+              "first_release": {
+                "stall_from": 13375,
+                "accepted_at": 13376,
+                "values": [
+                  96
+                ]
+              }
+            }
+          },
+          "violations": {},
+          "passed": true
+        }
+      },
+      "witnesses": {
+        "chronon": {
+          "profile.native422": {
+            "count": 1,
+            "first_cycle": 0
+          },
+          "422.pps.stall": {
+            "count": 64,
+            "first_cycle": 8
+          },
+          "pps.stall.5+": {
+            "count": 64,
+            "first_cycle": 8
+          },
+          "422.payload.stall": {
+            "count": 2304,
+            "first_cycle": 13376
+          },
+          "422.chunk.stall": {
+            "count": 192,
+            "first_cycle": 13376
+          }
+        },
+        "rtl": {
+          "profile.native422": {
+            "count": 1,
+            "first_cycle": 0
+          },
+          "422.pps.stall": {
+            "count": 64,
+            "first_cycle": 8
+          },
+          "pps.stall.5+": {
+            "count": 64,
+            "first_cycle": 8
+          },
+          "422.payload.stall": {
+            "count": 2304,
+            "first_cycle": 13376
+          },
+          "422.chunk.stall": {
+            "count": 192,
+            "first_cycle": 13376
+          }
+        }
+      }
+    }
+  },
+  "wide_and_two_byte_tail": {
+    "arms": {
+      "rules": {
+        "targets": {
+          "profile.wide": {
+            "passed": true,
+            "simulations": 1,
+            "seconds": 32.435159707965795,
+            "plan_sha256": "71f52c2a52febdda67b22e6aa0601c72e0c51d9cc2cf744e203c864925c56382",
+            "api_generation": null,
+            "plan": {
+              "strategy": "按冻结候选的配置或项目 C 长度筛选，使用固定周期的码流背压。",
+              "ck": {
+                "id": "CK-WIDE-PAYLOAD-HOLD",
+                "statement": "宽帧配置必须成功握手，码流在实际背压中保持并在释放后继续传输。"
+              },
+              "case": {
+                "id": "wide-payload-hold",
+                "suite": "compare-wide-01",
+                "frame": 0,
+                "ready": {
+                  "pps": {
+                    "period": 17,
+                    "start": 0,
+                    "blocked": 0
+                  },
+                  "payload": {
+                    "period": 17,
+                    "start": 13,
+                    "blocked": 4
+                  },
+                  "chunk": {
+                    "period": 17,
+                    "start": 0,
+                    "blocked": 0
+                  }
+                }
+              }
+            },
+            "observed": {
+              "suite": "compare-wide-01",
+              "witness": {
+                "count": 1,
+                "first_cycle": 0
+              },
+              "cycles": 190592,
+              "width": 1920
+            }
+          },
+          "payload.last_word.2": {
+            "passed": true,
+            "simulations": 1,
+            "seconds": 7.032462166971527,
+            "plan_sha256": "6da8c7570b0b699d28a66e30ce49e7a4a0847b7dc9cd7ee7e4bf808494ee01b6",
+            "api_generation": null,
+            "plan": {
+              "strategy": "按冻结候选的配置或项目 C 长度筛选，使用固定周期的码流背压。",
+              "ck": {
+                "id": "CK-TWO-BYTE-TAIL",
+                "statement": "按项目 C 分块长度定位两字节尾字，握手时 out_keep 必须为 1100，码流背压期间保持。"
+              },
+              "case": {
+                "id": "two-byte-tail",
+                "suite": "compare-vbr97-06",
+                "frame": 0,
+                "ready": {
+                  "pps": {
+                    "period": 17,
+                    "start": 0,
+                    "blocked": 0
+                  },
+                  "payload": {
+                    "period": 17,
+                    "start": 13,
+                    "blocked": 4
+                  },
+                  "chunk": {
+                    "period": 17,
+                    "start": 0,
+                    "blocked": 0
+                  }
+                }
+              }
+            },
+            "observed": {
+              "suite": "compare-vbr97-06",
+              "witness": {
+                "count": 24,
+                "first_cycle": 26100
+              },
+              "cycles": 42669,
+              "tail": {
+                "chronon": {
+                  "cycle": 26100,
+                  "keep": 12,
+                  "offset": 4336,
+                  "accepted_hex": "4210",
+                  "raw_word_hex": "42100000"
+                },
+                "rtl": {
+                  "cycle": 26100,
+                  "keep": 12,
+                  "offset": 4336,
+                  "accepted_hex": "4210",
+                  "raw_word_hex": "42108025"
+                }
+              }
+            }
+          }
+        },
+        "against_kimi": {
+          "functional": {
+            "chronon": {
+              "hit": 32,
+              "total": 39,
+              "missing": [
+                "profile.native422",
+                "pps.stall.5+",
+                "422.pps.stall",
+                "422.payload.stall",
+                "422.chunk.stall",
+                "core0.fault",
+                "core1.fault"
+              ]
+            },
+            "rtl": {
+              "hit": 32,
+              "total": 39,
+              "missing": [
+                "profile.native422",
+                "pps.stall.5+",
+                "422.pps.stall",
+                "422.payload.stall",
+                "422.chunk.stall",
+                "core0.fault",
+                "core1.fault"
+              ]
+            }
+          },
+          "rtl_source": {
+            "line": {
+              "hit": 215,
+              "total": 238
+            },
+            "branch": {
+              "hit": 523,
+              "total": 588
+            },
+            "expr": {
+              "hit": 684,
+              "total": 879
+            },
+            "source_lines": {
+              "hit": 211,
+              "total": 231
+            }
+          },
+          "rtl_cases": 10,
+          "cycles": 543582
+        },
+        "combined": {
+          "functional": {
+            "chronon": {
+              "hit": 37,
+              "total": 39,
+              "missing": [
+                "core0.fault",
+                "core1.fault"
+              ]
+            },
+            "rtl": {
+              "hit": 37,
+              "total": 39,
+              "missing": [
+                "core0.fault",
+                "core1.fault"
+              ]
+            }
+          },
+          "rtl_source": {
+            "line": {
+              "hit": 219,
+              "total": 238
+            },
+            "branch": {
+              "hit": 530,
+              "total": 588
+            },
+            "expr": {
+              "hit": 707,
+              "total": 879
+            },
+            "source_lines": {
+              "hit": 213,
+              "total": 231
+            }
+          },
+          "rtl_cases": 11,
+          "cycles": 575384
+        }
+      },
+      "deepseek": {
+        "targets": {
+          "profile.wide": {
+            "passed": true,
+            "simulations": 1,
+            "seconds": 50.710768416000064,
+            "plan_sha256": "c2bb803209579286c77c729dec9346a72e9af08504ac8808514f408ee8e812b3",
+            "api_generation": {
+              "requests": 7,
+              "requests_with_usage": 7,
+              "response_elapsed_seconds": 14.913797501998488,
+              "input_tokens": 35468,
+              "output_tokens": 1434,
+              "total_tokens": 36902,
+              "without_usage": [],
+              "returned_models": [
+                "deepseek-flash"
+              ]
+            },
+            "plan": {
+              "strategy": "选择一个 profile.wide 的整帧（compare-wide-01）作为输入，对该帧的 pps、payload、chunk 三个顶层通道分别施加周期性 ready 拉伸：每个通道用一个 period/start/blocked 的三元组，在循环的第 start 至 start+blocked-1 拍把 ready 拉低，其余拍保持 ready=1，从而在不改变配置和图像的前提下制造停顿并保证之后恢复握手。pps 通道给出至少五拍连续 valid=1/ready=0 并随后握手，满足 pps.stall.5+；payload 与 chunk 通道的停顿分别用于命中 422.payload.stall 与 422.chunk.stall 的顶层背压保持/恢复。整帧跑通后由固定比较器与项目 C 及原 RTL 逐拍比较确认无功能差异。",
+              "ck": {
+                "id": "CK-DSC-FULLFRAME-WIDE-BACKPRESSURE",
+                "statement": "对一帧 profile.wide 输入在整个编码过程对 pps、payload、chunk 三个顶层通道分别施加周期性 ready 背压：每个通道的 ready 在每个 period 拍窗口内从第 start 拍起连续拉低 blocked 拍（start>=0, blocked>=0, start+blocked<=period, blocked<period），其余拍 ready=1；要求 pps 通道出现 valid=1 且 ready=0 连续至少五拍的停顿并在其后完成一次握手恢复，payload 与 chunk 通道也各自出现实际停顿且停顿期间数据保持稳定、恢复后握手成功；整帧结束后项目 C 功能比较与原 RTL 逐拍比较均无差异，且覆盖 profile.wide、pps.stall.5+、422 背压类覆盖点。"
+              },
+              "case": {
+                "id": "dsc-wide-bp-01",
+                "suite": "compare-wide-01",
+                "frame": 0,
+                "ready": {
+                  "pps": {
+                    "period": 16,
+                    "start": 0,
+                    "blocked": 6
+                  },
+                  "payload": {
+                    "period": 16,
+                    "start": 4,
+                    "blocked": 5
+                  },
+                  "chunk": {
+                    "period": 16,
+                    "start": 8,
+                    "blocked": 5
+                  }
+                }
+              }
+            },
+            "observed": {
+              "suite": "compare-wide-01",
+              "witness": {
+                "count": 1,
+                "first_cycle": 0
+              },
+              "cycles": 192372,
+              "width": 1920
+            }
+          },
+          "payload.last_word.2": {
+            "passed": true,
+            "simulations": 1,
+            "seconds": 37.02446345798671,
+            "plan_sha256": "64551d9747b0af57f007e64838ac3f39c8a4dd0f934c0ad3666525f71de1b340",
+            "api_generation": {
+              "requests": 7,
+              "requests_with_usage": 7,
+              "response_elapsed_seconds": 28.0621106250328,
+              "input_tokens": 41172,
+              "output_tokens": 4054,
+              "total_tokens": 45226,
+              "without_usage": [],
+              "returned_models": [
+                "deepseek-flash"
+              ]
+            },
+            "plan": {
+              "strategy": "配置与图像已冻结，只能调整 pps/payload/chunk 三个顶层通道的 ready 周期占空比来制造背压。选用 compare-vbr97-02 帧（项目 C 预期长度余 2 的分块数为 16，余 2 的分块会以 out_keep=1100 交付最后两个字节），因此同一用例里必然出现 payload.last_word.2。把 pps 通道设为周期 16、第 0~11 拍 ready=0（连续 12 拍背压，满足 pps.stall.5+ 的至少五拍要求），之后 4 拍 ready=1 完成 PPS 恢复握手；payload 通道设为周期 16、第 0~7 拍 ready=0，制造码流通道实际停顿并在周期后半段恢复握手；chunk 通道设为周期 16、第 8~15 拍 ready=0，与 payload 反相，使分块通道也出现实际停顿与恢复。三条通道的 blocked 都小于 period 且 start+blocked 不超过 period，保证停顿窗口之后必有 ready=1 的恢复窗口。注：可用帧列表中没有任何 native422 配置的帧（只有 wide 与 vbr97），而配置和图像已冻结，所以 profile.native422 及 422.pps.stall、422.payload.stall、422.chunk.stall 这组目标无法由本轮的冻结输入产生；profile.wide 与 payload.last_word.2 也互斥（三个 wide 帧的余 2 分块数均为 0，无法产生 out_keep=1100 的最后两字节握手）。",
+              "ck": {
+                "id": "CK-DSC-FRAME-BP-01",
+                "statement": "在 compare-vbr97-02 第 0 帧上验证：分块最后一次码流握手实际交付两个字节（out_keep=1100）从而命中 payload.last_word.2；PPS 通道 valid=1 且 ready=0 连续保持至少五拍后重新进入 ready=1 并在同一 valid 事件内完成握手，命中 pps.stall.5+；payload 与 chunk 两个顶层通道各自出现实际的停顿窗口（ready=0 期间 valid 保持、握手不发、数据不丢拍），并在停顿结束后于恢复窗口内完成剩余握手，即背压保持与恢复握手均成立；整帧结果须与项目 C 预期长度及原 RTL 逐拍比较一致。"
+              },
+              "case": {
+                "id": "bp-last-word2-stall",
+                "suite": "compare-vbr97-02",
+                "frame": 0,
+                "ready": {
+                  "pps": {
+                    "period": 16,
+                    "start": 0,
+                    "blocked": 12
+                  },
+                  "payload": {
+                    "period": 16,
+                    "start": 0,
+                    "blocked": 8
+                  },
+                  "chunk": {
+                    "period": 16,
+                    "start": 8,
+                    "blocked": 8
+                  }
+                }
+              }
+            },
+            "observed": {
+              "suite": "compare-vbr97-02",
+              "witness": {
+                "count": 16,
+                "first_cycle": 27406
+              },
+              "cycles": 44500,
+              "tail": {
+                "chronon": {
+                  "cycle": 27406,
+                  "keep": 12,
+                  "offset": 4632,
+                  "accepted_hex": "004b",
+                  "raw_word_hex": "004b0000"
+                },
+                "rtl": {
+                  "cycle": 27406,
+                  "keep": 12,
+                  "offset": 4632,
+                  "accepted_hex": "004b",
+                  "raw_word_hex": "004b4b4b"
+                }
+              }
+            }
+          }
+        },
+        "against_kimi": {
+          "functional": {
+            "chronon": {
+              "hit": 33,
+              "total": 39,
+              "missing": [
+                "profile.native422",
+                "422.pps.stall",
+                "422.payload.stall",
+                "422.chunk.stall",
+                "core0.fault",
+                "core1.fault"
+              ]
+            },
+            "rtl": {
+              "hit": 33,
+              "total": 39,
+              "missing": [
+                "profile.native422",
+                "422.pps.stall",
+                "422.payload.stall",
+                "422.chunk.stall",
+                "core0.fault",
+                "core1.fault"
+              ]
+            }
+          },
+          "rtl_source": {
+            "line": {
+              "hit": 215,
+              "total": 238
+            },
+            "branch": {
+              "hit": 523,
+              "total": 588
+            },
+            "expr": {
+              "hit": 684,
+              "total": 879
+            },
+            "source_lines": {
+              "hit": 211,
+              "total": 231
+            }
+          },
+          "rtl_cases": 10,
+          "cycles": 547193
+        },
+        "combined": {
+          "functional": {
+            "chronon": {
+              "hit": 37,
+              "total": 39,
+              "missing": [
+                "core0.fault",
+                "core1.fault"
+              ]
+            },
+            "rtl": {
+              "hit": 37,
+              "total": 39,
+              "missing": [
+                "core0.fault",
+                "core1.fault"
+              ]
+            }
+          },
+          "rtl_source": {
+            "line": {
+              "hit": 219,
+              "total": 238
+            },
+            "branch": {
+              "hit": 530,
+              "total": 588
+            },
+            "expr": {
+              "hit": 707,
+              "total": 879
+            },
+            "source_lines": {
+              "hit": 213,
+              "total": 231
+            }
+          },
+          "rtl_cases": 11,
+          "cycles": 578995
+        }
+      }
+    },
+    "audit_of_deepseek_wide_statement": {
+      "actual_profile": "wide",
+      "actual_pps_long_stalls": 13,
+      "actual_422_backpressure": {},
+      "actual_chunk_stall_cycles": {
+        "chronon": 0,
+        "rtl": 0
+      },
+      "checked_target": "profile.wide",
+      "required_payload_hold_passed": true
+    }
+  }
+}

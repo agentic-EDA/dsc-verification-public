@@ -1,0 +1,968 @@
+{
+  "conditions": {
+    "first": [
+      {
+        "model": "kimi",
+        "checkpoint_id": "dsce_bp_search:SEARCH:STATE:LINE-START",
+        "panel": "bp",
+        "required": {
+          "line_start": [
+            "edge",
+            "no_edge"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_entropy:PREDICTED-SIZE:NUMBITS:NUMBITS-ESCAPE",
+        "panel": "entropy_revision",
+        "required": {
+          "budget_only_v1": [
+            "under",
+            "crossed"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_entropy:RATE-CONTROL:RC-SIZE:PREDICTED-SIZE",
+        "panel": "entropy",
+        "required": {
+          "new_predicted_size": [
+            "ordinary",
+            "midpoint"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_entropy:RATE-CONTROL:RC-SIZE:RCSIZE-GROUP",
+        "panel": "entropy",
+        "required": {
+          "per_lane_RC_project": [
+            "rgb/0",
+            "rgb/1",
+            "rgb/2",
+            "native422/0",
+            "native422/1",
+            "native422/2",
+            "native422/3"
+          ],
+          "sum_units": [
+            "rgb",
+            "native422"
+          ],
+          "ich_selected_rate": [
+            "selected"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_flatness:FLATNESS-DATAPATH:GROUP-BOUNDARY:BOUNDARY-HIT",
+        "panel": "flatness",
+        "required": {
+          "boundary_scan": [
+            "position_zero"
+          ],
+          "first_after_nonflat": [
+            "one"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_frame_top:INGEST:BAND-SEQUENCE:BAND-LAST",
+        "panel": "frame",
+        "required": {
+          "last_band": [
+            "normal"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_frame_top:OUTPUT:OUT-WORD:OUT-DATA-CHUNK-BOUND",
+        "panel": "frame",
+        "required": {
+          "next_word_activity": [
+            "adjacent_valid"
+          ],
+          "keep_payload": [
+            "ordered",
+            "partial"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_ich:GATING:COORD:COORD-ODD",
+        "panel": "ich",
+        "required": {
+          "entry_choice": [
+            "odd",
+            "even"
+          ],
+          "row_parity_invariance": [
+            "both_rows"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_ich:GATING:COORD:COORD-PRIMARY",
+        "panel": "ich",
+        "required": {
+          "primary_position": [
+            "x_zero"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_ich:HISTORY:INSERT:INSERT-422-BANK",
+        "panel": "ich",
+        "required": {
+          "entry_choice": [
+            "odd",
+            "even"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_ich:PREDICTION:PREDICT-WRITE:WRITE-QERR",
+        "panel": "ich",
+        "required": {
+          "fourth_component_tolerance": [
+            "inside",
+            "outside"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_line_buffer:CURRENT-READ:CURRENT-LANES:CURR-CLAMP",
+        "panel": "line",
+        "required": {
+          "current_outside": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_mode_select:COMPONENT-FILL:ICH-PIXEL-COPY:ICH-PIXEL-COPY-ON",
+        "panel": "mode",
+        "required": {
+          "ich_pick": [
+            "3/ich",
+            "4/ich"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_mode_select:COMPONENT-FILL:LEFT-RECON-COPY:LEFT-RECON-MATCH",
+        "panel": "mode",
+        "required": {
+          "left_actual": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_mode_select:RECON-COMMIT:FILL-MIDPOINT-RECON:MIDPOINT-SAMPLE-BOUNDARY",
+        "panel": "mode",
+        "required": {
+          "valid_range": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_output_buffer:RESET:FLUSH:FLUSH-ASYNC",
+        "panel": "output",
+        "required": {
+          "reset_clocked": [
+            "after_accepted_input"
+          ],
+          "register_after_reset": [
+            "was_nonempty"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_pixel_frontend:CLAMP:MIN-CLAMP:CLAMP-LOW",
+        "panel": "frontend",
+        "required": {
+          "below_16_width": [
+            "8",
+            "10",
+            "12",
+            "14"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_pred_quant_recon:RECON-METRICS:MIDPOINT-RECON:MID-CLAMP",
+        "panel": "pqr",
+        "required": {
+          "signed_midpoint": [
+            "unclipped",
+            "clipped"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_rate_control:BOUNDARY:OFFSET-OVERFLOW:OF-OFLOW-CLEAR",
+        "panel": "rate",
+        "required": {
+          "offset_safe": [
+            "within"
+          ],
+          "full_work_reference": [
+            "0"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_rate_control:DATAPATH:BPG-OFFSET:BPG-VBR",
+        "panel": "rate",
+        "required": {
+          "vbr_pixel_projection": [
+            "before_xmit"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_substream_mux:API:API-DRV:API-DRV-RST",
+        "panel": "mux",
+        "required": {
+          "normal_reset_clear": [
+            "reset"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_substream_mux:PUSH-ACCEPT:CAPTURE:CAPTURE-HOLD",
+        "panel": "mux",
+        "required": {
+          "blocked_holds": [
+            "3",
+            "4"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_frame_top:PPS:PPS-BYTE:PPS-DATA-PER-PIXEL",
+        "panel": "frame",
+        "required": {
+          "frame_pps_before_pixels": [
+            "ready",
+            "backpressure"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_top:PPS:PPS-BYTE:PPS-DATA-PER-PIXEL",
+        "panel": "frame",
+        "required": {
+          "slice_pps_before_pixels": [
+            "core0",
+            "core1"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_rate_control:API:API-DRIVER:API-CFG-BOUND",
+        "panel": "rate",
+        "required": {
+          "full_work_reference": [
+            "0",
+            "1",
+            "2"
+          ]
+        }
+      }
+    ],
+    "revised": [
+      {
+        "model": "kimi",
+        "checkpoint_id": "dsce_bp_search:SEARCH:STATE:LINE-START",
+        "panel": "bp",
+        "required": {
+          "line_start": [
+            "edge",
+            "no_edge"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_entropy:PREDICTED-SIZE:NUMBITS:NUMBITS-ESCAPE",
+        "panel": "entropy_revision",
+        "required": {
+          "conditional_force_mpp": [
+            "false/false",
+            "false/true",
+            "true/false",
+            "true/true"
+          ],
+          "threshold_equality": [
+            "integer_chunk",
+            "fractional_chunk",
+            "adjusted_fullness"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_entropy:RATE-CONTROL:RC-SIZE:PREDICTED-SIZE",
+        "panel": "entropy",
+        "required": {
+          "new_predicted_size": [
+            "ordinary",
+            "midpoint"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_entropy:RATE-CONTROL:RC-SIZE:RCSIZE-GROUP",
+        "panel": "entropy",
+        "required": {
+          "per_lane_RC_project": [
+            "rgb/0",
+            "rgb/1",
+            "rgb/2",
+            "native422/0",
+            "native422/1",
+            "native422/2",
+            "native422/3"
+          ],
+          "sum_units": [
+            "rgb",
+            "native422"
+          ],
+          "ich_selected_rate": [
+            "selected"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_flatness:FLATNESS-DATAPATH:GROUP-BOUNDARY:BOUNDARY-HIT",
+        "panel": "flatness",
+        "required": {
+          "boundary_scan": [
+            "position_zero"
+          ],
+          "first_after_nonflat": [
+            "one"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_frame_top:INGEST:BAND-SEQUENCE:BAND-LAST",
+        "panel": "frame",
+        "required": {
+          "last_band": [
+            "normal"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_frame_top:OUTPUT:OUT-WORD:OUT-DATA-CHUNK-BOUND",
+        "panel": "frame",
+        "required": {
+          "next_word_activity": [
+            "adjacent_valid"
+          ],
+          "keep_payload": [
+            "ordered",
+            "partial"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_ich:GATING:COORD:COORD-ODD",
+        "panel": "ich",
+        "required": {
+          "entry_choice": [
+            "odd",
+            "even"
+          ],
+          "row_parity_invariance": [
+            "both_rows"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_ich:GATING:COORD:COORD-PRIMARY",
+        "panel": "ich",
+        "required": {
+          "primary_position": [
+            "x_zero"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_ich:HISTORY:INSERT:INSERT-422-BANK",
+        "panel": "ich",
+        "required": {
+          "entry_choice": [
+            "odd",
+            "even"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_ich:PREDICTION:PREDICT-WRITE:WRITE-QERR",
+        "panel": "ich",
+        "required": {
+          "fourth_component_tolerance": [
+            "inside",
+            "outside"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_line_buffer:CURRENT-READ:CURRENT-LANES:CURR-CLAMP",
+        "panel": "line",
+        "required": {
+          "current_outside": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_mode_select:COMPONENT-FILL:ICH-PIXEL-COPY:ICH-PIXEL-COPY-ON",
+        "panel": "mode",
+        "required": {
+          "ich_pick": [
+            "3/ich",
+            "4/ich"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_mode_select:COMPONENT-FILL:LEFT-RECON-COPY:LEFT-RECON-MATCH",
+        "panel": "mode",
+        "required": {
+          "left_actual": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_mode_select:RECON-COMMIT:FILL-MIDPOINT-RECON:MIDPOINT-SAMPLE-BOUNDARY",
+        "panel": "mode",
+        "required": {
+          "valid_range": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_output_buffer:RESET:FLUSH:FLUSH-ASYNC",
+        "panel": "output",
+        "required": {
+          "reset_clocked": [
+            "after_accepted_input"
+          ],
+          "register_after_reset": [
+            "was_nonempty"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_pixel_frontend:CLAMP:MIN-CLAMP:CLAMP-LOW",
+        "panel": "frontend",
+        "required": {
+          "below_16_width": [
+            "8",
+            "10",
+            "12",
+            "14"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_pred_quant_recon:RECON-METRICS:MIDPOINT-RECON:MID-CLAMP",
+        "panel": "pqr",
+        "required": {
+          "signed_midpoint": [
+            "unclipped",
+            "clipped"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_rate_control:BOUNDARY:OFFSET-OVERFLOW:OF-OFLOW-CLEAR",
+        "panel": "rate",
+        "required": {
+          "offset_safe": [
+            "within"
+          ],
+          "full_work_reference": [
+            "0"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_rate_control:DATAPATH:BPG-OFFSET:BPG-VBR",
+        "panel": "rate",
+        "required": {
+          "vbr_pixel_projection": [
+            "before_xmit"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_substream_mux:API:API-DRV:API-DRV-RST",
+        "panel": "mux",
+        "required": {
+          "normal_reset_clear": [
+            "reset"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_substream_mux:PUSH-ACCEPT:CAPTURE:CAPTURE-HOLD",
+        "panel": "mux",
+        "required": {
+          "blocked_holds": [
+            "3",
+            "4"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_frame_top:PPS:PPS-BYTE:PPS-DATA-PER-PIXEL",
+        "panel": "frame",
+        "required": {
+          "frame_pps_before_pixels": [
+            "ready",
+            "backpressure"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_top:PPS:PPS-BYTE:PPS-DATA-PER-PIXEL",
+        "panel": "frame",
+        "required": {
+          "slice_pps_before_pixels": [
+            "core0",
+            "core1"
+          ]
+        }
+      },
+      {
+        "model": "deepseek",
+        "checkpoint_id": "dsce_rate_control:API:API-DRIVER:API-CFG-BOUND",
+        "panel": "rate",
+        "required": {
+          "full_work_reference": [
+            "0",
+            "1",
+            "2"
+          ]
+        }
+      }
+    ]
+  },
+  "measurements": {
+    "bp": {
+      "line_start": {
+        "edge": {
+          "hits": 12,
+          "violations": 0
+        },
+        "no_edge": {
+          "hits": 10,
+          "violations": 0
+        }
+      }
+    },
+    "entropy_revision": {
+      "budget_only_v1": {
+        "under": {
+          "hits": 42,
+          "violations": 0
+        },
+        "crossed": {
+          "hits": 42,
+          "violations": 12
+        }
+      },
+      "conditional_force_mpp": {
+        "false/false": {
+          "hits": 32,
+          "violations": 0
+        },
+        "false/true": {
+          "hits": 80,
+          "violations": 0
+        },
+        "true/false": {
+          "hits": 28,
+          "violations": 0
+        },
+        "true/true": {
+          "hits": 70,
+          "violations": 0
+        }
+      },
+      "threshold_equality": {
+        "integer_chunk": {
+          "hits": 28,
+          "violations": 0
+        },
+        "fractional_chunk": {
+          "hits": 14,
+          "violations": 0
+        },
+        "adjusted_fullness": {
+          "hits": 14,
+          "violations": 0
+        }
+      }
+    },
+    "entropy": {
+      "new_predicted_size": {
+        "ordinary": {
+          "hits": 72,
+          "violations": 0
+        },
+        "midpoint": {
+          "hits": 120,
+          "violations": 0
+        }
+      },
+      "per_lane_RC_project": {
+        "rgb/0": {
+          "hits": 4,
+          "violations": 0
+        },
+        "rgb/1": {
+          "hits": 4,
+          "violations": 0
+        },
+        "rgb/2": {
+          "hits": 4,
+          "violations": 0
+        },
+        "native422/0": {
+          "hits": 4,
+          "violations": 0
+        },
+        "native422/1": {
+          "hits": 4,
+          "violations": 0
+        },
+        "native422/2": {
+          "hits": 4,
+          "violations": 0
+        },
+        "native422/3": {
+          "hits": 4,
+          "violations": 0
+        }
+      },
+      "sum_units": {
+        "rgb": {
+          "hits": 4,
+          "violations": 0
+        },
+        "native422": {
+          "hits": 4,
+          "violations": 0
+        }
+      },
+      "ich_selected_rate": {
+        "selected": {
+          "hits": 8,
+          "violations": 0
+        }
+      }
+    },
+    "flatness": {
+      "boundary_scan": {
+        "position_zero": {
+          "hits": 12,
+          "violations": 0
+        }
+      },
+      "first_after_nonflat": {
+        "one": {
+          "hits": 4,
+          "violations": 0
+        }
+      }
+    },
+    "frame": {
+      "last_band": {
+        "normal": {
+          "hits": 6,
+          "violations": 0
+        }
+      },
+      "next_word_activity": {
+        "adjacent_valid": {
+          "hits": 14440,
+          "violations": 0
+        }
+      },
+      "keep_payload": {
+        "ordered": {
+          "hits": 6,
+          "violations": 0
+        },
+        "partial": {
+          "hits": 416,
+          "violations": 0
+        }
+      },
+      "frame_pps_before_pixels": {
+        "ready": {
+          "hits": 3,
+          "violations": 0
+        },
+        "backpressure": {
+          "hits": 3,
+          "violations": 0
+        }
+      },
+      "slice_pps_before_pixels": {
+        "core0": {
+          "hits": 24,
+          "violations": 0
+        },
+        "core1": {
+          "hits": 24,
+          "violations": 0
+        }
+      }
+    },
+    "ich": {
+      "entry_choice": {
+        "odd": {
+          "hits": 24,
+          "violations": 0
+        },
+        "even": {
+          "hits": 18,
+          "violations": 0
+        }
+      },
+      "row_parity_invariance": {
+        "both_rows": {
+          "hits": 21,
+          "violations": 0
+        }
+      },
+      "primary_position": {
+        "x_zero": {
+          "hits": 14,
+          "violations": 0
+        }
+      },
+      "fourth_component_tolerance": {
+        "inside": {
+          "hits": 42,
+          "violations": 0
+        },
+        "outside": {
+          "hits": 42,
+          "violations": 0
+        }
+      }
+    },
+    "line": {
+      "current_outside": {
+        "left": {
+          "hits": 5476,
+          "violations": 0
+        },
+        "right": {
+          "hits": 4584,
+          "violations": 0
+        }
+      }
+    },
+    "mode": {
+      "ich_pick": {
+        "3/ich": {
+          "hits": 12,
+          "violations": 0
+        },
+        "4/ich": {
+          "hits": 12,
+          "violations": 0
+        }
+      },
+      "left_actual": {
+        "1": {
+          "hits": 40,
+          "violations": 0
+        },
+        "2": {
+          "hits": 40,
+          "violations": 0
+        },
+        "3": {
+          "hits": 40,
+          "violations": 0
+        }
+      },
+      "valid_range": {
+        "1": {
+          "hits": 16,
+          "violations": 0
+        },
+        "2": {
+          "hits": 16,
+          "violations": 0
+        },
+        "3": {
+          "hits": 16,
+          "violations": 0
+        }
+      }
+    },
+    "output": {
+      "reset_clocked": {
+        "after_accepted_input": {
+          "hits": 4,
+          "violations": 0
+        }
+      },
+      "register_after_reset": {
+        "was_nonempty": {
+          "hits": 4,
+          "violations": 0
+        }
+      }
+    },
+    "frontend": {
+      "below_16_width": {
+        "8": {
+          "hits": 86,
+          "violations": 0
+        },
+        "10": {
+          "hits": 86,
+          "violations": 0
+        },
+        "12": {
+          "hits": 86,
+          "violations": 0
+        },
+        "14": {
+          "hits": 86,
+          "violations": 0
+        }
+      }
+    },
+    "pqr": {
+      "signed_midpoint": {
+        "unclipped": {
+          "hits": 1366,
+          "violations": 0
+        },
+        "clipped": {
+          "hits": 2,
+          "violations": 0
+        }
+      }
+    },
+    "rate": {
+      "offset_safe": {
+        "within": {
+          "hits": 215,
+          "violations": 0
+        }
+      },
+      "full_work_reference": {
+        "0": {
+          "hits": 215,
+          "violations": 0
+        },
+        "1": {
+          "hits": 480,
+          "violations": 0
+        },
+        "2": {
+          "hits": 245,
+          "violations": 0
+        }
+      },
+      "vbr_pixel_projection": {
+        "before_xmit": {
+          "hits": 26,
+          "violations": 0
+        }
+      }
+    },
+    "mux": {
+      "normal_reset_clear": {
+        "reset": {
+          "hits": 2,
+          "violations": 0
+        }
+      },
+      "blocked_holds": {
+        "3": {
+          "hits": 25,
+          "violations": 0
+        },
+        "4": {
+          "hits": 27,
+          "violations": 0
+        }
+      }
+    }
+  },
+  "source_registration_sha256": "ce7cf601662c4c89f15f746278b0d6e7cbca943a18270e39269580513a263bbb"
+}

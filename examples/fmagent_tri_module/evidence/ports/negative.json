@@ -1,0 +1,100 @@
+[
+  {
+    "module": "dsce_slice_ctrl",
+    "artifact": "replay/api-result.json",
+    "change": "missing",
+    "rejected": true,
+    "reason": "FileNotFoundError"
+  },
+  {
+    "module": "dsce_slice_ctrl",
+    "artifact": "replay/event_probes/unused_config/sim.log",
+    "change": "missing",
+    "rejected": true,
+    "reason": "FileNotFoundError"
+  },
+  {
+    "module": "dsce_slice_ctrl",
+    "artifact": "replay/event_probes/sync_reset/coverage.dat",
+    "change": "missing",
+    "rejected": true,
+    "reason": "ValueError"
+  },
+  {
+    "module": "dsce_slice_ctrl",
+    "artifact": "replay/event_probes/summary.json",
+    "change": "missing",
+    "rejected": true,
+    "reason": "FileNotFoundError"
+  },
+  {
+    "module": "dsce_slice_ctrl",
+    "artifact": "replay/vectors.json",
+    "change": "missing",
+    "rejected": true,
+    "reason": "FileNotFoundError"
+  },
+  {
+    "module": "dsce_slice_ctrl",
+    "artifact": "summary.json",
+    "change": "altered",
+    "rejected": true,
+    "reason": "ValueError"
+  },
+  {
+    "module": "dsce_slice_ctrl",
+    "artifact": "replay/api-result.json",
+    "change": "altered",
+    "rejected": true,
+    "reason": "ValueError"
+  },
+  {
+    "module": "dsce_pixel_frontend",
+    "artifact": "replay/api-result.json",
+    "change": "missing",
+    "rejected": true,
+    "reason": "FileNotFoundError"
+  },
+  {
+    "module": "dsce_pixel_frontend",
+    "artifact": "replay/probe/sim.log",
+    "change": "missing",
+    "rejected": true,
+    "reason": "FileNotFoundError"
+  },
+  {
+    "module": "dsce_pixel_frontend",
+    "artifact": "replay/probe/coverage.dat",
+    "change": "missing",
+    "rejected": true,
+    "reason": "ValueError"
+  },
+  {
+    "module": "dsce_pixel_frontend",
+    "artifact": "replay/probes.json",
+    "change": "missing",
+    "rejected": true,
+    "reason": "FileNotFoundError"
+  },
+  {
+    "module": "dsce_pixel_frontend",
+    "artifact": "replay/scenarios.json",
+    "change": "missing",
+    "rejected": true,
+    "reason": "FileNotFoundError"
+  },
+  {
+    "module": "dsce_pixel_frontend",
+    "artifact": "summary.json",
+    "change": "altered",
+    "rejected": true,
+    "reason": "ValueError"
+  },
+  {
+    "module": "dsce_pixel_frontend",
+    "artifact": "replay/api-result.json",
+    "change": "altered",
+    "rejected": true,
+    "reason": "ValueError"
+  }
+]

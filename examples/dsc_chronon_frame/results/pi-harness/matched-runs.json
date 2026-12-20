@@ -1,0 +1,1180 @@
+{
+  "deepseek": {
+    "groups": [
+      {
+        "group": "frame-control",
+        "passed": true,
+        "cases": [
+          {
+            "id": "cbr97-base",
+            "suite": "cbr97",
+            "frame": 0,
+            "ready": {
+              "pps": {
+                "period": 3,
+                "start": 1,
+                "blocked": 1
+              },
+              "payload": {
+                "period": 4,
+                "start": 2,
+                "blocked": 2
+              },
+              "chunk": {
+                "period": 1,
+                "start": 0,
+                "blocked": 0
+              }
+            }
+          },
+          {
+            "id": "vbr97-backpressure",
+            "suite": "vbr97",
+            "frame": 1,
+            "ready": {
+              "pps": {
+                "period": 1,
+                "start": 0,
+                "blocked": 0
+              },
+              "payload": {
+                "period": 5,
+                "start": 0,
+                "blocked": 3
+              },
+              "chunk": {
+                "period": 3,
+                "start": 2,
+                "blocked": 1
+              }
+            }
+          },
+          {
+            "id": "h12c99-fine-slice",
+            "suite": "h12c99",
+            "frame": 2,
+            "ready": {
+              "pps": {
+                "period": 7,
+                "start": 4,
+                "blocked": 2
+              },
+              "payload": {
+                "period": 2,
+                "start": 1,
+                "blocked": 1
+              },
+              "chunk": {
+                "period": 6,
+                "start": 1,
+                "blocked": 2
+              }
+            }
+          }
+        ],
+        "plan": "deepseek/frame-control.json",
+        "plan_sha256": "7d64fadf0e57d5976a25a668e89aea9105aa9018e300be46203b5c6cd93cdc1e",
+        "initial_prompt_sha256": null,
+        "checks": 18,
+        "same_cycle": 7,
+        "next_cycle": 11,
+        "assertions": 9,
+        "coverage_goals": 9,
+        "check_counts_by_module": {
+          "dsce_band_input": 3,
+          "dsce_cfg_pps": 3,
+          "dsce_frame_output": 3,
+          "dsce_frame_top": 3,
+          "dsce_slice_ctrl": 3,
+          "dsce_top": 3
+        },
+        "first_submission_passed": false,
+        "revisions": 5,
+        "project_c_cases": 3,
+        "rtl_cases": 3,
+        "rtl_cycles": 124009,
+        "elapsed_seconds": 125.846,
+        "api_generation": {
+          "requests": 22,
+          "requests_with_usage": 22,
+          "response_elapsed_seconds": 52.77196233300492,
+          "input_tokens": 391196,
+          "output_tokens": 7053,
+          "total_tokens": 398249,
+          "without_usage": [],
+          "returned_models": [
+            "deepseek-flash"
+          ]
+        },
+        "checkpoint_counts": {
+          "CK-CFG-EXACT128": {
+            "triggered": 72357,
+            "matched": 256,
+            "passed": true
+          },
+          "CK-CFG-ACCEPT-WHEN-ALLOWED": {
+            "triggered": 3,
+            "matched": 3,
+            "passed": true
+          },
+          "CK-CFG-NO-FALSE-FAULT": {
+            "triggered": 2,
+            "matched": 2,
+            "passed": true
+          },
+          "CK-INP-ACCEPT-AFTER-CLEAR": {
+            "triggered": 1,
+            "matched": 1,
+            "passed": true
+          },
+          "CK-INP-PIXEL-ACCEPT": {
+            "triggered": 36864,
+            "matched": 36860,
+            "passed": true
+          },
+          "CK-INP-RELEASE-REARM": {
+            "triggered": 6,
+            "matched": 6,
+            "passed": true
+          },
+          "CK-OUT-WRITE-READY": {
+            "triggered": 27027,
+            "matched": 27027,
+            "passed": true
+          },
+          "CK-OUT-PAYLOAD-HOLD": {
+            "triggered": 16495,
+            "matched": 16495,
+            "passed": true
+          },
+          "CK-OUT-FRAME-DONE": {
+            "triggered": 57578,
+            "matched": 3,
+            "passed": true
+          },
+          "CK-CTRL-LOAD-TO-GROUPINIT": {
+            "triggered": 192,
+            "matched": 192,
+            "passed": true
+          },
+          "CK-CTRL-FAULT-PRIORITY": {
+            "triggered": 192,
+            "matched": 192,
+            "passed": true
+          },
+          "CK-CTRL-PHASE-LEGAL": {
+            "triggered": 16,
+            "matched": 16,
+            "passed": true
+          },
+          "CK-ENC-CFG-HANDSHAKE": {
+            "triggered": 8,
+            "matched": 8,
+            "passed": true
+          },
+          "CK-ENC-SLICE-DONE": {
+            "triggered": 12,
+            "matched": 12,
+            "passed": true
+          },
+          "CK-ENC-PAYLOAD-VALID": {
+            "triggered": 69600,
+            "matched": 20828,
+            "passed": true
+          },
+          "CK-TOP-PPS-HOLD": {
+            "triggered": 114,
+            "matched": 114,
+            "passed": true
+          },
+          "CK-TOP-CFG-READY": {
+            "triggered": 3,
+            "matched": 3,
+            "passed": true
+          },
+          "CK-TOP-FRAME-DONE-NO-FAULT": {
+            "triggered": 2,
+            "matched": 2,
+            "passed": true
+          }
+        }
+      },
+      {
+        "group": "pixel-path",
+        "passed": true,
+        "cases": [
+          {
+            "id": "cbr-slice-throttle",
+            "suite": "cbr97",
+            "frame": 0,
+            "ready": {
+              "pps": {
+                "period": 5,
+                "start": 1,
+                "blocked": 2
+              },
+              "payload": {
+                "period": 3,
+                "start": 0,
+                "blocked": 1
+              },
+              "chunk": {
+                "period": 7,
+                "start": 2,
+                "blocked": 3
+              }
+            }
+          },
+          {
+            "id": "vbr-free-flow",
+            "suite": "vbr97",
+            "frame": 1,
+            "ready": {
+              "pps": {
+                "period": 1,
+                "start": 0,
+                "blocked": 0
+              },
+              "payload": {
+                "period": 1,
+                "start": 0,
+                "blocked": 0
+              },
+              "chunk": {
+                "period": 1,
+                "start": 0,
+                "blocked": 0
+              }
+            }
+          },
+          {
+            "id": "h12-slice-burst",
+            "suite": "h12c99",
+            "frame": 2,
+            "ready": {
+              "pps": {
+                "period": 1,
+                "start": 0,
+                "blocked": 0
+              },
+              "payload": {
+                "period": 4,
+                "start": 2,
+                "blocked": 2
+              },
+              "chunk": {
+                "period": 6,
+                "start": 1,
+                "blocked": 2
+              }
+            }
+          }
+        ],
+        "plan": "deepseek/pixel-path.json",
+        "plan_sha256": "26089c49fbdec115d61923538015c2207680f93c3fa60972b93219d01ebf1e66",
+        "initial_prompt_sha256": null,
+        "checks": 15,
+        "same_cycle": 8,
+        "next_cycle": 7,
+        "assertions": 4,
+        "coverage_goals": 11,
+        "check_counts_by_module": {
+          "dsce_bp_search": 2,
+          "dsce_flatness": 2,
+          "dsce_line_buffer": 3,
+          "dsce_pixel_buffer": 3,
+          "dsce_pixel_frontend": 3,
+          "dsce_pred_quant_recon": 2
+        },
+        "first_submission_passed": false,
+        "revisions": 4,
+        "project_c_cases": 3,
+        "rtl_cases": 3,
+        "rtl_cycles": 119328,
+        "elapsed_seconds": 161.303,
+        "api_generation": {
+          "requests": 13,
+          "requests_with_usage": 13,
+          "response_elapsed_seconds": 34.64877853903454,
+          "input_tokens": 169999,
+          "output_tokens": 5280,
+          "total_tokens": 175279,
+          "without_usage": [],
+          "returned_models": [
+            "deepseek-flash"
+          ]
+        },
+        "checkpoint_counts": {
+          "CK-FRONT-BYPASS-EQ": {
+            "triggered": 63348,
+            "matched": 63348,
+            "passed": true
+          },
+          "CK-FRONT-SAMPLE-CHANGE": {
+            "triggered": 27622,
+            "matched": 27622,
+            "passed": true
+          },
+          "CK-FRONT-STABLE-SAMPLES": {
+            "triggered": 28339,
+            "matched": 28339,
+            "passed": true
+          },
+          "CK-BUF-ACCEPT-WHEN-READY": {
+            "triggered": 27648,
+            "matched": 27376,
+            "passed": true
+          },
+          "CK-BUF-LINE-FULL-MATCHES-WINDOW": {
+            "triggered": 74848,
+            "matched": 74848,
+            "passed": true
+          },
+          "CK-BUF-RELEASE-ADVANCES-INDEX": {
+            "triggered": 288,
+            "matched": 288,
+            "passed": true
+          },
+          "CK-LINE-COMMIT-FILLS-CURRENT": {
+            "triggered": 9216,
+            "matched": 9216,
+            "passed": true
+          },
+          "CK-LINE-PREV-WINDOW-ACTIVE": {
+            "triggered": 9216,
+            "matched": 9216,
+            "passed": true
+          },
+          "CK-LINE-BP-WINDOW-COVER": {
+            "triggered": 192,
+            "matched": 192,
+            "passed": true
+          },
+          "CK-BP-CLEAR-DROPS-VALID": {
+            "triggered": 16,
+            "matched": 16,
+            "passed": true
+          },
+          "CK-BP-RESULT-ACTIVE": {
+            "triggered": 26112,
+            "matched": 25840,
+            "passed": true
+          },
+          "CK-PQR-DISABLE-PASSTHROUGH": {
+            "triggered": 91680,
+            "matched": 91680,
+            "passed": true
+          },
+          "CK-PQR-ENABLE-CHANGES-RESULT": {
+            "triggered": 27648,
+            "matched": 27648,
+            "passed": true
+          },
+          "CK-FLAT-DISABLE-PASSTHROUGH": {
+            "triggered": 110112,
+            "matched": 110112,
+            "passed": true
+          },
+          "CK-FLAT-ENABLE-UPDATES-RESULT": {
+            "triggered": 9216,
+            "matched": 560,
+            "passed": true
+          }
+        }
+      },
+      {
+        "group": "encode-output",
+        "passed": true,
+        "cases": [
+          {
+            "id": "cbr-full-speed",
+            "suite": "cbr97",
+            "frame": 0,
+            "ready": {
+              "pps": {
+                "period": 1,
+                "start": 0,
+                "blocked": 0
+              },
+              "payload": {
+                "period": 1,
+                "start": 0,
+                "blocked": 0
+              },
+              "chunk": {
+                "period": 1,
+                "start": 0,
+                "blocked": 0
+              }
+            }
+          },
+          {
+            "id": "vbr-backpressure",
+            "suite": "vbr97",
+            "frame": 1,
+            "ready": {
+              "pps": {
+                "period": 3,
+                "start": 1,
+                "blocked": 1
+              },
+              "payload": {
+                "period": 3,
+                "start": 1,
+                "blocked": 1
+              },
+              "chunk": {
+                "period": 5,
+                "start": 2,
+                "blocked": 2
+              }
+            }
+          },
+          {
+            "id": "h12-fine-slices",
+            "suite": "h12c99",
+            "frame": 2,
+            "ready": {
+              "pps": {
+                "period": 5,
+                "start": 0,
+                "blocked": 2
+              },
+              "payload": {
+                "period": 7,
+                "start": 4,
+                "blocked": 2
+              },
+              "chunk": {
+                "period": 2,
+                "start": 1,
+                "blocked": 1
+              }
+            }
+          }
+        ],
+        "plan": "deepseek/encode-output.json",
+        "plan_sha256": "e6ce4c462cf78de677d967a41f2f478588380a276cf908d4fc5d6ac9d260c817",
+        "initial_prompt_sha256": null,
+        "checks": 21,
+        "same_cycle": 9,
+        "next_cycle": 12,
+        "assertions": 10,
+        "coverage_goals": 11,
+        "check_counts_by_module": {
+          "dsce_entropy": 3,
+          "dsce_ich": 3,
+          "dsce_mode_select": 3,
+          "dsce_output_buffer": 4,
+          "dsce_rate_control": 3,
+          "dsce_substream_mux": 5
+        },
+        "first_submission_passed": false,
+        "revisions": 3,
+        "project_c_cases": 3,
+        "rtl_cases": 3,
+        "rtl_cycles": 118623,
+        "elapsed_seconds": 124.633,
+        "api_generation": {
+          "requests": 15,
+          "requests_with_usage": 15,
+          "response_elapsed_seconds": 41.95523149793735,
+          "input_tokens": 251513,
+          "output_tokens": 6978,
+          "total_tokens": 258491,
+          "without_usage": [],
+          "returned_models": [
+            "deepseek-flash"
+          ]
+        },
+        "checkpoint_counts": {
+          "CK-ICH-PASS-THROUGH": {
+            "triggered": 90975,
+            "matched": 90975,
+            "passed": true
+          },
+          "CK-ICH-QUERY-MODE-HOLD": {
+            "triggered": 27648,
+            "matched": 9216,
+            "passed": true
+          },
+          "CK-ICH-RESULT-ACTIVE": {
+            "triggered": 18432,
+            "matched": 18432,
+            "passed": true
+          },
+          "CK-ENTROPY-DISABLED-PASS": {
+            "triggered": 109407,
+            "matched": 109407,
+            "passed": true
+          },
+          "CK-ENTROPY-CODEWORD-ACTIVE": {
+            "triggered": 9216,
+            "matched": 9216,
+            "passed": true
+          },
+          "CK-ENTROPY-ENABLED-RESULT": {
+            "triggered": 3072,
+            "matched": 3072,
+            "passed": true
+          },
+          "CK-MODE-BYPASS": {
+            "triggered": 118623,
+            "matched": 118623,
+            "passed": true
+          },
+          "CK-MODE-DECIDE-ACTIVITY": {
+            "triggered": 9216,
+            "matched": 8556,
+            "passed": true
+          },
+          "CK-MODE-DECIDE-TOGGLE": {
+            "triggered": 6144,
+            "matched": 5752,
+            "passed": true
+          },
+          "CK-RATE-DISABLED-PASS": {
+            "triggered": 107747,
+            "matched": 107747,
+            "passed": true
+          },
+          "CK-RATE-OP-ACTIVE": {
+            "triggered": 7804,
+            "matched": 7804,
+            "passed": true
+          },
+          "CK-RATE-VBR-DRAIN-OP": {
+            "triggered": 4732,
+            "matched": 4728,
+            "passed": true
+          },
+          "CK-MUX-PUSH-ACCEPT": {
+            "triggered": 6144,
+            "matched": 6144,
+            "passed": true
+          },
+          "CK-MUX-OUT-HANDSHAKE": {
+            "triggered": 2949,
+            "matched": 2949,
+            "passed": true
+          },
+          "CK-MUX-DRAINED-AFTER-FLUSH": {
+            "triggered": 5603,
+            "matched": 1248,
+            "passed": true
+          },
+          "CK-MUX-PUSH-ADVANCE": {
+            "triggered": 6144,
+            "matched": 6144,
+            "passed": true
+          },
+          "CK-MUX-CLEAR-ZERO-COUNT": {
+            "triggered": 16,
+            "matched": 16,
+            "passed": true
+          },
+          "CK-OUT-BUFFER-DRAIN-HOLD": {
+            "triggered": 18428,
+            "matched": 18428,
+            "passed": true
+          },
+          "CK-OUT-BUFFER-WRITTEN-GROW": {
+            "triggered": 2924,
+            "matched": 2924,
+            "passed": true
+          },
+          "CK-OUT-BUFFER-SEAL-DRAINED": {
+            "triggered": 12,
+            "matched": 12,
+            "passed": true
+          },
+          "CK-OUT-BUFFER-HIGHWATER": {
+            "triggered": 4405,
+            "matched": 4405,
+            "passed": true
+          }
+        }
+      }
+    ],
+    "batch_elapsed_seconds": 161.304
+  },
+  "kimi": {
+    "groups": [
+      {
+        "group": "frame-control",
+        "passed": true,
+        "cases": [
+          {
+            "id": "cbr-stress",
+            "suite": "cbr97",
+            "frame": 0,
+            "ready": {
+              "pps": {
+                "period": 7,
+                "start": 1,
+                "blocked": 3
+              },
+              "payload": {
+                "period": 11,
+                "start": 3,
+                "blocked": 5
+              },
+              "chunk": {
+                "period": 5,
+                "start": 0,
+                "blocked": 2
+              }
+            }
+          },
+          {
+            "id": "vbr-stress",
+            "suite": "vbr97",
+            "frame": 1,
+            "ready": {
+              "pps": {
+                "period": 9,
+                "start": 4,
+                "blocked": 4
+              },
+              "payload": {
+                "period": 13,
+                "start": 2,
+                "blocked": 6
+              },
+              "chunk": {
+                "period": 8,
+                "start": 5,
+                "blocked": 3
+              }
+            }
+          }
+        ],
+        "plan": "kimi/frame-control.json",
+        "plan_sha256": "db3ba1fe9bd235cf8ee14e116903e22687f0a9ae476c08845c05a7a8092030c1",
+        "initial_prompt_sha256": "52737fced467a5d6c353a42cff192de7bd20de6f8e6da4fcf39fb77def91085d",
+        "checks": 12,
+        "same_cycle": 4,
+        "next_cycle": 8,
+        "assertions": 10,
+        "coverage_goals": 2,
+        "check_counts_by_module": {
+          "dsce_band_input": 2,
+          "dsce_cfg_pps": 2,
+          "dsce_frame_output": 2,
+          "dsce_frame_top": 2,
+          "dsce_slice_ctrl": 2,
+          "dsce_top": 2
+        },
+        "first_submission_passed": true,
+        "revisions": 0,
+        "project_c_cases": 2,
+        "rtl_cases": 2,
+        "rtl_cycles": 84649,
+        "elapsed_seconds": 220.338,
+        "api_generation": {
+          "requests": 3,
+          "requests_with_usage": 3,
+          "response_elapsed_seconds": 204.22831887495704,
+          "input_tokens": 24008,
+          "output_tokens": 7061,
+          "total_tokens": 31069,
+          "without_usage": [],
+          "returned_models": [
+            "k3.1-pro"
+          ]
+        },
+        "checkpoint_counts": {
+          "CK-TOP-OUT-HOLD": {
+            "triggered": 7936,
+            "matched": 7936,
+            "passed": true
+          },
+          "CK-TOP-CHUNK-HOLD": {
+            "triggered": 137,
+            "matched": 137,
+            "passed": true
+          },
+          "CK-CFG-ACCEPT": {
+            "triggered": 2,
+            "matched": 2,
+            "passed": true
+          },
+          "CK-CFG-PPS-HOLD": {
+            "triggered": 196,
+            "matched": 196,
+            "passed": true
+          },
+          "CK-INPUT-FULL-BLOCK": {
+            "triggered": 10099,
+            "matched": 10099,
+            "passed": true
+          },
+          "CK-INPUT-READ-DATA": {
+            "triggered": 47280,
+            "matched": 47280,
+            "passed": true
+          },
+          "CK-OUTPUT-OUT-HOLD": {
+            "triggered": 7936,
+            "matched": 7936,
+            "passed": true
+          },
+          "CK-OUTPUT-CHUNK-HOLD": {
+            "triggered": 137,
+            "matched": 137,
+            "passed": true
+          },
+          "CK-CORE-PAYLOAD-ACT": {
+            "triggered": 18236,
+            "matched": 15951,
+            "passed": true
+          },
+          "CK-CORE-SLICE-BYTES": {
+            "triggered": 8,
+            "matched": 8,
+            "passed": true
+          },
+          "CK-CTRL-LOAD-WAIT": {
+            "triggered": 768,
+            "matched": 768,
+            "passed": true
+          },
+          "CK-CTRL-LOAD-ADVANCE": {
+            "triggered": 192,
+            "matched": 192,
+            "passed": true
+          }
+        }
+      },
+      {
+        "group": "pixel-path",
+        "passed": true,
+        "cases": [
+          {
+            "id": "cbr-rgb-stall",
+            "suite": "cbr97",
+            "frame": 0,
+            "ready": {
+              "pps": {
+                "period": 5,
+                "start": 3,
+                "blocked": 2
+              },
+              "payload": {
+                "period": 7,
+                "start": 5,
+                "blocked": 2
+              },
+              "chunk": {
+                "period": 11,
+                "start": 8,
+                "blocked": 3
+              }
+            }
+          },
+          {
+            "id": "vbr-rgb-stall",
+            "suite": "vbr97",
+            "frame": 1,
+            "ready": {
+              "pps": {
+                "period": 7,
+                "start": 2,
+                "blocked": 3
+              },
+              "payload": {
+                "period": 13,
+                "start": 9,
+                "blocked": 4
+              },
+              "chunk": {
+                "period": 17,
+                "start": 12,
+                "blocked": 4
+              }
+            }
+          },
+          {
+            "id": "native420-stall",
+            "suite": "native420",
+            "frame": 0,
+            "ready": {
+              "pps": {
+                "period": 3,
+                "start": 1,
+                "blocked": 1
+              },
+              "payload": {
+                "period": 9,
+                "start": 4,
+                "blocked": 3
+              },
+              "chunk": {
+                "period": 8,
+                "start": 6,
+                "blocked": 2
+              }
+            }
+          }
+        ],
+        "plan": "kimi/pixel-path.json",
+        "plan_sha256": "b94fef8cf6e7342c88812b8a1743aa9d4f781dc6dd5d5ecfb50ef4eb34c893af",
+        "initial_prompt_sha256": "6a2bea42adf9c1669309a2e06fda5751451e06ce8c02f4a72818a1f7aaeea3bf",
+        "checks": 12,
+        "same_cycle": 7,
+        "next_cycle": 5,
+        "assertions": 6,
+        "coverage_goals": 6,
+        "check_counts_by_module": {
+          "dsce_bp_search": 2,
+          "dsce_flatness": 2,
+          "dsce_line_buffer": 2,
+          "dsce_pixel_buffer": 2,
+          "dsce_pixel_frontend": 2,
+          "dsce_pred_quant_recon": 2
+        },
+        "first_submission_passed": true,
+        "revisions": 0,
+        "project_c_cases": 3,
+        "rtl_cases": 3,
+        "rtl_cycles": 105438,
+        "elapsed_seconds": 183.145,
+        "api_generation": {
+          "requests": 3,
+          "requests_with_usage": 3,
+          "response_elapsed_seconds": 157.9999405000126,
+          "input_tokens": 23218,
+          "output_tokens": 7571,
+          "total_tokens": 30789,
+          "without_usage": [],
+          "returned_models": [
+            "k3.1-pro"
+          ]
+        },
+        "checkpoint_counts": {
+          "CK-FE-STABLE": {
+            "triggered": 82399,
+            "matched": 82399,
+            "passed": true
+          },
+          "CK-FE-ACTIVE": {
+            "triggered": 23024,
+            "matched": 23024,
+            "passed": true
+          },
+          "CK-PB-CLEAR": {
+            "triggered": 12,
+            "matched": 12,
+            "passed": true
+          },
+          "CK-PB-RELEASE": {
+            "triggered": 288,
+            "matched": 288,
+            "passed": true
+          },
+          "CK-LB-COMMIT": {
+            "triggered": 7680,
+            "matched": 7672,
+            "passed": true
+          },
+          "CK-LB-ADVANCE": {
+            "triggered": 288,
+            "matched": 288,
+            "passed": true
+          },
+          "CK-BP-CLEAR": {
+            "triggered": 12,
+            "matched": 12,
+            "passed": true
+          },
+          "CK-BP-ACTIVE": {
+            "triggered": 21252,
+            "matched": 21252,
+            "passed": true
+          },
+          "CK-PQR-BYPASS": {
+            "triggered": 82398,
+            "matched": 82398,
+            "passed": true
+          },
+          "CK-PQR-ACTIVE": {
+            "triggered": 23040,
+            "matched": 23040,
+            "passed": true
+          },
+          "CK-FLAT-BYPASS": {
+            "triggered": 97758,
+            "matched": 97758,
+            "passed": true
+          },
+          "CK-FLAT-ACTIVE": {
+            "triggered": 7680,
+            "matched": 7680,
+            "passed": true
+          }
+        }
+      },
+      {
+        "group": "encode-output",
+        "passed": true,
+        "cases": [
+          {
+            "id": "cbr-staggered-stall",
+            "suite": "cbr97",
+            "frame": 0,
+            "ready": {
+              "pps": {
+                "period": 7,
+                "start": 1,
+                "blocked": 2
+              },
+              "payload": {
+                "period": 11,
+                "start": 2,
+                "blocked": 4
+              },
+              "chunk": {
+                "period": 13,
+                "start": 3,
+                "blocked": 4
+              }
+            }
+          },
+          {
+            "id": "vbr-long-stall",
+            "suite": "vbr97",
+            "frame": 1,
+            "ready": {
+              "pps": {
+                "period": 9,
+                "start": 4,
+                "blocked": 2
+              },
+              "payload": {
+                "period": 17,
+                "start": 4,
+                "blocked": 6
+              },
+              "chunk": {
+                "period": 19,
+                "start": 5,
+                "blocked": 5
+              }
+            }
+          },
+          {
+            "id": "h12-dense-stall",
+            "suite": "h12c99",
+            "frame": 2,
+            "ready": {
+              "pps": {
+                "period": 5,
+                "start": 2,
+                "blocked": 1
+              },
+              "payload": {
+                "period": 23,
+                "start": 7,
+                "blocked": 8
+              },
+              "chunk": {
+                "period": 15,
+                "start": 6,
+                "blocked": 5
+              }
+            }
+          }
+        ],
+        "plan": "kimi/encode-output.json",
+        "plan_sha256": "fb504846552c70a6b1a7c950569aabccc4884991901ec8bc7c13460a38c86995",
+        "initial_prompt_sha256": "5a5ee3fdaff52fa366f74c8753cdbac7919704d857e3db969373cca48099cff3",
+        "checks": 12,
+        "same_cycle": 12,
+        "next_cycle": 0,
+        "assertions": 8,
+        "coverage_goals": 4,
+        "check_counts_by_module": {
+          "dsce_entropy": 2,
+          "dsce_ich": 2,
+          "dsce_mode_select": 2,
+          "dsce_output_buffer": 2,
+          "dsce_rate_control": 2,
+          "dsce_substream_mux": 2
+        },
+        "first_submission_passed": false,
+        "revisions": 2,
+        "project_c_cases": 3,
+        "rtl_cases": 3,
+        "rtl_cycles": 120234,
+        "elapsed_seconds": 640.413,
+        "api_generation": {
+          "requests": 7,
+          "requests_with_usage": 7,
+          "response_elapsed_seconds": 559.2619335860945,
+          "input_tokens": 122380,
+          "output_tokens": 16954,
+          "total_tokens": 139334,
+          "without_usage": [],
+          "returned_models": [
+            "k3.1-pro"
+          ]
+        },
+        "checkpoint_counts": {
+          "CK-ICH-BYPASS": {
+            "triggered": 92586,
+            "matched": 92586,
+            "passed": true
+          },
+          "CK-ICH-LOOKUP": {
+            "triggered": 27648,
+            "matched": 27648,
+            "passed": true
+          },
+          "CK-ENT-BYPASS": {
+            "triggered": 111018,
+            "matched": 111018,
+            "passed": true
+          },
+          "CK-ENT-CODE": {
+            "triggered": 9216,
+            "matched": 9216,
+            "passed": true
+          },
+          "CK-MODE-BYPASS": {
+            "triggered": 120234,
+            "matched": 120234,
+            "passed": true
+          },
+          "CK-MODE-DECIDE": {
+            "triggered": 9216,
+            "matched": 8556,
+            "passed": true
+          },
+          "CK-RC-BYPASS": {
+            "triggered": 109358,
+            "matched": 109358,
+            "passed": true
+          },
+          "CK-RC-UPDATE": {
+            "triggered": 10876,
+            "matched": 10876,
+            "passed": true
+          },
+          "CK-MUX-NO-FAULT": {
+            "triggered": 120218,
+            "matched": 120218,
+            "passed": true
+          },
+          "CK-MUX-PACKED-BYTES": {
+            "triggered": 4405,
+            "matched": 4405,
+            "passed": true
+          },
+          "CK-OUT-PAYLOAD-COUNT": {
+            "triggered": 27740,
+            "matched": 27740,
+            "passed": true
+          },
+          "CK-OUT-CHUNK-BOUND": {
+            "triggered": 288,
+            "matched": 288,
+            "passed": true
+          }
+        }
+      }
+    ],
+    "batch_elapsed_seconds": 640.414
+  },
+  "calibration_cases": [
+    {
+      "suite": "cbr97",
+      "frame": 1
+    },
+    {
+      "suite": "vbr97",
+      "frame": 0
+    },
+    {
+      "suite": "native422",
+      "frame": 0
+    }
+  ],
+  "validation_cases": [
+    {
+      "suite": "cbr97",
+      "frame": 0
+    },
+    {
+      "suite": "vbr97",
+      "frame": 1
+    },
+    {
+      "suite": "native420",
+      "frame": 0
+    },
+    {
+      "suite": "h12c99",
+      "frame": 2
+    }
+  ],
+  "feedback_revisions_per_group": 6,
+  "exact_predicate_overlap": [
+    {
+      "group": "frame-control",
+      "same_initial_human": true,
+      "same_nonprovider_workflow": true,
+      "same_brief_and_catalog": true,
+      "initial_prompt_sha256": "52737fced467a5d6c353a42cff192de7bd20de6f8e6da4fcf39fb77def91085d",
+      "same_predicate_ids": [],
+      "same_ready_and_frames": 0
+    },
+    {
+      "group": "pixel-path",
+      "same_initial_human": true,
+      "same_nonprovider_workflow": true,
+      "same_brief_and_catalog": true,
+      "initial_prompt_sha256": "6a2bea42adf9c1669309a2e06fda5751451e06ce8c02f4a72818a1f7aaeea3bf",
+      "same_predicate_ids": [
+        [
+          "CK-FLAT-DISABLE-PASSTHROUGH",
+          "CK-FLAT-BYPASS"
+        ],
+        [
+          "CK-FRONT-BYPASS-EQ",
+          "CK-FE-STABLE"
+        ],
+        [
+          "CK-PQR-DISABLE-PASSTHROUGH",
+          "CK-PQR-BYPASS"
+        ]
+      ],
+      "same_ready_and_frames": 0
+    },
+    {
+      "group": "encode-output",
+      "same_initial_human": true,
+      "same_nonprovider_workflow": true,
+      "same_brief_and_catalog": true,
+      "initial_prompt_sha256": "5a5ee3fdaff52fa366f74c8753cdbac7919704d857e3db969373cca48099cff3",
+      "same_predicate_ids": [
+        [
+          "CK-ENTROPY-DISABLED-PASS",
+          "CK-ENT-BYPASS"
+        ],
+        [
+          "CK-ICH-PASS-THROUGH",
+          "CK-ICH-BYPASS"
+        ],
+        [
+          "CK-MODE-BYPASS",
+          "CK-MODE-BYPASS"
+        ],
+        [
+          "CK-RATE-DISABLED-PASS",
+          "CK-RC-BYPASS"
+        ]
+      ],
+      "same_ready_and_frames": 0
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "feedthrough": 25984,
+  "computed": 5888,
+  "computed_by_field": {
+    "result.m.curr": 4096,
+    "result.s.quantizedResidualMid": 384,
+    "result.s.quantizedResidual": 384,
+    "result.s.midpointRecon": 768,
+    "result.s.maxMidError": 128,
+    "result.s.maxError": 128
+  },
+  "violations": 5888
+}

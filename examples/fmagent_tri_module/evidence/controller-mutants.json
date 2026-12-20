@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "mutants": {
+    "load_wait": {
+      "killed": true,
+      "build_succeeded": true,
+      "target_ck": "LINE-WAIT",
+      "targeted_violations": 27,
+      "rtl_sha256": "868aabb9063642543fd3cf92010ce2224953caa9b3fb0cc558ae474bc6d07d94",
+      "binary_sha256": "7700ea0849d70bce91a0c9ddb6d02bda4221f908173a6f433cc0d386dcaabe58",
+      "report": "<WORKSPACE>/runs/controller_complete_20261208_02/profile/wait_mutation/load_wait/ck-result.json",
+      "report_sha256": "ef7efbc48ca87ea2192c7b7d3fd467c6051e2d21f1f69c42c0b27366186e9e24"
+    }
+  }
+}

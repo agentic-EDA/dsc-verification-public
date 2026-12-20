@@ -1,0 +1,2474 @@
+{
+  "results": {
+    "m4": {
+      "CK": 328,
+      "modules": 18,
+      "FG": 76,
+      "FC": 155,
+      "deduplicated_approved_test_conditions": 87,
+      "panel_status": {
+        "NEED_STIMULUS": 69,
+        "NEED_ORACLE": 48,
+        "NEED_OBSERVER": 62,
+        "HARNESS_ONLY": 21,
+        "INVALID_PLAN": 24,
+        "VERIFIED_BOUND_SCOPE": 69,
+        "OUTSIDE_NORMAL": 22,
+        "OBSERVED_POINTS_PASS": 10,
+        "PARTIAL": 2,
+        "FAIL": 1
+      },
+      "direct_status": {
+        "needs_evidence": 29,
+        "checks_passed": 60,
+        "not_selected": 239
+      },
+      "invalid_design_citations": 24,
+      "effective_outcomes": {
+        "NEED_STIMULUS": 51,
+        "PASSED_REVISED": 75,
+        "PASSED_ORIGINAL": 53,
+        "NEED_ORACLE": 33,
+        "NEED_OBSERVER": 43,
+        "INVALID_PLAN": 24,
+        "HARNESS_ONLY": 16,
+        "OUTSIDE_NORMAL": 22,
+        "OBSERVED_POINTS_PASS": 10,
+        "FAIL": 1
+      },
+      "approved_conditions": [
+        [
+          "bp",
+          "line_start",
+          "edge"
+        ],
+        [
+          "bp",
+          "line_start",
+          "no_edge"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "flat"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "ich"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "midpoint"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "parallel_code"
+        ],
+        [
+          "entropy",
+          "c_rate_size",
+          "flat"
+        ],
+        [
+          "entropy",
+          "disabled",
+          "identity"
+        ],
+        [
+          "entropy",
+          "disallow",
+          "sixteen"
+        ],
+        [
+          "entropy",
+          "flat_presence",
+          "maximum"
+        ],
+        [
+          "entropy",
+          "flat_presence",
+          "minimum"
+        ],
+        [
+          "entropy",
+          "new_predicted_size",
+          "ordinary"
+        ],
+        [
+          "entropy",
+          "no_flat_rule",
+          "above-window"
+        ],
+        [
+          "entropy",
+          "no_flat_rule",
+          "below-window"
+        ],
+        [
+          "entropy",
+          "no_flat_rule",
+          "not-boundary"
+        ],
+        [
+          "entropy",
+          "per_lane_RC_project",
+          "rgb/0"
+        ],
+        [
+          "entropy",
+          "sum_units",
+          "native422"
+        ],
+        [
+          "entropy",
+          "sum_units",
+          "rgb"
+        ],
+        [
+          "frame",
+          "frame_pps_before_pixels",
+          "backpressure"
+        ],
+        [
+          "frame",
+          "frame_pps_before_pixels",
+          "ready"
+        ],
+        [
+          "frame",
+          "keep_payload",
+          "ordered"
+        ],
+        [
+          "frame",
+          "keep_payload",
+          "partial"
+        ],
+        [
+          "frame",
+          "last_band",
+          "normal"
+        ],
+        [
+          "frontend",
+          "project_conversion",
+          "10/0"
+        ],
+        [
+          "frontend",
+          "project_conversion",
+          "10/1"
+        ],
+        [
+          "frontend",
+          "project_conversion",
+          "12/0"
+        ],
+        [
+          "frontend",
+          "project_conversion",
+          "12/1"
+        ],
+        [
+          "frontend",
+          "project_conversion",
+          "14/0"
+        ],
+        [
+          "frontend",
+          "project_conversion",
+          "14/1"
+        ],
+        [
+          "frontend",
+          "project_conversion",
+          "8/0"
+        ],
+        [
+          "frontend",
+          "project_conversion",
+          "8/1"
+        ],
+        [
+          "ich",
+          "entry_choice",
+          "even"
+        ],
+        [
+          "ich",
+          "entry_choice",
+          "odd"
+        ],
+        [
+          "ich",
+          "fourth_component_tolerance",
+          "inside"
+        ],
+        [
+          "ich",
+          "fourth_component_tolerance",
+          "outside"
+        ],
+        [
+          "line",
+          "basic_write",
+          "left_three"
+        ],
+        [
+          "line",
+          "current_outside",
+          "right"
+        ],
+        [
+          "mode",
+          "decision_off",
+          "0"
+        ],
+        [
+          "mode",
+          "decision_off",
+          "1"
+        ],
+        [
+          "mode",
+          "ich_pick",
+          "3/ich"
+        ],
+        [
+          "mode",
+          "ich_pick",
+          "4/ich"
+        ],
+        [
+          "mode",
+          "preference",
+          "0"
+        ],
+        [
+          "mode",
+          "preference",
+          "1"
+        ],
+        [
+          "mux",
+          "activity",
+          "eligible"
+        ],
+        [
+          "mux",
+          "bank_accounting",
+          "3"
+        ],
+        [
+          "mux",
+          "bank_accounting",
+          "4"
+        ],
+        [
+          "mux",
+          "blocked_holds",
+          "3"
+        ],
+        [
+          "mux",
+          "blocked_holds",
+          "4"
+        ],
+        [
+          "mux",
+          "capture",
+          "3"
+        ],
+        [
+          "mux",
+          "capture",
+          "4"
+        ],
+        [
+          "mux",
+          "flush_inhibit",
+          "48"
+        ],
+        [
+          "mux",
+          "flush_inhibit",
+          "64"
+        ],
+        [
+          "mux",
+          "need",
+          "above"
+        ],
+        [
+          "mux",
+          "need",
+          "below"
+        ],
+        [
+          "mux",
+          "need",
+          "equal"
+        ],
+        [
+          "mux",
+          "normal_reset_clear",
+          "clear"
+        ],
+        [
+          "mux",
+          "normal_reset_clear",
+          "reset"
+        ],
+        [
+          "mux",
+          "quiet",
+          "48"
+        ],
+        [
+          "mux",
+          "quiet",
+          "64"
+        ],
+        [
+          "mux",
+          "software_word",
+          "48"
+        ],
+        [
+          "mux",
+          "software_word",
+          "64"
+        ],
+        [
+          "output",
+          "capacity",
+          "below"
+        ],
+        [
+          "output",
+          "capacity",
+          "equal"
+        ],
+        [
+          "output",
+          "chunk_mode",
+          "cbr"
+        ],
+        [
+          "output",
+          "chunk_mode",
+          "vbr"
+        ],
+        [
+          "output",
+          "drain",
+          "complete"
+        ],
+        [
+          "output",
+          "meta_gate",
+          "past_limit"
+        ],
+        [
+          "output",
+          "occupancy",
+          "01"
+        ],
+        [
+          "output",
+          "occupancy",
+          "10"
+        ],
+        [
+          "output",
+          "payload_order",
+          "data"
+        ],
+        [
+          "output",
+          "pre_seal",
+          "available"
+        ],
+        [
+          "output",
+          "pre_seal",
+          "empty"
+        ],
+        [
+          "output",
+          "same_cycle_ready",
+          "accepted"
+        ],
+        [
+          "output",
+          "same_cycle_ready",
+          "blocked"
+        ],
+        [
+          "output",
+          "scoreboard",
+          "cbr"
+        ],
+        [
+          "output",
+          "scoreboard",
+          "vbr"
+        ],
+        [
+          "rate",
+          "chunk_reset",
+          "cbr"
+        ],
+        [
+          "rate",
+          "chunk_reset",
+          "vbr"
+        ],
+        [
+          "rate",
+          "emit_scale",
+          "operation_zero"
+        ],
+        [
+          "rate",
+          "full_work_reference",
+          "0"
+        ],
+        [
+          "rate",
+          "full_work_reference",
+          "1"
+        ],
+        [
+          "rate",
+          "full_work_reference",
+          "2"
+        ],
+        [
+          "rate",
+          "offset_history",
+          "first_row"
+        ],
+        [
+          "rate",
+          "offset_history",
+          "later_row"
+        ],
+        [
+          "rate",
+          "range_literal",
+          "different_fields"
+        ],
+        [
+          "rate",
+          "reference",
+          "1"
+        ],
+        [
+          "rate",
+          "vbr_pixel_projection",
+          "before_xmit"
+        ]
+      ],
+      "semantic_refinements_after_first_executable_draft": 7,
+      "has_plan": 164,
+      "heldout_hit": 128,
+      "pass": 128,
+      "original_pass": 53,
+      "revision_pass": 75,
+      "L1_candidate": 42,
+      "L2_candidate": 184
+    },
+    "kimi": {
+      "CK": 193,
+      "modules": 18,
+      "FG": 65,
+      "FC": 109,
+      "deduplicated_approved_test_conditions": 132,
+      "panel_status": {
+        "NEED_ORACLE": 43,
+        "NEED_OBSERVER": 43,
+        "OUTSIDE_NORMAL": 10,
+        "NEED_STIMULUS": 25,
+        "VERIFIED_BOUND_SCOPE": 63,
+        "OBSERVED_POINTS_PASS": 5,
+        "FAIL": 1,
+        "PARTIAL": 1,
+        "NOT_TRIGGERED": 1,
+        "INVALID_PLAN": 1
+      },
+      "direct_status": {
+        "checks_passed": 37,
+        "needs_evidence": 17,
+        "not_selected": 139
+      },
+      "invalid_design_citations": 1,
+      "effective_outcomes": {
+        "PASSED_ORIGINAL": 62,
+        "NEED_ORACLE": 19,
+        "PASSED_REVISED": 35,
+        "NEED_STIMULUS": 21,
+        "NEED_OBSERVER": 38,
+        "OBSERVED_POINTS_PASS": 5,
+        "OUTSIDE_NORMAL": 9,
+        "FAIL": 1,
+        "HELDOUT_PARTIAL_OR_DIFFERENCE": 1,
+        "NOT_TRIGGERED": 1,
+        "INVALID_PLAN": 1
+      },
+      "approved_conditions": [
+        [
+          "bp",
+          "line_start",
+          "edge"
+        ],
+        [
+          "bp",
+          "line_start",
+          "no_edge"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "flat"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "ich"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "midpoint"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "parallel_code"
+        ],
+        [
+          "entropy",
+          "disabled",
+          "identity"
+        ],
+        [
+          "entropy",
+          "disallow",
+          "forced"
+        ],
+        [
+          "entropy",
+          "disallow",
+          "outside"
+        ],
+        [
+          "entropy",
+          "disallow",
+          "sixteen"
+        ],
+        [
+          "entropy",
+          "eligible_preference",
+          "0"
+        ],
+        [
+          "entropy",
+          "eligible_preference",
+          "1"
+        ],
+        [
+          "entropy",
+          "flat_presence",
+          "maximum"
+        ],
+        [
+          "entropy",
+          "flat_presence",
+          "minimum"
+        ],
+        [
+          "entropy",
+          "no_flat_rule",
+          "above-window"
+        ],
+        [
+          "entropy",
+          "no_flat_rule",
+          "below-window"
+        ],
+        [
+          "entropy",
+          "no_flat_rule",
+          "not-boundary"
+        ],
+        [
+          "entropy",
+          "ssp_one_only",
+          "native422/0"
+        ],
+        [
+          "entropy",
+          "ssp_one_only",
+          "native422/3"
+        ],
+        [
+          "entropy",
+          "ssp_one_only",
+          "rgb/0"
+        ],
+        [
+          "entropy",
+          "ssp_one_only",
+          "rgb/1"
+        ],
+        [
+          "flatness",
+          "ineligible",
+          "above"
+        ],
+        [
+          "flatness",
+          "ineligible",
+          "below"
+        ],
+        [
+          "flatness",
+          "outer_gates",
+          "limit"
+        ],
+        [
+          "flatness",
+          "outer_gates",
+          "not-flat"
+        ],
+        [
+          "flatness",
+          "qp_window",
+          "below"
+        ],
+        [
+          "flatness",
+          "qp_window",
+          "inside"
+        ],
+        [
+          "flatness",
+          "qp_window",
+          "max"
+        ],
+        [
+          "flatness",
+          "qp_window",
+          "min"
+        ],
+        [
+          "flatness",
+          "reduce",
+          "qp-zero"
+        ],
+        [
+          "flatness",
+          "reduce",
+          "reduce-qp"
+        ],
+        [
+          "flatness",
+          "reduce",
+          "reduce-type"
+        ],
+        [
+          "flatness",
+          "settled",
+          "0"
+        ],
+        [
+          "flatness",
+          "settled",
+          "1"
+        ],
+        [
+          "flatness",
+          "summary",
+          "copy"
+        ],
+        [
+          "flatness",
+          "very",
+          "enable"
+        ],
+        [
+          "frame",
+          "frame_pps_before_pixels",
+          "backpressure"
+        ],
+        [
+          "frame",
+          "frame_pps_before_pixels",
+          "ready"
+        ],
+        [
+          "frame",
+          "keep_payload",
+          "ordered"
+        ],
+        [
+          "frame",
+          "keep_payload",
+          "partial"
+        ],
+        [
+          "frame",
+          "last_band",
+          "normal"
+        ],
+        [
+          "frontend",
+          "lane4",
+          "0"
+        ],
+        [
+          "frontend",
+          "lane4",
+          "1"
+        ],
+        [
+          "frontend",
+          "no_transform",
+          "10"
+        ],
+        [
+          "frontend",
+          "no_transform",
+          "12"
+        ],
+        [
+          "frontend",
+          "no_transform",
+          "14"
+        ],
+        [
+          "frontend",
+          "no_transform",
+          "8"
+        ],
+        [
+          "frontend",
+          "project_conversion",
+          "10/1"
+        ],
+        [
+          "frontend",
+          "project_conversion",
+          "12/1"
+        ],
+        [
+          "frontend",
+          "project_conversion",
+          "14/1"
+        ],
+        [
+          "frontend",
+          "project_conversion",
+          "8/1"
+        ],
+        [
+          "ich",
+          "entry_choice",
+          "even"
+        ],
+        [
+          "ich",
+          "entry_choice",
+          "odd"
+        ],
+        [
+          "ich",
+          "fourth_component_tolerance",
+          "inside"
+        ],
+        [
+          "ich",
+          "fourth_component_tolerance",
+          "outside"
+        ],
+        [
+          "line",
+          "basic_write",
+          "left_three"
+        ],
+        [
+          "line",
+          "current_outside",
+          "left"
+        ],
+        [
+          "line",
+          "current_outside",
+          "right"
+        ],
+        [
+          "line",
+          "reset",
+          "clear"
+        ],
+        [
+          "line",
+          "reset",
+          "reset"
+        ],
+        [
+          "mode",
+          "all_mid",
+          "4/3"
+        ],
+        [
+          "mode",
+          "decision_off",
+          "0"
+        ],
+        [
+          "mode",
+          "decision_off",
+          "1"
+        ],
+        [
+          "mode",
+          "disabled",
+          "all"
+        ],
+        [
+          "mode",
+          "disabled",
+          "ich"
+        ],
+        [
+          "mode",
+          "disabled",
+          "ich-mid"
+        ],
+        [
+          "mode",
+          "disabled",
+          "raw"
+        ],
+        [
+          "mode",
+          "ich_gate",
+          "inactive"
+        ],
+        [
+          "mode",
+          "ich_pick",
+          "3/ich"
+        ],
+        [
+          "mode",
+          "ich_pick",
+          "3/ich-mid"
+        ],
+        [
+          "mode",
+          "ich_pick",
+          "4/ich"
+        ],
+        [
+          "mode",
+          "ich_pick",
+          "4/ich-mid"
+        ],
+        [
+          "mode",
+          "left_actual",
+          "1"
+        ],
+        [
+          "mode",
+          "left_actual",
+          "2"
+        ],
+        [
+          "mode",
+          "left_actual",
+          "3"
+        ],
+        [
+          "mode",
+          "mode_pair",
+          "00"
+        ],
+        [
+          "mode",
+          "preference",
+          "0"
+        ],
+        [
+          "mode",
+          "preference",
+          "1"
+        ],
+        [
+          "mode",
+          "raw",
+          "all"
+        ],
+        [
+          "mode",
+          "valid_range",
+          "1"
+        ],
+        [
+          "mode",
+          "valid_range",
+          "2"
+        ],
+        [
+          "mode",
+          "valid_range",
+          "3"
+        ],
+        [
+          "mux",
+          "activity",
+          "eligible"
+        ],
+        [
+          "mux",
+          "blocked_holds",
+          "3"
+        ],
+        [
+          "mux",
+          "blocked_holds",
+          "4"
+        ],
+        [
+          "mux",
+          "need",
+          "above"
+        ],
+        [
+          "mux",
+          "need",
+          "below"
+        ],
+        [
+          "mux",
+          "need",
+          "equal"
+        ],
+        [
+          "mux",
+          "normal_reset_clear",
+          "clear"
+        ],
+        [
+          "mux",
+          "normal_reset_clear",
+          "reset"
+        ],
+        [
+          "mux",
+          "quiet",
+          "48"
+        ],
+        [
+          "mux",
+          "quiet",
+          "64"
+        ],
+        [
+          "mux",
+          "software_word",
+          "48"
+        ],
+        [
+          "mux",
+          "software_word",
+          "64"
+        ],
+        [
+          "output",
+          "capacity",
+          "above"
+        ],
+        [
+          "output",
+          "capacity",
+          "below"
+        ],
+        [
+          "output",
+          "capacity",
+          "equal"
+        ],
+        [
+          "output",
+          "capacity",
+          "sealed"
+        ],
+        [
+          "output",
+          "chunk_mode",
+          "cbr"
+        ],
+        [
+          "output",
+          "chunk_mode",
+          "vbr"
+        ],
+        [
+          "output",
+          "chunk_mode",
+          "vbr_invalid_zero"
+        ],
+        [
+          "output",
+          "drain",
+          "complete"
+        ],
+        [
+          "output",
+          "drain",
+          "incomplete"
+        ],
+        [
+          "output",
+          "meta_gate",
+          "past_limit"
+        ],
+        [
+          "output",
+          "meta_gate",
+          "unsealed"
+        ],
+        [
+          "output",
+          "meta_gate",
+          "within"
+        ],
+        [
+          "output",
+          "occupancy",
+          "00"
+        ],
+        [
+          "output",
+          "occupancy",
+          "01"
+        ],
+        [
+          "output",
+          "occupancy",
+          "10"
+        ],
+        [
+          "output",
+          "occupancy",
+          "11"
+        ],
+        [
+          "output",
+          "padding_no_underflow",
+          "zeros"
+        ],
+        [
+          "output",
+          "payload_order",
+          "data"
+        ],
+        [
+          "output",
+          "payload_order",
+          "padding"
+        ],
+        [
+          "output",
+          "pre_seal",
+          "available"
+        ],
+        [
+          "output",
+          "pre_seal",
+          "empty"
+        ],
+        [
+          "output",
+          "register_after_clear",
+          "was_sealed"
+        ],
+        [
+          "output",
+          "register_after_reset",
+          "was_nonempty"
+        ],
+        [
+          "output",
+          "register_padding",
+          "pop_at_zero"
+        ],
+        [
+          "output",
+          "reset_clocked",
+          "after_accepted_input"
+        ],
+        [
+          "output",
+          "scoreboard",
+          "cbr"
+        ],
+        [
+          "output",
+          "scoreboard",
+          "vbr"
+        ],
+        [
+          "output",
+          "seal_limit",
+          "at_limit"
+        ],
+        [
+          "output",
+          "seal_limit",
+          "within_limit"
+        ],
+        [
+          "rate",
+          "chunk_reset",
+          "cbr"
+        ],
+        [
+          "rate",
+          "chunk_reset",
+          "vbr"
+        ],
+        [
+          "rate",
+          "emit_scale",
+          "operation_zero"
+        ],
+        [
+          "rate",
+          "full_work_reference",
+          "0"
+        ],
+        [
+          "rate",
+          "full_work_reference",
+          "2"
+        ],
+        [
+          "rate",
+          "offset_history",
+          "first_row"
+        ],
+        [
+          "rate",
+          "offset_history",
+          "later_row"
+        ],
+        [
+          "rate",
+          "reference",
+          "0"
+        ],
+        [
+          "rate",
+          "reference",
+          "2"
+        ]
+      ],
+      "semantic_refinements_after_first_executable_draft": 23,
+      "has_plan": 115,
+      "heldout_hit": 98,
+      "pass": 97,
+      "original_pass": 62,
+      "revision_pass": 35,
+      "L1_candidate": 23,
+      "L2_candidate": 161
+    }
+  },
+  "fixed_ck": {
+    "m4": {
+      "CK": 18,
+      "modules": 18,
+      "FG": 18,
+      "FC": 18,
+      "deduplicated_approved_test_conditions": 11,
+      "panel_status": {
+        "NEED_STIMULUS": 4,
+        "VERIFIED_BOUND_SCOPE": 4,
+        "NEED_ORACLE": 6,
+        "INVALID_PLAN": 2,
+        "HARNESS_ONLY": 1,
+        "NEED_OBSERVER": 1
+      },
+      "direct_status": {
+        "not_selected": 18
+      },
+      "invalid_design_citations": 2,
+      "effective_outcomes": {
+        "NEED_STIMULUS": 4,
+        "PASSED_REVISED": 4,
+        "NEED_ORACLE": 6,
+        "INVALID_PLAN": 2,
+        "HARNESS_ONLY": 1,
+        "NEED_OBSERVER": 1
+      },
+      "approved_conditions": [
+        [
+          "bp",
+          "line_start",
+          "edge"
+        ],
+        [
+          "bp",
+          "line_start",
+          "no_edge"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "ich"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "midpoint"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "parallel_code"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "size"
+        ],
+        [
+          "output",
+          "scoreboard",
+          "cbr"
+        ],
+        [
+          "output",
+          "scoreboard",
+          "vbr"
+        ],
+        [
+          "rate",
+          "full_work_reference",
+          "0"
+        ],
+        [
+          "rate",
+          "full_work_reference",
+          "1"
+        ],
+        [
+          "rate",
+          "full_work_reference",
+          "2"
+        ]
+      ],
+      "semantic_refinements_after_first_executable_draft": 0,
+      "has_plan": 6,
+      "heldout_hit": 4,
+      "pass": 4,
+      "original_pass": 0,
+      "revision_pass": 4,
+      "L1_candidate": 6,
+      "L2_candidate": 12
+    },
+    "kimi": {
+      "CK": 18,
+      "modules": 18,
+      "FG": 18,
+      "FC": 18,
+      "deduplicated_approved_test_conditions": 19,
+      "panel_status": {
+        "NEED_STIMULUS": 5,
+        "NEED_ORACLE": 3,
+        "VERIFIED_BOUND_SCOPE": 6,
+        "NEED_OBSERVER": 3,
+        "OBSERVED_POINTS_PASS": 1
+      },
+      "direct_status": {
+        "not_selected": 18
+      },
+      "invalid_design_citations": 0,
+      "effective_outcomes": {
+        "NEED_STIMULUS": 5,
+        "NEED_ORACLE": 3,
+        "PASSED_REVISED": 4,
+        "PASSED_ORIGINAL": 2,
+        "NEED_OBSERVER": 3,
+        "OBSERVED_POINTS_PASS": 1
+      },
+      "approved_conditions": [
+        [
+          "entropy",
+          "c_projection",
+          "flat"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "ich"
+        ],
+        [
+          "entropy",
+          "c_projection",
+          "parallel_code"
+        ],
+        [
+          "flatness",
+          "qp_window",
+          "inside"
+        ],
+        [
+          "flatness",
+          "settled",
+          "0"
+        ],
+        [
+          "flatness",
+          "settled",
+          "1"
+        ],
+        [
+          "line",
+          "current_outside",
+          "left"
+        ],
+        [
+          "line",
+          "current_outside",
+          "right"
+        ],
+        [
+          "mode",
+          "mode_pair",
+          "00"
+        ],
+        [
+          "mode",
+          "mode_pair",
+          "01"
+        ],
+        [
+          "mode",
+          "mode_pair",
+          "10"
+        ],
+        [
+          "mode",
+          "mode_pair",
+          "11"
+        ],
+        [
+          "mux",
+          "blocked_holds",
+          "3"
+        ],
+        [
+          "mux",
+          "blocked_holds",
+          "4"
+        ],
+        [
+          "mux",
+          "software_word",
+          "48"
+        ],
+        [
+          "mux",
+          "software_word",
+          "64"
+        ],
+        [
+          "rate",
+          "chunk_reset",
+          "vbr"
+        ],
+        [
+          "rate",
+          "full_work_reference",
+          "0"
+        ],
+        [
+          "rate",
+          "full_work_reference",
+          "2"
+        ]
+      ],
+      "semantic_refinements_after_first_executable_draft": 4,
+      "has_plan": 7,
+      "heldout_hit": 6,
+      "pass": 6,
+      "original_pass": 2,
+      "revision_pass": 4,
+      "L1_candidate": 6,
+      "L2_candidate": 12
+    }
+  },
+  "usage": {
+    "kimi/corpus/author": {
+      "calls": 69,
+      "with_usage": 67,
+      "input_tokens": 346075,
+      "output_tokens": 267172,
+      "reasoning_tokens": 226154,
+      "total_tokens": 613247,
+      "sum_seconds": 8103.83,
+      "median_seconds": 110.85,
+      "wall_seconds": 2506.0,
+      "missing_usage": 2,
+      "timeouts": 2,
+      "truncated": 0,
+      "calls_after_feedback": 36
+    },
+    "kimi/corpus/reviewer": {
+      "calls": 40,
+      "with_usage": 40,
+      "input_tokens": 284100,
+      "output_tokens": 272767,
+      "reasoning_tokens": 265869,
+      "total_tokens": 556867,
+      "sum_seconds": 1489.28,
+      "median_seconds": 27.75,
+      "wall_seconds": 2087.89,
+      "missing_usage": 0,
+      "timeouts": 0,
+      "truncated": 1,
+      "calls_after_feedback": 0
+    },
+    "kimi/direct/author": {
+      "calls": 26,
+      "with_usage": 25,
+      "input_tokens": 107304,
+      "output_tokens": 146345,
+      "reasoning_tokens": 115003,
+      "total_tokens": 253649,
+      "sum_seconds": 3823.05,
+      "median_seconds": 139.64,
+      "wall_seconds": 3052.58,
+      "missing_usage": 1,
+      "timeouts": 1,
+      "truncated": 1,
+      "calls_after_feedback": 13
+    },
+    "kimi/direct/reviewer": {
+      "calls": 17,
+      "with_usage": 17,
+      "input_tokens": 119483,
+      "output_tokens": 176082,
+      "reasoning_tokens": 172650,
+      "total_tokens": 295565,
+      "sum_seconds": 989.85,
+      "median_seconds": 50.09,
+      "wall_seconds": 2817.28,
+      "missing_usage": 0,
+      "timeouts": 0,
+      "truncated": 1,
+      "calls_after_feedback": 0
+    },
+    "kimi/fixed_ck/author": {
+      "calls": 27,
+      "with_usage": 27,
+      "input_tokens": 107282,
+      "output_tokens": 46451,
+      "reasoning_tokens": 41095,
+      "total_tokens": 153733,
+      "sum_seconds": 1384.59,
+      "median_seconds": 52.26,
+      "wall_seconds": 826.62,
+      "missing_usage": 0,
+      "timeouts": 0,
+      "truncated": 0,
+      "calls_after_feedback": 9
+    },
+    "kimi/fixed_ck/reviewer": {
+      "calls": 8,
+      "with_usage": 8,
+      "input_tokens": 60184,
+      "output_tokens": 30058,
+      "reasoning_tokens": 29306,
+      "total_tokens": 90242,
+      "sum_seconds": 209.83,
+      "median_seconds": 17.7,
+      "wall_seconds": 670.34,
+      "missing_usage": 0,
+      "timeouts": 0,
+      "truncated": 0,
+      "calls_after_feedback": 0
+    },
+    "kimi/generation/author": {
+      "calls": 67,
+      "with_usage": 67,
+      "input_tokens": 1648926,
+      "output_tokens": 85283,
+      "reasoning_tokens": 21649,
+      "total_tokens": 1734209,
+      "sum_seconds": 2132.28,
+      "median_seconds": 12.83,
+      "wall_seconds": 767.35,
+      "missing_usage": 0,
+      "timeouts": 0,
+      "truncated": 0,
+      "calls_after_feedback": 0
+    },
+    "m4/corpus/author": {
+      "calls": 118,
+      "with_usage": 117,
+      "input_tokens": 688108,
+      "output_tokens": 1854288,
+      "reasoning_tokens": 1774895,
+      "total_tokens": 2542396,
+      "sum_seconds": 23550.82,
+      "median_seconds": 210.68,
+      "wall_seconds": 4321.38,
+      "missing_usage": 1,
+      "timeouts": 0,
+      "truncated": 0,
+      "calls_after_feedback": 66
+    },
+    "m4/corpus/reviewer": {
+      "calls": 34,
+      "with_usage": 34,
+      "input_tokens": 257759,
+      "output_tokens": 269431,
+      "reasoning_tokens": 263087,
+      "total_tokens": 527190,
+      "sum_seconds": 1579.53,
+      "median_seconds": 33.18,
+      "wall_seconds": 3718.05,
+      "missing_usage": 0,
+      "timeouts": 0,
+      "truncated": 2,
+      "calls_after_feedback": 0
+    },
+    "m4/direct/author": {
+      "calls": 48,
+      "with_usage": 48,
+      "input_tokens": 226428,
+      "output_tokens": 971026,
+      "reasoning_tokens": 899116,
+      "total_tokens": 1197454,
+      "sum_seconds": 11962.29,
+      "median_seconds": 266.24,
+      "wall_seconds": 4031.85,
+      "missing_usage": 0,
+      "timeouts": 0,
+      "truncated": 0,
+      "calls_after_feedback": 27
+    },
+    "m4/direct/reviewer": {
+      "calls": 30,
+      "with_usage": 30,
+      "input_tokens": 207951,
+      "output_tokens": 259466,
+      "reasoning_tokens": 254666,
+      "total_tokens": 467417,
+      "sum_seconds": 1413.72,
+      "median_seconds": 47.55,
+      "wall_seconds": 3895.72,
+      "missing_usage": 0,
+      "timeouts": 0,
+      "truncated": 0,
+      "calls_after_feedback": 0
+    },
+    "m4/fixed_ck/author": {
+      "calls": 27,
+      "with_usage": 27,
+      "input_tokens": 111790,
+      "output_tokens": 167788,
+      "reasoning_tokens": 162944,
+      "total_tokens": 279578,
+      "sum_seconds": 2059.78,
+      "median_seconds": 61.53,
+      "wall_seconds": 506.09,
+      "missing_usage": 0,
+      "timeouts": 0,
+      "truncated": 0,
+      "calls_after_feedback": 9
+    },
+    "m4/fixed_ck/reviewer": {
+      "calls": 5,
+      "with_usage": 5,
+      "input_tokens": 36795,
+      "output_tokens": 16767,
+      "reasoning_tokens": 16296,
+      "total_tokens": 53562,
+      "sum_seconds": 92.95,
+      "median_seconds": 17.44,
+      "wall_seconds": 233.54,
+      "missing_usage": 0,
+      "timeouts": 0,
+      "truncated": 0,
+      "calls_after_feedback": 0
+    },
+    "m4/generation/author": {
+      "calls": 72,
+      "with_usage": 72,
+      "input_tokens": 1912794,
+      "output_tokens": 637312,
+      "reasoning_tokens": 507696,
+      "total_tokens": 2550106,
+      "sum_seconds": 7668.05,
+      "median_seconds": 26.53,
+      "wall_seconds": 2281.1,
+      "missing_usage": 0,
+      "timeouts": 0,
+      "truncated": 0,
+      "calls_after_feedback": 0
+    }
+  },
+  "approval_overlap": {
+    "both": [
+      [
+        "bp",
+        "line_start",
+        "edge"
+      ],
+      [
+        "bp",
+        "line_start",
+        "no_edge"
+      ],
+      [
+        "entropy",
+        "c_projection",
+        "flat"
+      ],
+      [
+        "entropy",
+        "c_projection",
+        "ich"
+      ],
+      [
+        "entropy",
+        "c_projection",
+        "midpoint"
+      ],
+      [
+        "entropy",
+        "c_projection",
+        "parallel_code"
+      ],
+      [
+        "entropy",
+        "disabled",
+        "identity"
+      ],
+      [
+        "entropy",
+        "disallow",
+        "sixteen"
+      ],
+      [
+        "entropy",
+        "flat_presence",
+        "maximum"
+      ],
+      [
+        "entropy",
+        "flat_presence",
+        "minimum"
+      ],
+      [
+        "entropy",
+        "no_flat_rule",
+        "above-window"
+      ],
+      [
+        "entropy",
+        "no_flat_rule",
+        "below-window"
+      ],
+      [
+        "entropy",
+        "no_flat_rule",
+        "not-boundary"
+      ],
+      [
+        "frame",
+        "frame_pps_before_pixels",
+        "backpressure"
+      ],
+      [
+        "frame",
+        "frame_pps_before_pixels",
+        "ready"
+      ],
+      [
+        "frame",
+        "keep_payload",
+        "ordered"
+      ],
+      [
+        "frame",
+        "keep_payload",
+        "partial"
+      ],
+      [
+        "frame",
+        "last_band",
+        "normal"
+      ],
+      [
+        "frontend",
+        "project_conversion",
+        "10/1"
+      ],
+      [
+        "frontend",
+        "project_conversion",
+        "12/1"
+      ],
+      [
+        "frontend",
+        "project_conversion",
+        "14/1"
+      ],
+      [
+        "frontend",
+        "project_conversion",
+        "8/1"
+      ],
+      [
+        "ich",
+        "entry_choice",
+        "even"
+      ],
+      [
+        "ich",
+        "entry_choice",
+        "odd"
+      ],
+      [
+        "ich",
+        "fourth_component_tolerance",
+        "inside"
+      ],
+      [
+        "ich",
+        "fourth_component_tolerance",
+        "outside"
+      ],
+      [
+        "line",
+        "basic_write",
+        "left_three"
+      ],
+      [
+        "line",
+        "current_outside",
+        "right"
+      ],
+      [
+        "mode",
+        "decision_off",
+        "0"
+      ],
+      [
+        "mode",
+        "decision_off",
+        "1"
+      ],
+      [
+        "mode",
+        "ich_pick",
+        "3/ich"
+      ],
+      [
+        "mode",
+        "ich_pick",
+        "4/ich"
+      ],
+      [
+        "mode",
+        "preference",
+        "0"
+      ],
+      [
+        "mode",
+        "preference",
+        "1"
+      ],
+      [
+        "mux",
+        "activity",
+        "eligible"
+      ],
+      [
+        "mux",
+        "blocked_holds",
+        "3"
+      ],
+      [
+        "mux",
+        "blocked_holds",
+        "4"
+      ],
+      [
+        "mux",
+        "need",
+        "above"
+      ],
+      [
+        "mux",
+        "need",
+        "below"
+      ],
+      [
+        "mux",
+        "need",
+        "equal"
+      ],
+      [
+        "mux",
+        "normal_reset_clear",
+        "clear"
+      ],
+      [
+        "mux",
+        "normal_reset_clear",
+        "reset"
+      ],
+      [
+        "mux",
+        "quiet",
+        "48"
+      ],
+      [
+        "mux",
+        "quiet",
+        "64"
+      ],
+      [
+        "mux",
+        "software_word",
+        "48"
+      ],
+      [
+        "mux",
+        "software_word",
+        "64"
+      ],
+      [
+        "output",
+        "capacity",
+        "below"
+      ],
+      [
+        "output",
+        "capacity",
+        "equal"
+      ],
+      [
+        "output",
+        "chunk_mode",
+        "cbr"
+      ],
+      [
+        "output",
+        "chunk_mode",
+        "vbr"
+      ],
+      [
+        "output",
+        "drain",
+        "complete"
+      ],
+      [
+        "output",
+        "meta_gate",
+        "past_limit"
+      ],
+      [
+        "output",
+        "occupancy",
+        "01"
+      ],
+      [
+        "output",
+        "occupancy",
+        "10"
+      ],
+      [
+        "output",
+        "payload_order",
+        "data"
+      ],
+      [
+        "output",
+        "pre_seal",
+        "available"
+      ],
+      [
+        "output",
+        "pre_seal",
+        "empty"
+      ],
+      [
+        "output",
+        "scoreboard",
+        "cbr"
+      ],
+      [
+        "output",
+        "scoreboard",
+        "vbr"
+      ],
+      [
+        "rate",
+        "chunk_reset",
+        "cbr"
+      ],
+      [
+        "rate",
+        "chunk_reset",
+        "vbr"
+      ],
+      [
+        "rate",
+        "emit_scale",
+        "operation_zero"
+      ],
+      [
+        "rate",
+        "full_work_reference",
+        "0"
+      ],
+      [
+        "rate",
+        "full_work_reference",
+        "2"
+      ],
+      [
+        "rate",
+        "offset_history",
+        "first_row"
+      ],
+      [
+        "rate",
+        "offset_history",
+        "later_row"
+      ]
+    ],
+    "kimi_only": [
+      [
+        "entropy",
+        "disallow",
+        "forced"
+      ],
+      [
+        "entropy",
+        "disallow",
+        "outside"
+      ],
+      [
+        "entropy",
+        "eligible_preference",
+        "0"
+      ],
+      [
+        "entropy",
+        "eligible_preference",
+        "1"
+      ],
+      [
+        "entropy",
+        "ssp_one_only",
+        "native422/0"
+      ],
+      [
+        "entropy",
+        "ssp_one_only",
+        "native422/3"
+      ],
+      [
+        "entropy",
+        "ssp_one_only",
+        "rgb/0"
+      ],
+      [
+        "entropy",
+        "ssp_one_only",
+        "rgb/1"
+      ],
+      [
+        "flatness",
+        "ineligible",
+        "above"
+      ],
+      [
+        "flatness",
+        "ineligible",
+        "below"
+      ],
+      [
+        "flatness",
+        "outer_gates",
+        "limit"
+      ],
+      [
+        "flatness",
+        "outer_gates",
+        "not-flat"
+      ],
+      [
+        "flatness",
+        "qp_window",
+        "below"
+      ],
+      [
+        "flatness",
+        "qp_window",
+        "inside"
+      ],
+      [
+        "flatness",
+        "qp_window",
+        "max"
+      ],
+      [
+        "flatness",
+        "qp_window",
+        "min"
+      ],
+      [
+        "flatness",
+        "reduce",
+        "qp-zero"
+      ],
+      [
+        "flatness",
+        "reduce",
+        "reduce-qp"
+      ],
+      [
+        "flatness",
+        "reduce",
+        "reduce-type"
+      ],
+      [
+        "flatness",
+        "settled",
+        "0"
+      ],
+      [
+        "flatness",
+        "settled",
+        "1"
+      ],
+      [
+        "flatness",
+        "summary",
+        "copy"
+      ],
+      [
+        "flatness",
+        "very",
+        "enable"
+      ],
+      [
+        "frontend",
+        "lane4",
+        "0"
+      ],
+      [
+        "frontend",
+        "lane4",
+        "1"
+      ],
+      [
+        "frontend",
+        "no_transform",
+        "10"
+      ],
+      [
+        "frontend",
+        "no_transform",
+        "12"
+      ],
+      [
+        "frontend",
+        "no_transform",
+        "14"
+      ],
+      [
+        "frontend",
+        "no_transform",
+        "8"
+      ],
+      [
+        "line",
+        "current_outside",
+        "left"
+      ],
+      [
+        "line",
+        "reset",
+        "clear"
+      ],
+      [
+        "line",
+        "reset",
+        "reset"
+      ],
+      [
+        "mode",
+        "all_mid",
+        "4/3"
+      ],
+      [
+        "mode",
+        "disabled",
+        "all"
+      ],
+      [
+        "mode",
+        "disabled",
+        "ich"
+      ],
+      [
+        "mode",
+        "disabled",
+        "ich-mid"
+      ],
+      [
+        "mode",
+        "disabled",
+        "raw"
+      ],
+      [
+        "mode",
+        "ich_gate",
+        "inactive"
+      ],
+      [
+        "mode",
+        "ich_pick",
+        "3/ich-mid"
+      ],
+      [
+        "mode",
+        "ich_pick",
+        "4/ich-mid"
+      ],
+      [
+        "mode",
+        "left_actual",
+        "1"
+      ],
+      [
+        "mode",
+        "left_actual",
+        "2"
+      ],
+      [
+        "mode",
+        "left_actual",
+        "3"
+      ],
+      [
+        "mode",
+        "mode_pair",
+        "00"
+      ],
+      [
+        "mode",
+        "raw",
+        "all"
+      ],
+      [
+        "mode",
+        "valid_range",
+        "1"
+      ],
+      [
+        "mode",
+        "valid_range",
+        "2"
+      ],
+      [
+        "mode",
+        "valid_range",
+        "3"
+      ],
+      [
+        "output",
+        "capacity",
+        "above"
+      ],
+      [
+        "output",
+        "capacity",
+        "sealed"
+      ],
+      [
+        "output",
+        "chunk_mode",
+        "vbr_invalid_zero"
+      ],
+      [
+        "output",
+        "drain",
+        "incomplete"
+      ],
+      [
+        "output",
+        "meta_gate",
+        "unsealed"
+      ],
+      [
+        "output",
+        "meta_gate",
+        "within"
+      ],
+      [
+        "output",
+        "occupancy",
+        "00"
+      ],
+      [
+        "output",
+        "occupancy",
+        "11"
+      ],
+      [
+        "output",
+        "padding_no_underflow",
+        "zeros"
+      ],
+      [
+        "output",
+        "payload_order",
+        "padding"
+      ],
+      [
+        "output",
+        "register_after_clear",
+        "was_sealed"
+      ],
+      [
+        "output",
+        "register_after_reset",
+        "was_nonempty"
+      ],
+      [
+        "output",
+        "register_padding",
+        "pop_at_zero"
+      ],
+      [
+        "output",
+        "reset_clocked",
+        "after_accepted_input"
+      ],
+      [
+        "output",
+        "seal_limit",
+        "at_limit"
+      ],
+      [
+        "output",
+        "seal_limit",
+        "within_limit"
+      ],
+      [
+        "rate",
+        "reference",
+        "0"
+      ],
+      [
+        "rate",
+        "reference",
+        "2"
+      ]
+    ],
+    "m4_only": [
+      [
+        "entropy",
+        "c_rate_size",
+        "flat"
+      ],
+      [
+        "entropy",
+        "new_predicted_size",
+        "ordinary"
+      ],
+      [
+        "entropy",
+        "per_lane_RC_project",
+        "rgb/0"
+      ],
+      [
+        "entropy",
+        "sum_units",
+        "native422"
+      ],
+      [
+        "entropy",
+        "sum_units",
+        "rgb"
+      ],
+      [
+        "frontend",
+        "project_conversion",
+        "10/0"
+      ],
+      [
+        "frontend",
+        "project_conversion",
+        "12/0"
+      ],
+      [
+        "frontend",
+        "project_conversion",
+        "14/0"
+      ],
+      [
+        "frontend",
+        "project_conversion",
+        "8/0"
+      ],
+      [
+        "mux",
+        "bank_accounting",
+        "3"
+      ],
+      [
+        "mux",
+        "bank_accounting",
+        "4"
+      ],
+      [
+        "mux",
+        "capture",
+        "3"
+      ],
+      [
+        "mux",
+        "capture",
+        "4"
+      ],
+      [
+        "mux",
+        "flush_inhibit",
+        "48"
+      ],
+      [
+        "mux",
+        "flush_inhibit",
+        "64"
+      ],
+      [
+        "output",
+        "same_cycle_ready",
+        "accepted"
+      ],
+      [
+        "output",
+        "same_cycle_ready",
+        "blocked"
+      ],
+      [
+        "rate",
+        "full_work_reference",
+        "1"
+      ],
+      [
+        "rate",
+        "range_literal",
+        "different_fields"
+      ],
+      [
+        "rate",
+        "reference",
+        "1"
+      ],
+      [
+        "rate",
+        "vbr_pixel_projection",
+        "before_xmit"
+      ]
+    ]
+  },
+  "primary": {
+    "m4": {
+      "author_usage": {
+        "calls": 238,
+        "with_usage": 237,
+        "input_tokens": 2827330,
+        "output_tokens": 3462626,
+        "reasoning_tokens": 3181707,
+        "total_tokens": 6289956,
+        "sum_seconds": 43181.16,
+        "median_seconds": 189.19,
+        "wall_seconds": 6615.39,
+        "missing_usage": 1,
+        "timeouts": 0,
+        "truncated": 0,
+        "calls_after_feedback": 93
+      },
+      "review_usage": {
+        "calls": 64,
+        "with_usage": 64,
+        "input_tokens": 465710,
+        "output_tokens": 528897,
+        "reasoning_tokens": 517753,
+        "total_tokens": 994607,
+        "sum_seconds": 2993.25,
+        "median_seconds": 37.86,
+        "wall_seconds": 4058.89,
+        "missing_usage": 0,
+        "timeouts": 0,
+        "truncated": 2,
+        "calls_after_feedback": 0
+      },
+      "test_phase_elapsed_seconds": 4386.89,
+      "whole_fresh_elapsed_seconds": 6680.79
+    },
+    "kimi": {
+      "author_usage": {
+        "calls": 162,
+        "with_usage": 159,
+        "input_tokens": 2102305,
+        "output_tokens": 498800,
+        "reasoning_tokens": 362806,
+        "total_tokens": 2601105,
+        "sum_seconds": 14059.16,
+        "median_seconds": 67.89,
+        "wall_seconds": null,
+        "missing_usage": 3,
+        "timeouts": 3,
+        "truncated": 1,
+        "calls_after_feedback": 49
+      },
+      "review_usage": {
+        "calls": 57,
+        "with_usage": 57,
+        "input_tokens": 403583,
+        "output_tokens": 448849,
+        "reasoning_tokens": 438519,
+        "total_tokens": 852432,
+        "sum_seconds": 2479.13,
+        "median_seconds": 32.88,
+        "wall_seconds": 2817.28,
+        "missing_usage": 0,
+        "timeouts": 0,
+        "truncated": 2,
+        "calls_after_feedback": 0
+      },
+      "test_phase_elapsed_seconds": 3163.9,
+      "whole_fresh_elapsed_seconds": null
+    }
+  }
+}

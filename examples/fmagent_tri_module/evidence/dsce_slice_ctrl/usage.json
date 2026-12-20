@@ -1,0 +1,96 @@
+{
+  "calls": [
+    {
+      "role": "rtl_cov",
+      "call": 1,
+      "session_id": "session-f04838c8-e934-4e81-9c28-7dfedb785aa1",
+      "usage_records": [
+        {
+          "inputTokens": 41078,
+          "outputTokens": 12020,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 58730
+        }
+      ],
+      "status": "completed",
+      "raw_usage_missing": false,
+      "events": "<WORKSPACE>/runs/controller_complete_20261208_02/loop/dsh/call_001_rtl_cov/events.jsonl"
+    },
+    {
+      "role": "rtl_cov",
+      "call": 2,
+      "session_id": "session-d0a80887-dfc7-4d15-8230-4551c637f16a",
+      "usage_records": [
+        {
+          "inputTokens": 1633,
+          "outputTokens": 1253,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 8518
+        }
+      ],
+      "status": "completed",
+      "raw_usage_missing": false,
+      "events": "<WORKSPACE>/runs/controller_complete_20261208_02/loop/dsh/call_002_rtl_cov/events.jsonl"
+    },
+    {
+      "role": "module_stimulus_writer",
+      "call": 3,
+      "session_id": "session-6f7c7720-3441-4ba9-9f1b-fbb2b9d1db4c",
+      "usage_records": [
+        {
+          "inputTokens": 45065,
+          "outputTokens": 13018,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 63715
+        }
+      ],
+      "status": "completed",
+      "raw_usage_missing": false,
+      "events": "<WORKSPACE>/runs/controller_complete_20261208_02/loop/dsh/call_003_module_stimulus_writer/events.jsonl"
+    },
+    {
+      "role": "rtl_cov",
+      "call": 4,
+      "session_id": "session-2017b059-111c-41e2-8fc1-94593ecc0ddd",
+      "usage_records": [
+        {
+          "inputTokens": 517,
+          "outputTokens": 421,
+          "cacheReadTokens": 6528,
+          "cacheWriteTokens": 0,
+          "totalTokens": 7466
+        }
+      ],
+      "status": "completed",
+      "raw_usage_missing": false,
+      "events": "<WORKSPACE>/runs/controller_complete_20261208_02/loop/dsh/call_004_rtl_cov/events.jsonl"
+    },
+    {
+      "role": "module_stimulus_writer",
+      "call": 5,
+      "session_id": "session-3681cef4-d267-4b9a-a925-e06d6fefe21b",
+      "usage_records": [
+        {
+          "inputTokens": 44813,
+          "outputTokens": 3879,
+          "cacheReadTokens": 5632,
+          "cacheWriteTokens": 0,
+          "totalTokens": 54324
+        }
+      ],
+      "status": "completed",
+      "raw_usage_missing": false,
+      "events": "<WORKSPACE>/runs/controller_complete_20261208_02/loop/dsh/call_005_module_stimulus_writer/events.jsonl"
+    }
+  ],
+  "totals": {
+    "cacheReadTokens": 29056,
+    "cacheWriteTokens": 0,
+    "inputTokens": 133106,
+    "outputTokens": 30591,
+    "totalTokens": 192753
+  }
+}

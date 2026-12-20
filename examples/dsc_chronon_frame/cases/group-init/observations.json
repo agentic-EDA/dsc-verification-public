@@ -1,0 +1,268 @@
+{
+  "checkpoint": "dsce_slice_ctrl:GROUP-ROW:PREDICT-SAMPLES:PREDICT-GATE",
+  "suite": "420",
+  "edges": 109,
+  "trace_mismatches": 0,
+  "source_file": "controller-verification/results.json",
+  "source_sha256": "0efc22b8b64d92d69a009c2d9339479fe06e82213bb34dd2f9b1d5632892cab1",
+  "trace_hashes": {
+    "420.input": "09dafa4c0785b0446472aec2ae345596ab2617e70b7d1081d94f1c278adc67bc",
+    "420.actions": "320a1ac6be86001c747b7c53a14f44f09b9020a603b801a79bcdbc306f92b3e2",
+    "420.chrono.tsv": "2cfde55793cb2e432652572e100e7762ded8937675d14d4ac794b6df4c7a0e12",
+    "420.rtl.tsv": "95b05003409061c84686da5ccc9f8c0864219377b3ce1add2104c16aa8065d06"
+  },
+  "cases": {
+    "prediction_first_low": {
+      "hits": 2,
+      "violations": 0,
+      "first_hit": {
+        "cycle": 9,
+        "chrono": {
+          "actual": {
+            "phase": 4,
+            "sample_index": 0
+          },
+          "expected": {
+            "phase": 4,
+            "sample_index": 0
+          },
+          "satisfied": true
+        },
+        "rtl": {
+          "actual": {
+            "phase": 4,
+            "sample_index": 0
+          },
+          "expected": {
+            "phase": 4,
+            "sample_index": 0
+          },
+          "satisfied": true
+        },
+        "chronon_before": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "rtl_before": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "chronon_pins": {
+          "start": 0,
+          "line_full": 0,
+          "prediction_valid": 0,
+          "mux_push_ready": 0,
+          "mux_drained": 0,
+          "drain_complete": 0,
+          "output_drained": 0,
+          "fault": 0
+        },
+        "rtl_pins": {
+          "start": 0,
+          "line_full": 0,
+          "prediction_valid": 0,
+          "mux_push_ready": 0,
+          "mux_drained": 0,
+          "drain_complete": 0,
+          "output_drained": 0,
+          "fault": 0
+        }
+      },
+      "first_violation": null,
+      "violation_kinds": {}
+    },
+    "prediction_first_high": {
+      "hits": 1,
+      "violations": 0,
+      "first_hit": {
+        "cycle": 21,
+        "chrono": {
+          "actual": {
+            "phase": 4,
+            "sample_index": 0
+          },
+          "expected": {
+            "phase": 4,
+            "sample_index": 0
+          },
+          "satisfied": true
+        },
+        "rtl": {
+          "actual": {
+            "phase": 4,
+            "sample_index": 0
+          },
+          "expected": {
+            "phase": 4,
+            "sample_index": 0
+          },
+          "satisfied": true
+        },
+        "chronon_before": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "rtl_before": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "chronon_pins": {
+          "start": 0,
+          "line_full": 0,
+          "prediction_valid": 1,
+          "mux_push_ready": 0,
+          "mux_drained": 0,
+          "drain_complete": 0,
+          "output_drained": 0,
+          "fault": 0
+        },
+        "rtl_pins": {
+          "start": 0,
+          "line_full": 0,
+          "prediction_valid": 1,
+          "mux_push_ready": 0,
+          "mux_drained": 0,
+          "drain_complete": 0,
+          "output_drained": 0,
+          "fault": 0
+        }
+      },
+      "first_violation": null,
+      "violation_kinds": {}
+    },
+    "prediction_later_wait": {
+      "hits": 12,
+      "violations": 0,
+      "first_hit": {
+        "cycle": 51,
+        "chrono": {
+          "actual": {
+            "phase": 2,
+            "sample_index": 2
+          },
+          "expected": {
+            "phase": 2,
+            "sample_index": 2
+          },
+          "satisfied": true
+        },
+        "rtl": {
+          "actual": {
+            "phase": 2,
+            "sample_index": 2
+          },
+          "expected": {
+            "phase": 2,
+            "sample_index": 2
+          },
+          "satisfied": true
+        },
+        "chronon_before": [
+          2,
+          0,
+          1,
+          2
+        ],
+        "rtl_before": [
+          2,
+          0,
+          1,
+          2
+        ],
+        "chronon_pins": {
+          "start": 0,
+          "line_full": 0,
+          "prediction_valid": 0,
+          "mux_push_ready": 0,
+          "mux_drained": 0,
+          "drain_complete": 0,
+          "output_drained": 0,
+          "fault": 0
+        },
+        "rtl_pins": {
+          "start": 0,
+          "line_full": 0,
+          "prediction_valid": 0,
+          "mux_push_ready": 0,
+          "mux_drained": 0,
+          "drain_complete": 0,
+          "output_drained": 0,
+          "fault": 0
+        }
+      },
+      "first_violation": null,
+      "violation_kinds": {}
+    },
+    "prediction_later_go": {
+      "hits": 3,
+      "violations": 0,
+      "first_hit": {
+        "cycle": 54,
+        "chrono": {
+          "actual": {
+            "phase": 4,
+            "sample_index": 0
+          },
+          "expected": {
+            "phase": 4,
+            "sample_index": 0
+          },
+          "satisfied": true
+        },
+        "rtl": {
+          "actual": {
+            "phase": 4,
+            "sample_index": 0
+          },
+          "expected": {
+            "phase": 4,
+            "sample_index": 0
+          },
+          "satisfied": true
+        },
+        "chronon_before": [
+          2,
+          0,
+          1,
+          2
+        ],
+        "rtl_before": [
+          2,
+          0,
+          1,
+          2
+        ],
+        "chronon_pins": {
+          "start": 0,
+          "line_full": 0,
+          "prediction_valid": 1,
+          "mux_push_ready": 0,
+          "mux_drained": 0,
+          "drain_complete": 0,
+          "output_drained": 0,
+          "fault": 0
+        },
+        "rtl_pins": {
+          "start": 0,
+          "line_full": 0,
+          "prediction_valid": 1,
+          "mux_push_ready": 0,
+          "mux_drained": 0,
+          "drain_complete": 0,
+          "output_drained": 0,
+          "fault": 0
+        }
+      },
+      "first_violation": null,
+      "violation_kinds": {}
+    }
+  }
+}

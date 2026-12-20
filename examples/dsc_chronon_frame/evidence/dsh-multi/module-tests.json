@@ -1,0 +1,157 @@
+{
+  "strategy": "四套尾长配置均施加有限的 PPS、payload 和 chunk 背压，其中 chunk 连续阻塞 41 周期以覆盖元数据 pending。保留原方案全部可执行检查与背压窗口，仅移除 CK22 all_of 不支持的 legacy_verdict 字段，并将历史错误判定单独保留在 correction 中，不削弱原属性。n16 分别对照 Project C 的 payload/chunks，n22 按接口证据修正尾掩码并启用 chunk_tail；其余缺观察、缺参考或需非法/故障激励的声明整项延期，不以较弱代理替代。",
+  "cases": [
+    {
+      "id": "case-1",
+      "suite": "tail1",
+      "frame": 1,
+      "ready": {
+        "pps": {
+          "period": 16,
+          "start": 2,
+          "blocked": 4
+        },
+        "payload": {
+          "period": 32,
+          "start": 3,
+          "blocked": 9
+        },
+        "chunk": {
+          "period": 128,
+          "start": 7,
+          "blocked": 41
+        }
+      }
+    },
+    {
+      "id": "case-2",
+      "suite": "tail2",
+      "frame": 1,
+      "ready": {
+        "pps": {
+          "period": 16,
+          "start": 2,
+          "blocked": 4
+        },
+        "payload": {
+          "period": 32,
+          "start": 3,
+          "blocked": 9
+        },
+        "chunk": {
+          "period": 128,
+          "start": 7,
+          "blocked": 41
+        }
+      }
+    },
+    {
+      "id": "case-3",
+      "suite": "tail3",
+      "frame": 1,
+      "ready": {
+        "pps": {
+          "period": 16,
+          "start": 2,
+          "blocked": 4
+        },
+        "payload": {
+          "period": 32,
+          "start": 3,
+          "blocked": 9
+        },
+        "chunk": {
+          "period": 128,
+          "start": 7,
+          "blocked": 41
+        }
+      }
+    },
+    {
+      "id": "case-4",
+      "suite": "tail4",
+      "frame": 1,
+      "ready": {
+        "pps": {
+          "period": 16,
+          "start": 2,
+          "blocked": 4
+        },
+        "payload": {
+          "period": 32,
+          "start": 3,
+          "blocked": 9
+        },
+        "chunk": {
+          "period": 128,
+          "start": 7,
+          "blocked": 41
+        }
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "CK-FM-0016",
+      "module": "dsce_frame_top",
+      "statement": "Replay identical accepted configuration/pixels with PPS, payload, and chunk stalls; public frame results must remain invariant, with detailed ordering TBD (AST E0003,E0007) [L1:payload] [L1:chunks].",
+      "cases": [
+        "case-1",
+        "case-2",
+        "case-3",
+        "case-4"
+      ],
+      "mode": "all",
+      "members": [
+        {
+          "oracle": [
+            "payload"
+          ]
+        },
+        {
+          "oracle": [
+            "chunks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CK-FM-0022",
+      "module": "dsce_frame_output",
+      "statement": "At remaining counts four, three, two, and one, observe keep masks `1111`, `0111`, `0011`, and `0001`; past chunk end, `out_valid` is low (E0002) [L1:payload] [L2:trace].",
+      "cases": [
+        "case-1",
+        "case-2",
+        "case-3",
+        "case-4"
+      ],
+      "mode": "all",
+      "members": [
+        {
+          "oracle": [
+            "payload"
+          ]
+        },
+        {
+          "remaining": 1,
+          "mask": 8
+        },
+        {
+          "remaining": 2,
+          "mask": 12
+        },
+        {
+          "remaining": 3,
+          "mask": 14
+        },
+        {
+          "remaining": 4,
+          "mask": 15
+        },
+        {
+          "pending_end": 0
+        }
+      ]
+    }
+  ]
+}

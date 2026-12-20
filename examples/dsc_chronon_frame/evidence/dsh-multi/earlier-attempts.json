@@ -1,0 +1,56 @@
+[
+  {
+    "started": "2026-12-16T10:20:55+00:00",
+    "seconds": 153.055,
+    "stage": "fm-ck",
+    "status": "blocked",
+    "exit_code": 2,
+    "issue": "FM_DECISION_SCHEMA",
+    "fm_ready": null,
+    "drafts": 0,
+    "model_usage_files": 5,
+    "reported_tokens": 142470,
+    "formal_run": false,
+    "dsh": {
+      "tool": "mcp__dsc__qualification",
+      "calls": 1,
+      "session_tokens": 3164
+    }
+  },
+  {
+    "started": "2026-12-16T10:24:50+00:00",
+    "seconds": 627.61,
+    "stage": "development",
+    "status": "blocked",
+    "exit_code": 2,
+    "issue": "Missing zero count for tail widths not present in a frame",
+    "fm_ready": 30,
+    "drafts": 1,
+    "model_usage_files": 9,
+    "reported_tokens": 239652,
+    "formal_run": false,
+    "dsh": {
+      "tool": "mcp__dsc__qualification",
+      "calls": 1,
+      "session_tokens": 4215
+    }
+  },
+  {
+    "started": "2026-12-16T10:36:25+00:00",
+    "seconds": 942.667,
+    "stage": "author",
+    "status": "blocked",
+    "exit_code": 2,
+    "issue": "Missing or extraneous port checks",
+    "fm_ready": 25,
+    "drafts": 3,
+    "model_usage_files": 11,
+    "reported_tokens": 264229,
+    "formal_run": false,
+    "dsh": {
+      "tool": "mcp__dsc__qualification",
+      "calls": 1,
+      "session_tokens": 4844
+    }
+  }
+]
